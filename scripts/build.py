@@ -29,7 +29,9 @@ PARTIALS = ROOT / "templates" / "partials"
 SITE = "https://techstacklab.site"
 SITE_NAME = "TechStack Lab"
 EMAIL = "gbromano.5bdf@gmail.com"
-AUTHOR_NAME = "TechStack Lab editorial team"
+AUTHOR_NAME = "Gino Romano"
+AUTHOR_ROLE = "Founder and editor, TechStack Lab"
+AUTHOR_INITIALS = "GR"
 TZ = "+04:00"
 
 SECTIONS = {
@@ -161,6 +163,7 @@ ORG = {
     "url": f"{SITE}/",
     "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-512.png", "width": 512, "height": 512},
     "email": EMAIL,
+    "founder": {"@type": "Person", "name": AUTHOR_NAME},
     "publishingPrinciples": f"{SITE}/about.html#editorial",
     "correctionsPolicy": f"{SITE}/about.html#corrections",
     "actionableFeedbackPolicy": f"{SITE}/contact.html",
@@ -265,7 +268,7 @@ def article_page(a, arts):
                 "image": [a["covers"]["1200x675"], a["covers"]["1200x900"], a["covers"]["1200x1200"]],
                 "datePublished": f'{a["published"]}T08:00:00{TZ}',
                 "dateModified": f'{a["modified"]}T08:00:00{TZ}',
-                "author": {"@type": "Organization", "name": AUTHOR_NAME, "url": f"{SITE}/about.html"},
+                "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": "Founder and editor", "url": f"{SITE}/about.html#team", "worksFor": {"@id": f"{SITE}/#organization"}},
                 "publisher": {"@id": f"{SITE}/#organization"},
                 "mainEntityOfPage": a["url"],
                 "articleSection": a["section_label"],
@@ -308,9 +311,9 @@ def article_page(a, arts):
             <h1 class="article-title" id="article-title">{esc(a['title'])}</h1>
             <p class="article-dek">{esc(a['dek'])}</p>
             <div class="article-meta">
-              <span class="avatar" aria-hidden="true">TL</span>
+              <span class="avatar" aria-hidden="true">{AUTHOR_INITIALS}</span>
               <div class="byline">
-                <span>By <strong><a href="/about.html#editorial">{AUTHOR_NAME}</a></strong></span>
+                <span>By <strong><a href="/about.html#team">{AUTHOR_NAME}</a></strong></span>
                 <span>Published <time datetime="{a['published']}">{fmt_date(a['published'])}</time>, <span id="readTime">{a['minutes']} min read</span></span>
               </div>
             </div>
@@ -362,14 +365,14 @@ def article_page(a, arts):
           </aside>
 
           <section class="author-box" aria-labelledby="author-name">
-            <span class="avatar avatar--lg" aria-hidden="true">TL</span>
+            <span class="avatar avatar--lg" aria-hidden="true">{AUTHOR_INITIALS}</span>
             <div>
               <h2 id="author-name">{AUTHOR_NAME}</h2>
-              <p class="role">{SITE_NAME}</p>
-              <p>Our guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication. Every revision is logged in the guide's changelog.</p>
+              <p class="role">{AUTHOR_ROLE}</p>
+              <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
               <div class="author-links">
                 <a href="/about.html#editorial">Editorial guidelines</a>
-                <a href="/contact.html">Contact the team</a>
+                <a href="/contact.html">Contact Gino</a>
               </div>
             </div>
           </section>
