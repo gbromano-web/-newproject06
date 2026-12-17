@@ -32,6 +32,7 @@ EMAIL = "gbromano.5bdf@gmail.com"
 AUTHOR_NAME = "Gino Romano"
 AUTHOR_ROLE = "Founder and editor, TechStack Lab"
 AUTHOR_INITIALS = "GR"
+AUTHOR_LINKEDIN = "https://www.linkedin.com/in/gino-romano-497849a5/"
 TZ = "+04:00"
 
 SECTIONS = {
@@ -163,7 +164,7 @@ ORG = {
     "url": f"{SITE}/",
     "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/icon-512.png", "width": 512, "height": 512},
     "email": EMAIL,
-    "founder": {"@type": "Person", "name": AUTHOR_NAME},
+    "founder": {"@type": "Person", "name": AUTHOR_NAME, "sameAs": [AUTHOR_LINKEDIN]},
     "publishingPrinciples": f"{SITE}/about.html#editorial",
     "correctionsPolicy": f"{SITE}/about.html#corrections",
     "actionableFeedbackPolicy": f"{SITE}/contact.html",
@@ -268,7 +269,7 @@ def article_page(a, arts):
                 "image": [a["covers"]["1200x675"], a["covers"]["1200x900"], a["covers"]["1200x1200"]],
                 "datePublished": f'{a["published"]}T08:00:00{TZ}',
                 "dateModified": f'{a["modified"]}T08:00:00{TZ}',
-                "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": "Founder and editor", "url": f"{SITE}/about.html#team", "worksFor": {"@id": f"{SITE}/#organization"}},
+                "author": {"@type": "Person", "name": AUTHOR_NAME, "jobTitle": "Founder and editor", "url": f"{SITE}/about.html#team", "sameAs": [AUTHOR_LINKEDIN], "worksFor": {"@id": f"{SITE}/#organization"}},
                 "publisher": {"@id": f"{SITE}/#organization"},
                 "mainEntityOfPage": a["url"],
                 "articleSection": a["section_label"],
@@ -371,6 +372,7 @@ def article_page(a, arts):
               <p class="role">{AUTHOR_ROLE}</p>
               <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
               <div class="author-links">
+                <a href="{AUTHOR_LINKEDIN}" rel="noopener me" target="_blank">LinkedIn</a>
                 <a href="/about.html#editorial">Editorial guidelines</a>
                 <a href="/contact.html">Contact Gino</a>
               </div>
