@@ -11,7 +11,7 @@
   "keywords": ["kubernetes", "k8s", "finops", "showback", "chargeback", "opencost", "cost allocation", "idle cost"],
   "published": "2026-11-07",
   "start_here": true,
-  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}],
+  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}, {"v": "1.1", "date": "2026-12-17", "note": "Added a diagram showing how shared and idle cost is reallocated in the worked example."}],
   "changelog_summary": "Requests vs usage, idle capacity and shared services: a defensible method for splitting cluster spend across teams, with a worked example.",
   "takeaways": [
     "Charge each workload for the larger of what it requested and what it used, the rule used by the OpenCost specification.",
@@ -91,6 +91,54 @@
   </table>
 </div>
 <p>The totals add back to $7,000 (figures are rounded to the nearest dollar). The report that goes to each team should show both steps: their direct cost, which they control through their requests, and their share of shared and idle cost, which the platform team controls through right-sizing.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 238" role="img" aria-labelledby="dg-kubernetes-cost-allocation-showback-title">
+      <title id="dg-kubernetes-cost-allocation-showback-title">Two-step showback for the worked example. Step 1: the $7,000, 100 vCPU cluster is split by max(request, usage) into Payments $2,100, Search $1,820, Internal tools $700, Platform $560 and Idle $1,820. Step 2: the Platform and Idle costs, $2,380 in total, are spread in proportion to each team's direct cost, giving showback totals of Payments $3,182, Search $2,758 and Internal tools $1,061.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="20" y="20" font-size="12" opacity=".7">Step 1 · direct allocation by max(request, usage) · 100 vCPU, $7,000</text>
+        <rect x="20" y="32" width="192" height="46" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="212" y="32" width="166.4" height="46" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="378.4" y="32" width="64" height="46" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="442.4" y="32" width="51.2" height="46" fill-opacity=".18" style="fill:var(--accent);stroke:var(--accent)"/>
+        <rect x="493.6" y="32" width="166.4" height="46" fill-opacity=".18" style="fill:var(--accent);stroke:var(--accent)"/>
+        <text x="116" y="51" text-anchor="middle" font-size="12" font-weight="600">Payments</text>
+        <text x="116" y="68" text-anchor="middle" font-size="12" opacity=".75">$2,100</text>
+        <text x="295.2" y="51" text-anchor="middle" font-size="12" font-weight="600">Search</text>
+        <text x="295.2" y="68" text-anchor="middle" font-size="12" opacity=".75">$1,820</text>
+        <text x="410.4" y="51" text-anchor="middle" font-size="11" font-weight="600">Internal</text>
+        <text x="410.4" y="68" text-anchor="middle" font-size="11" opacity=".75">$700</text>
+        <text x="468" y="51" text-anchor="middle" font-size="11" font-weight="600">Platform</text>
+        <text x="468" y="68" text-anchor="middle" font-size="11" opacity=".75">$560</text>
+        <text x="576.8" y="51" text-anchor="middle" font-size="12" font-weight="600">Idle</text>
+        <text x="576.8" y="68" text-anchor="middle" font-size="12" opacity=".75">$1,820</text>
+        <path d="M443 86 V92 H659 V86" fill="none" stroke-width="1.5" style="stroke:var(--accent)"/>
+        <text x="551" y="110" text-anchor="middle" font-size="12" font-weight="600">Shared + idle: $2,380</text>
+        <path d="M530 118 L263 154" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 3" marker-end="url(#dg-kubernetes-cost-allocation-showback-arrow)"/>
+        <path d="M551 118 L521 154" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 3" marker-end="url(#dg-kubernetes-cost-allocation-showback-arrow)"/>
+        <path d="M572 118 L642 154" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 3" marker-end="url(#dg-kubernetes-cost-allocation-showback-arrow)"/>
+        <rect x="212" y="158" width="98.9" height="46" fill-opacity=".18" style="fill:var(--accent)"/>
+        <rect x="477.3" y="158" width="85.8" height="46" fill-opacity=".18" style="fill:var(--accent)"/>
+        <rect x="627.1" y="158" width="32.9" height="46" fill-opacity=".18" style="fill:var(--accent)"/>
+        <rect x="20" y="158" width="290.9" height="46" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="310.9" y="158" width="252.2" height="46" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="563.1" y="158" width="96.9" height="46" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+        <text x="116" y="177" text-anchor="middle" font-size="12" font-weight="600">Payments</text>
+        <text x="116" y="194" text-anchor="middle" font-size="12" opacity=".75">$3,182</text>
+        <text x="394.1" y="177" text-anchor="middle" font-size="12" font-weight="600">Search</text>
+        <text x="394.1" y="194" text-anchor="middle" font-size="12" opacity=".75">$2,758</text>
+        <text x="595.1" y="177" text-anchor="middle" font-size="12" font-weight="600">Internal</text>
+        <text x="595.1" y="194" text-anchor="middle" font-size="12" opacity=".75">$1,061</text>
+        <text x="20" y="226" font-size="12" opacity=".7">Step 2 · shared and idle cost spread in proportion to direct cost</text>
+        <rect x="476" y="215" width="12" height="12" fill-opacity=".35" style="fill:var(--accent)"/>
+        <text x="494" y="226" font-size="12" opacity=".7">shared + idle share</text>
+      </g>
+      <defs><marker id="dg-kubernetes-cost-allocation-showback-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Each team's showback has two parts: the direct cost it controls through its requests, and a proportional share of platform and idle cost that the platform team controls through right-sizing.</figcaption>
+</figure>
 <p>The example also shows where the savings are. Payments could cut its direct cost by more than a third by lowering its request towards its usage. Search should raise its request to match real usage, which costs nothing extra under this rule and makes scheduling more predictable. And the platform team could reduce the 26 idle vCPUs by tuning the node pool.</p>
 
 <h2 id="labels">Labels: the foundation everything depends on</h2>

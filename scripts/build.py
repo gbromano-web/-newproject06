@@ -227,7 +227,7 @@ def card(a, extra_attrs=True):
     return f"""            <article class="card"{attrs}>
               <div class="card-art art art--{a['section']}"><div class="card-badges"></div><span class="art-label">{esc(a['cover_label'])}</span></div>
               <div class="card-body">
-                <a class="cat cat--{a['section']}" href="/?cat={a['section']}">{a['section_label']}</a>
+                <a class="cat cat--{a['section']}" href="/{SECTIONS[a['section']]['path']}/">{a['section_label']}</a>
                 <h3 class="card-title"><a href="{a['path']}">{esc(a['title'])}</a></h3>
                 <p class="card-dek">{esc(a['description'])}</p>
                 <div class="card-meta"><span><time datetime="{a['published']}">{fmt_date(a['published'], year=False)}</time></span><span>{a['minutes']} min read</span></div>
@@ -278,7 +278,7 @@ def article_page(a, arts):
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-                    {"@type": "ListItem", "position": 2, "name": a["section_label"], "item": f"{SITE}/?cat={a['section']}"},
+                    {"@type": "ListItem", "position": 2, "name": a["section_label"], "item": f"{SITE}/{SECTIONS[a['section']]['path']}/"},
                     {"@type": "ListItem", "position": 3, "name": a.get("short_title", a["title"])},
                 ],
             },
@@ -298,13 +298,13 @@ def article_page(a, arts):
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat={a['section']}">{a['section_label']}</a></li>
+              <li><a href="/{SECTIONS[a['section']]['path']}/">{a['section_label']}</a></li>
               <li aria-current="page">{esc(a.get('short_title', a['title']))}</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--{a['section']}" href="/?cat={a['section']}">{a['section_label']} {esc(a['kind'].lower())}</a>
+            <a class="cat cat--{a['section']}" href="/{SECTIONS[a['section']]['path']}/">{a['section_label']} {esc(a['kind'].lower())}</a>
             <h1 class="article-title" id="article-title">{esc(a['title'])}</h1>
             <p class="article-dek">{esc(a['dek'])}</p>
             <div class="article-meta">
@@ -423,7 +423,7 @@ def homepage(arts):
     rest = [a for a in arts if a is not featured]
 
     hero = f"""        <div class="hero-body">
-          <a class="cat cat--{featured['section']}" href="/?cat={featured['section']}">{featured['section_label']} {esc(featured['kind'].lower())}</a>
+          <a class="cat cat--{featured['section']}" href="/{SECTIONS[featured['section']]['path']}/">{featured['section_label']} {esc(featured['kind'].lower())}</a>
           <h1 class="hero-title" id="hero-title">
             <a href="{featured['path']}">{esc(featured['title'])}</a>
           </h1>
@@ -499,10 +499,78 @@ def static_pages():
     return built
 
 
+# ---------------------------------------------------------------- section (category) pages
+def section_pages(arts):
+    built = []
+    for key, sec in SECTIONS.items():
+        src = CONTENT / "sections" / f"{key}.html"
+        if not src.exists():
+            sys.exit(f"missing {src}")
+        meta, intro = read_meta(src)
+        guides = [a for a in arts if a["section"] == key]
+        url = f"{SITE}/{sec['path']}/"
+        cards = "".join(card(a, extra_attrs=False) for a in guides)
+        others = "".join(f'          <li><a class="pill" href="/{s["path"]}/">{s["label"]}</a></li>\n'
+                         for k, s in SECTIONS.items() if k != key)
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": meta["h1"],
+             "description": meta["description"], "isPartOf": {"@id": f"{SITE}/#website"},
+             "publisher": {"@id": f"{SITE}/#organization"}, "inLanguage": "en",
+             "mainEntity": {"@type": "ItemList", "itemListElement": [
+                 {"@type": "ListItem", "position": i + 1, "url": a["url"], "name": a["title"]} for i, a in enumerate(guides)]}},
+            ORG,
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": sec["label"]}]}]}
+        out = head(meta["title"], meta["description"], url, jsonld=ld)
+        out += partial("header.html")
+        out += f"""  <main id="main" class="page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">{sec['label']}</li>
+        </ol>
+      </nav>
+      <header class="page-header">
+        <p class="eyebrow">{len(guides)} guide{'s' if len(guides) != 1 else ''}</p>
+        <h1 class="page-title">{esc(meta['h1'])}</h1>
+        <p class="page-lead">{esc(meta['lead'])}</p>
+      </header>
+
+      <section class="related" aria-labelledby="guides-heading">
+        <div class="section-head"><h2 id="guides-heading">Guides in {sec['label']}</h2></div>
+        <div class="grid">
+{cards}        </div>
+      </section>
+
+      <div class="legal section-intro">
+{intro}
+      </div>
+
+      <section aria-labelledby="other-sections" style="margin-top:32px">
+        <h2 id="other-sections" style="font-size:1.1rem;margin-bottom:12px">Other sections</h2>
+        <ul class="pills">
+{others}        </ul>
+      </section>
+    </div>
+  </main>
+
+"""
+        out += tail()
+        dest = PUBLIC / sec["path"] / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        write_html(dest, out)
+        built.append(url)
+    return built
+
+
 # ---------------------------------------------------------------- feeds, sitemap, search
 def sitemap(arts, pages):
     today = max(a["modified"] for a in arts)
-    urls = [(f"{SITE}/", today)] + [(a["url"], a["modified"]) for a in arts]
+    urls = [(f"{SITE}/", today)]
+    urls += [(f"{SITE}/{s['path']}/", max(a["modified"] for a in arts if a["section"] == k)) for k, s in SECTIONS.items()]
+    urls += [(a["url"], a["modified"]) for a in arts]
     urls += [(f"{SITE}/{p}", today) for p in pages if p != "404.html"]
     body = "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     (PUBLIC / "sitemap.xml").write_text(
@@ -561,6 +629,7 @@ def main():
         article_page(a, arts)
     homepage(arts)
     pages = static_pages()
+    section_pages(arts)
     sitemap(arts, pages)
     feed(arts)
     search_index(arts)

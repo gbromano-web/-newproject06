@@ -1,0 +1,179 @@
+<!--meta
+{
+  "slug": "saas-license-waste-shadow-it",
+  "section": "saas",
+  "kind": "Guide",
+  "short_title": "SaaS licence waste and shadow IT",
+  "title": "Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams",
+  "description": "How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.",
+  "dek": "Most SaaS waste is not hidden; it is spread across four systems nobody joins up. Here is where to look, how to decide what to reclaim, and when a spreadsheet stops being enough.",
+  "cover_label": "Licence reclamation",
+  "keywords": ["saas", "licence management", "license management", "shadow it", "saas management platform", "oauth", "sso", "renewals", "it asset management", "cost optimisation"],
+  "published": "2026-12-17",
+  "versions": [{"v": "1.0", "date": "2026-12-17", "note": "First published."}],
+  "changelog_summary": "Four discovery sources, a reclamation workflow with thresholds and owner sign-off, a renewal calendar, and a worked example.",
+  "takeaways": [
+    "Combine four sources — identity provider sign-ins, expense and card data, endpoint or network discovery, and OAuth grants — because each one misses apps the others catch.",
+    "Treat a missing sign-in as a reason to ask, not proof of waste: set thresholds, then let the business owner confirm before anything is removed.",
+    "Downgrading light users to a cheaper tier often saves as much as removing seats, with less disruption.",
+    "Reclaimed seats on annual commitments usually only save money at renewal, so reclamation has to run on the renewal calendar.",
+    "A spreadsheet works while one person can keep it current; buy a SaaS management platform when discovery and offboarding need to be automated."
+  ],
+  "sources": [
+    {"title": "How to detect and investigate inactive user accounts (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-manage-inactive-user-accounts"},
+    {"title": "Tutorial: Discover and manage shadow IT — Defender for Cloud Apps (Microsoft Learn)", "url": "https://learn.microsoft.com/en-gb/defender-cloud-apps/tutorial-shadow-it"},
+    {"title": "Control which third-party and internal apps access Google Workspace data (Google Workspace Admin Help)", "url": "https://knowledge.workspace.google.com/admin/apps/control-which-third-party-and-internal-apps-access-google-workspace-data"},
+    {"title": "CIS Critical Security Control 2: Inventory and Control of Software Assets (Center for Internet Security)", "url": "https://www.cisecurity.org/controls/inventory-and-control-of-software-assets"},
+    {"title": "New commerce experience cancellation policy (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/partner-center/customers/new-commerce-cancellation-policy"},
+    {"title": "SaaS Management Platforms market definition (Gartner Peer Insights)", "url": "https://www.gartner.com/reviews/market/saas-management-platforms"}
+  ]
+}
+-->
+<p>SaaS spending rarely goes wrong in one big decision. It drifts: a team buys fifty seats for a project that ends, a leaver's licence stays assigned because nobody owns the tool, three departments expense three different whiteboard apps. Each line is small, so none reaches a budget review until the contract has renewed again.</p>
+
+<p>The information needed to fix this usually exists already. It is split between the identity provider, the finance system, endpoint or network tooling, and the admin consoles of the big collaboration suites. This guide shows how to join those sources into one inventory, how to decide which seats to reclaim without upsetting the people who still need them, and how to time the work so the savings actually land.</p>
+
+<h2 id="where-waste-hides">Three kinds of waste</h2>
+<p>It helps to separate the problem before looking for it, because each kind of waste shows up in a different place and needs a different fix.</p>
+<ul>
+  <li><strong>Unused seats.</strong> A paid licence assigned to someone who no longer signs in: leavers, people who changed role, project accounts nobody closed. These are the easiest to find and the easiest to justify removing.</li>
+  <li><strong>Over-tiered seats.</strong> A licence on a premium plan held by someone who only uses features from a cheaper plan. The person is active, so usage reports look healthy, but you are paying for capabilities they never touch.</li>
+  <li><strong>Duplicate and shadow tools.</strong> Apps bought outside IT, often on a company card, that duplicate something you already license or that hold company data without anyone reviewing them. Here the cost is often smaller than the risk: no single sign-on, no offboarding, and data in a place nobody will remember to retrieve.</li>
+</ul>
+<p>Shadow IT is also an inventory problem in the security sense. The Center for Internet Security's <a href="https://www.cisecurity.org/controls/inventory-and-control-of-software-assets" rel="noopener" target="_blank">Control 2</a> asks organisations to "actively manage (inventory, track, and correct) all software" on the network. An app you don't know about is one you cannot offboard people from, so a licence review and a security review start from the same list.</p>
+
+<h2 id="discovery">Four places to look</h2>
+<p>No single source finds everything. Identity logs only see apps connected to single sign-on; finance data only sees apps someone paid for; network discovery sees traffic but not who owns the contract. Use all four and reconcile them into one list.</p>
+
+<h3>1. Identity provider sign-in data</h3>
+<p>For every app connected to your identity provider, sign-in data is the quickest measure of who actually uses it. In Microsoft Entra ID, the <code>lastSuccessfulSignInDateTime</code> property shows each user's most recent successful sign-in. Microsoft's <a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-manage-inactive-user-accounts" rel="noopener" target="_blank">guidance on inactive accounts</a> notes some practical limits: reading it through Microsoft Graph requires an Entra ID P1 or P2 licence, there is no built-in inactive-users report so you filter on the date yourself, and the sign-in summary on a user's overview can take up to 24 hours to update. The same guidance says many organisations use a window of 90 to 180 days to decide an account is inactive, while allowing for legitimate absences such as long leave.</p>
+<p>Two cautions. First, an identity provider records the sign-in, not what happened afterwards; an app with long-lived sessions may show few sign-ins from people who use it every day. Second, a user-level sign-in date tells you the person is active somewhere, not that they use a particular app. For per-app decisions, pull the app's own activity report from its admin console where one exists, and use identity data to cross-check.</p>
+
+<h3>2. Expense, card and accounts-payable data</h3>
+<p>Finance data finds the apps identity logs cannot: anything bought on a card or reimbursed through expenses. Ask finance for twelve months of transactions from the card provider, the expense system and accounts payable, then filter for recurring payments to software vendors. Monthly charges of a similar amount from the same merchant are the pattern to look for.</p>
+<p>Record the cost centre and who paid: your first lead on who owns the tool.</p>
+
+<h3>3. Endpoint, browser and network discovery</h3>
+<p>Discovery tools look at traffic rather than payments, so they also catch free tiers and trials that never touched a card. Microsoft Defender for Cloud Apps is one example; its <a href="https://learn.microsoft.com/en-gb/defender-cloud-apps/tutorial-shadow-it" rel="noopener" target="_blank">shadow IT tutorial</a> describes three ways to feed it: integration with Microsoft Defender for Endpoint, which collects cloud traffic from Windows devices on and off the corporate network; a log collector on firewalls and proxies; and native integrations with some third-party proxies. Discovered apps are scored against the vendor's app catalogue, and an app you decide against can be tagged as unsanctioned and then blocked at the firewall, proxy or secure web gateway.</p>
+<p>Treat the output as leads, not a verdict: heavy traffic may be one integration, and light traffic may be a team that depends on the app.</p>
+
+<h3>4. OAuth grants to third-party apps</h3>
+<p>When people click "Sign in with Google" or "Sign in with Microsoft" and approve an app's access, they create a grant that no purchase record shows. These grants are a common way for unsanctioned apps to reach email, files and calendars. In Google Workspace, the <a href="https://knowledge.workspace.google.com/admin/apps/control-which-third-party-and-internal-apps-access-google-workspace-data" rel="noopener" target="_blank">Accessed apps list</a> under Security, Access and data control, API controls shows each third-party app that users have used to access Google data, how many users have done so and which services and OAuth scopes it requests, and it can be downloaded as a CSV. Google notes that the list updates 48 hours after a token is granted or revoked. Each app can then be set to trusted, limited or blocked.</p>
+<p>Sort the list by scope before user count. One app with read access to every user's Drive deserves attention before a widely used app that only reads calendar free and busy times.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 300" role="img" aria-labelledby="dg-saas-license-waste-shadow-it-title">
+      <title id="dg-saas-license-waste-shadow-it-title">Four discovery sources feed one app inventory; a usage check and owner confirmation lead to remove, downgrade or keep</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="20" width="160" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="90" y="47" text-anchor="middle">SSO / IdP sign-ins</text>
+        <rect x="10" y="86" width="160" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="90" y="113" text-anchor="middle">Expense and card data</text>
+        <rect x="10" y="152" width="160" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="90" y="179" text-anchor="middle">Endpoint / network</text>
+        <rect x="10" y="218" width="160" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="90" y="245" text-anchor="middle">OAuth app grants</text>
+        <rect x="205" y="110" width="140" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="275" y="137" text-anchor="middle" font-weight="700">App inventory</text>
+        <text x="275" y="155" text-anchor="middle" font-size="11" opacity=".7">owner, cost, renewal</text>
+        <rect x="375" y="110" width="130" height="60" rx="8" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+        <text x="440" y="137" text-anchor="middle" font-weight="700">Usage check</text>
+        <text x="440" y="155" text-anchor="middle" font-size="11" opacity=".7">against thresholds</text>
+        <rect x="535" y="110" width="135" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="602" y="137" text-anchor="middle">Owner confirms</text>
+        <text x="602" y="155" text-anchor="middle" font-size="11" opacity=".7">5 working days</text>
+        <rect x="375" y="236" width="90" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="420" y="261" text-anchor="middle">Remove</text>
+        <rect x="477" y="236" width="96" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="525" y="261" text-anchor="middle">Downgrade</text>
+        <rect x="585" y="236" width="85" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="627" y="261" text-anchor="middle">Keep</text>
+        <path d="M170 42 L205 128 M170 108 L205 134 M170 174 L205 146 M170 240 L205 152 M345 140 H375 M505 140 H535" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-saas-license-waste-shadow-it-arrow)"/>
+        <path d="M602 170 L420 236 M602 170 L525 236 M602 170 L627 236" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-saas-license-waste-shadow-it-arrow)"/>
+      </g>
+      <defs><marker id="dg-saas-license-waste-shadow-it-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Each source catches apps the others miss. Nothing is removed on usage data alone: the business owner confirms first.</figcaption>
+</figure>
+
+<h2 id="inventory">Building one inventory</h2>
+<p>Reconcile the four lists into one row per app. Matching takes judgement, because the same vendor appears as a legal entity name on a card statement, a domain in network logs and a product name in the identity provider.</p>
+<p>For each app, record at least:</p>
+<ul>
+  <li><strong>Business owner</strong> — a named person, not a team. If nobody will accept ownership, that is a finding in itself.</li>
+  <li><strong>Contract and billing</strong> — who pays, how (invoice, card, marketplace), annual cost, plan or tier, seat count.</li>
+  <li><strong>Renewal date and notice period</strong> — the date the contract renews and the last date you can change it.</li>
+  <li><strong>Identity integration</strong> — whether the app uses single sign-on and automated deprovisioning, or relies on local accounts.</li>
+  <li><strong>Data held</strong> — a rough classification, so you know which shadow apps to look at first.</li>
+  <li><strong>Usage source</strong> — where the usage figures come from, so the next review uses the same method.</li>
+</ul>
+
+<h2 id="reclamation">A reclamation workflow</h2>
+<p>The mistake to avoid is removing licences on usage data alone. Someone on parental leave, a finance analyst who uses a tool only at year end, or an executive whose assistant works in the app on their behalf will all look inactive. Reclamation works better as a short, predictable process with a human decision in the middle.</p>
+
+<h3>Set thresholds per app, not globally</h3>
+<p>A monthly reporting tool and a daily chat tool should not share a threshold. Start with a default, then adjust it for apps with seasonal or occasional use. The table below is a starting point to adapt, not a standard.</p>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Example reclamation thresholds and actions</caption>
+    <thead><tr><th scope="col">Signal</th><th scope="col">Example threshold</th><th scope="col">Proposed action</th><th scope="col">Who decides</th></tr></thead>
+    <tbody>
+      <tr><td>Account belongs to a leaver</td><td>Any</td><td>Remove now; transfer data ownership first</td><td>IT, no confirmation needed</td></tr>
+      <tr><td>No sign-in or in-app activity</td><td>90 days (longer for seasonal tools)</td><td>Remove at next opportunity</td><td>App owner confirms</td></tr>
+      <tr><td>Active, but no premium-only feature used</td><td>Over the last 90 days</td><td>Move to a cheaper tier</td><td>App owner and user's manager</td></tr>
+      <tr><td>Two apps doing the same job</td><td>Overlapping users in both</td><td>Consolidate at the earlier renewal</td><td>Both owners, with IT</td></tr>
+      <tr><td>Unsanctioned app with broad data access</td><td>Sensitive OAuth scopes</td><td>Review, then sanction or block</td><td>Security team</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Ask the owner, then the user</h3>
+<p>Send each app owner a list of proposed removals and downgrades with a fixed reply window, such as five working days, and say clearly what happens if they don't reply. Owners know about the year-end analyst and the user on leave; IT doesn't. Where an owner keeps a seat, record the reason so the same person isn't flagged next quarter.</p>
+<p>Then notify affected users before the change, with a simple way to ask for the seat back. Fast, painless re-provisioning is what makes people tolerate reclamation. If getting a licence back takes a week of tickets, people hoard seats.</p>
+
+<h3>Downgrade or remove?</h3>
+<p>Removal saves the full seat price, but it also removes the account, and with it files, dashboards or automations the person owns. Before removing a seat, transfer ownership of anything shared. A downgrade keeps the account and its data, costs less to undo, and is often the better answer for occasional users. For many collaboration tools, the free or viewer tier covers people who only read and comment.</p>
+
+<h2 id="timing">Timing: when the saving actually lands</h2>
+<p>Removing a seat in the admin console does not always reduce the bill. On annual or multi-year commitments you have usually paid for the full term, and the seat count can only fall at renewal unless the contract says otherwise.</p>
+<p>Microsoft's <a href="https://learn.microsoft.com/en-us/partner-center/customers/new-commerce-cancellation-policy" rel="noopener" target="_blank">new commerce cancellation policy</a> for subscriptions bought through partners is a useful example of how narrow the window can be: per-user subscriptions can be cancelled for a prorated refund within seven calendar days of purchase, and the cancellation window does not reopen until the subscription renews into a new term. Other vendors have their own rules, so check each contract; the point is that reclaimed seats often sit in a pool until the next renewal.</p>
+<p>That is still useful. A pool of reclaimed seats means new joiners can be given existing licences instead of new ones, which stops the count growing mid-term. And it gives you an accurate number to take into the renewal negotiation, which is where the money is saved.</p>
+
+<h2 id="renewal-calendar">The renewal calendar</h2>
+<p>Every reclamation decision should feed one calendar that lists each contract's renewal date and, more importantly, its notice date: the last day you can cancel, reduce seats or change tier before the contract renews on its existing terms. Many SaaS contracts renew automatically, so missing the notice date can lock in another year at the old seat count.</p>
+<p>Work backwards from the notice date. About 90 days before it, run the usage check for that app and send the owner review. That leaves time to consolidate duplicates, agree the new seat count and negotiate before the deadline. The companion <a href="/saas-tools/saas-contract-negotiation-it-buyers/">guide to SaaS contract negotiation</a> covers what to ask for once you have the numbers.</p>
+<div class="callout">
+  <strong>Calendar the notice date, not the renewal date.</strong>
+  A renewal date tells you when the new term starts. The notice date tells you when your leverage ends. Set reminders against the notice date for both the app owner and IT.
+</div>
+
+<h2 id="worked-example">Worked example: a hypothetical 400-person company</h2>
+<p>The following is an illustration with invented numbers, to show the arithmetic rather than to suggest typical results.</p>
+<p>A company of 400 people has 400 seats of a collaboration tool on an annual contract at £10 per user per month, so £48,000 a year. The vendor also offers a basic tier at £4 per user per month. Ninety days before the notice date, IT runs the usage check:</p>
+<ul>
+  <li><strong>18 seats</strong> belong to leavers whose accounts were never removed. These are removed without confirmation, after files are transferred.</li>
+  <li><strong>34 seats</strong> show no activity for 90 days. The owner review confirms that <strong>26</strong> are no longer needed; 8 belong to people on leave or with year-end tasks and are kept.</li>
+  <li><strong>60 seats</strong> belong to active users who have not used any premium-only feature. Their managers agree to move them to the basic tier.</li>
+</ul>
+<p>Seats removed: 18 + 26 = 44. At £120 per seat per year, that is 44 × £120 = <strong>£5,280</strong>. Downgrades save £6 per user per month: 60 × £6 × 12 = <strong>£4,320</strong>. Together, £9,600 a year, or 20% of the original contract, assuming the vendor keeps the same unit prices at the lower volume. That assumption needs checking: some contracts reprice when volume falls, which the negotiation guide covers.</p>
+<p>Meanwhile, card data shows three teams each paying for a separate whiteboard app for 12 people at £8 per user per month: 3 × 12 × £8 × 12 = £3,456 a year. The whiteboard is already included in the collaboration tool, so the decision is about whether the teams' needs are met by the included feature, not about the price.</p>
+
+<h2 id="tools">Spreadsheet or SaaS management platform?</h2>
+<p>A SaaS management platform (SMP) automates most of this. Gartner's <a href="https://www.gartner.com/reviews/market/saas-management-platforms" rel="noopener" target="_blank">market definition</a> describes these tools as helping organisations "discover, manage, optimize and automate the SaaS application life cycle", with capabilities including discovery through browser extensions, device agents and identity or security integrations, reallocation of unused licences, onboarding and offboarding workflows, and assigning ownership to business owners outside IT.</p>
+<p>A spreadsheet plus scheduled exports from your identity provider and finance system can do the same job at small scale. The question is when the manual version stops being reliable.</p>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">When a spreadsheet is enough and when a platform is worth evaluating</caption>
+    <thead><tr><th scope="col">Factor</th><th scope="col">A spreadsheet is usually enough</th><th scope="col">Consider a platform</th></tr></thead>
+    <tbody>
+      <tr><td>Number of apps</td><td>A few dozen, mostly behind SSO</td><td>Hundreds, many bought outside IT</td></tr>
+      <tr><td>Discovery</td><td>Quarterly manual pull from IdP and finance</td><td>Continuous discovery of new apps is needed</td></tr>
+      <tr><td>Offboarding</td><td>SCIM covers most apps</td><td>Many apps need manual account removal</td></tr>
+      <tr><td>Ownership</td><td>One person keeps the list current</td><td>Owners across the business must act on it</td></tr>
+      <tr><td>Renewals</td><td>A handful of significant contracts a year</td><td>Renewals every week</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>If you do evaluate platforms, run the manual process once first. It shows which sources matter for you and gives a baseline to measure the platform against. A platform automates a process; it doesn't decide who owns an app or whether a team still needs it.</p>

@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-11-07T08:00:00+04:00">
-  <meta property="article:modified_time" content="2026-11-07T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-17T08:00:00+04:00">
   <meta property="article:section" content="Cloud architecture">
   <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,7 +54,7 @@
         "https://techstacklab.site/assets/covers/kubernetes-cost-allocation-showback-1200x1200.png"
       ],
       "datePublished": "2026-11-07T08:00:00+04:00",
-      "dateModified": "2026-11-07T08:00:00+04:00",
+      "dateModified": "2026-12-17T08:00:00+04:00",
       "author": {
         "@type": "Organization",
         "name": "TechStack Lab editorial team",
@@ -75,7 +75,7 @@
         "cost allocation",
         "idle cost"
       ],
-      "wordCount": 1294,
+      "wordCount": 1435,
       "inLanguage": "en"
     },
     {
@@ -107,7 +107,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Cloud architecture",
-          "item": "https://techstacklab.site/?cat=cloud"
+          "item": "https://techstacklab.site/cloud-architecture/"
         },
         {
           "@type": "ListItem",
@@ -134,11 +134,11 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
-          <li><a href="/?cat=cloud" data-cat-link="cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security" data-cat-link="security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas" data-cat-link="saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops" data-cat-link="devops">DevOps</a></li>
-          <li><a href="/?cat=ai" data-cat-link="ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
         </ul>
       </nav>
 
@@ -168,13 +168,13 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat=cloud">Cloud architecture</a></li>
+              <li><a href="/cloud-architecture/">Cloud architecture</a></li>
               <li aria-current="page">Kubernetes cost allocation</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture guide</a>
+            <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture guide</a>
             <h1 class="article-title" id="article-title">Kubernetes cost allocation: building a showback model finance will trust</h1>
             <p class="article-dek">A shared cluster produces one bill and many owners. Here is a defensible way to divide it: charge for what teams reserve or use, make idle capacity visible instead of hiding it, and spread shared costs with a rule everyone can check.</p>
             <div class="article-meta">
@@ -189,12 +189,13 @@
           <!-- Living guide: version + review status + changelog (generated from metadata) -->
           <section class="living-guide" aria-label="Guide status">
             <div class="living-guide-head">
-              <span class="badge badge--new">New</span>
-              <p><strong>Living guide, version 1.0.</strong> Sources last checked Nov 7, 2026.</p>
+              <span class="badge badge--updated">Updated Dec 17</span>
+              <p><strong>Living guide, version 1.1.</strong> Sources last checked Dec 17, 2026.</p>
             </div>
             <details>
               <summary>What changed in this guide</summary>
               <ol>
+                <li><time datetime="2026-12-17">Dec 17, 2026</time><span>Added a diagram showing how shared and idle cost is reallocated in the worked example.</span></li>
                 <li><time datetime="2026-11-07">Nov 7, 2026</time><span>First published.</span></li>
               </ol>
             </details>
@@ -271,6 +272,54 @@
   </table>
 </div>
 <p>The totals add back to $7,000 (figures are rounded to the nearest dollar). The report that goes to each team should show both steps: their direct cost, which they control through their requests, and their share of shared and idle cost, which the platform team controls through right-sizing.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 238" role="img" aria-labelledby="dg-kubernetes-cost-allocation-showback-title">
+      <title id="dg-kubernetes-cost-allocation-showback-title">Two-step showback for the worked example. Step 1: the $7,000, 100 vCPU cluster is split by max(request, usage) into Payments $2,100, Search $1,820, Internal tools $700, Platform $560 and Idle $1,820. Step 2: the Platform and Idle costs, $2,380 in total, are spread in proportion to each team's direct cost, giving showback totals of Payments $3,182, Search $2,758 and Internal tools $1,061.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="20" y="20" font-size="12" opacity=".7">Step 1 · direct allocation by max(request, usage) · 100 vCPU, $7,000</text>
+        <rect x="20" y="32" width="192" height="46" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="212" y="32" width="166.4" height="46" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="378.4" y="32" width="64" height="46" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="442.4" y="32" width="51.2" height="46" fill-opacity=".18" style="fill:var(--accent);stroke:var(--accent)"/>
+        <rect x="493.6" y="32" width="166.4" height="46" fill-opacity=".18" style="fill:var(--accent);stroke:var(--accent)"/>
+        <text x="116" y="51" text-anchor="middle" font-size="12" font-weight="600">Payments</text>
+        <text x="116" y="68" text-anchor="middle" font-size="12" opacity=".75">$2,100</text>
+        <text x="295.2" y="51" text-anchor="middle" font-size="12" font-weight="600">Search</text>
+        <text x="295.2" y="68" text-anchor="middle" font-size="12" opacity=".75">$1,820</text>
+        <text x="410.4" y="51" text-anchor="middle" font-size="11" font-weight="600">Internal</text>
+        <text x="410.4" y="68" text-anchor="middle" font-size="11" opacity=".75">$700</text>
+        <text x="468" y="51" text-anchor="middle" font-size="11" font-weight="600">Platform</text>
+        <text x="468" y="68" text-anchor="middle" font-size="11" opacity=".75">$560</text>
+        <text x="576.8" y="51" text-anchor="middle" font-size="12" font-weight="600">Idle</text>
+        <text x="576.8" y="68" text-anchor="middle" font-size="12" opacity=".75">$1,820</text>
+        <path d="M443 86 V92 H659 V86" fill="none" stroke-width="1.5" style="stroke:var(--accent)"/>
+        <text x="551" y="110" text-anchor="middle" font-size="12" font-weight="600">Shared + idle: $2,380</text>
+        <path d="M530 118 L263 154" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 3" marker-end="url(#dg-kubernetes-cost-allocation-showback-arrow)"/>
+        <path d="M551 118 L521 154" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 3" marker-end="url(#dg-kubernetes-cost-allocation-showback-arrow)"/>
+        <path d="M572 118 L642 154" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 3" marker-end="url(#dg-kubernetes-cost-allocation-showback-arrow)"/>
+        <rect x="212" y="158" width="98.9" height="46" fill-opacity=".18" style="fill:var(--accent)"/>
+        <rect x="477.3" y="158" width="85.8" height="46" fill-opacity=".18" style="fill:var(--accent)"/>
+        <rect x="627.1" y="158" width="32.9" height="46" fill-opacity=".18" style="fill:var(--accent)"/>
+        <rect x="20" y="158" width="290.9" height="46" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="310.9" y="158" width="252.2" height="46" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+        <rect x="563.1" y="158" width="96.9" height="46" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+        <text x="116" y="177" text-anchor="middle" font-size="12" font-weight="600">Payments</text>
+        <text x="116" y="194" text-anchor="middle" font-size="12" opacity=".75">$3,182</text>
+        <text x="394.1" y="177" text-anchor="middle" font-size="12" font-weight="600">Search</text>
+        <text x="394.1" y="194" text-anchor="middle" font-size="12" opacity=".75">$2,758</text>
+        <text x="595.1" y="177" text-anchor="middle" font-size="12" font-weight="600">Internal</text>
+        <text x="595.1" y="194" text-anchor="middle" font-size="12" opacity=".75">$1,061</text>
+        <text x="20" y="226" font-size="12" opacity=".7">Step 2 · shared and idle cost spread in proportion to direct cost</text>
+        <rect x="476" y="215" width="12" height="12" fill-opacity=".35" style="fill:var(--accent)"/>
+        <text x="494" y="226" font-size="12" opacity=".7">shared + idle share</text>
+      </g>
+      <defs><marker id="dg-kubernetes-cost-allocation-showback-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Each team's showback has two parts: the direct cost it controls through its requests, and a proportional share of platform and idle cost that the platform team controls through right-sizing.</figcaption>
+</figure>
 <p>The example also shows where the savings are. Payments could cut its direct cost by more than a third by lowering its request towards its usage. Search should raise its request to match real usage, which costs nothing extra under this rule and makes scheduling more predictable. And the platform team could reduce the 26 idle vCPUs by tuning the node pool.</p>
 
 <h2 id="labels">Labels: the foundation everything depends on</h2>
@@ -350,37 +399,37 @@
             <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Multi-cloud cost model</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/multi-cloud-cost-egress-identity/">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</a></h3>
                 <p class="card-dek">A cost model for running workloads across AWS, Azure and Google Cloud: data transfer, duplicated security tooling, fragmented commitment discounts and the people needed to run more than one control plane.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>7 min read</span></div>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>8 min read</span></div>
               </div>
             </article>
             <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Azure governance</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/azure-landing-zones-explained/">Azure landing zones explained: management groups, policy, and subscription vending</a></h3>
                 <p class="card-dek">A plain-language walkthrough of the Azure landing zone reference hierarchy: what each management group is for, where to assign policy and access, and how subscription vending gives teams environments safely.</p>
                 <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
               </div>
             </article>
             <article class="card">
-              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
               <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
-                <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
-                <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
               </div>
             </article>
             <article class="card">
-              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">SaaS procurement</span></div>
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
               <div class="card-body">
-                <a class="cat cat--saas" href="/?cat=saas">SaaS tools</a>
-                <h3 class="card-title"><a href="/saas-tools/saas-security-procurement-checklist/">SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</a></h3>
-                <p class="card-dek">Twelve security questions to settle before signing a SaaS contract — single sign-on, SCIM provisioning, audit logs, data residency, exit terms — and which ones vendors often reserve for their enterprise tier.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
               </div>
             </article>
             </div>
@@ -413,11 +462,11 @@
       <nav aria-label="Categories">
         <h2>Coverage</h2>
         <ul>
-          <li><a href="/?cat=cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops">DevOps</a></li>
-          <li><a href="/?cat=ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

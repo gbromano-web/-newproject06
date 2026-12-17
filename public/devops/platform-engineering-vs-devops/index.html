@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-11-07T08:00:00+04:00">
-  <meta property="article:modified_time" content="2026-11-07T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-17T08:00:00+04:00">
   <meta property="article:section" content="DevOps">
   <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,7 +54,7 @@
         "https://techstacklab.site/assets/covers/platform-engineering-vs-devops-1200x1200.png"
       ],
       "datePublished": "2026-11-07T08:00:00+04:00",
-      "dateModified": "2026-11-07T08:00:00+04:00",
+      "dateModified": "2026-12-17T08:00:00+04:00",
       "author": {
         "@type": "Organization",
         "name": "TechStack Lab editorial team",
@@ -75,7 +75,7 @@
         "cncf",
         "team topologies"
       ],
-      "wordCount": 1141,
+      "wordCount": 1235,
       "inLanguage": "en"
     },
     {
@@ -107,7 +107,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "DevOps",
-          "item": "https://techstacklab.site/?cat=devops"
+          "item": "https://techstacklab.site/devops/"
         },
         {
           "@type": "ListItem",
@@ -134,11 +134,11 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
-          <li><a href="/?cat=cloud" data-cat-link="cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security" data-cat-link="security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas" data-cat-link="saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops" data-cat-link="devops">DevOps</a></li>
-          <li><a href="/?cat=ai" data-cat-link="ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
         </ul>
       </nav>
 
@@ -168,13 +168,13 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat=devops">DevOps</a></li>
+              <li><a href="/devops/">DevOps</a></li>
               <li aria-current="page">Platform engineering vs. DevOps</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--devops" href="/?cat=devops">DevOps analysis</a>
+            <a class="cat cat--devops" href="/devops/">DevOps analysis</a>
             <h1 class="article-title" id="article-title">Platform engineering vs. DevOps: what internal developer platforms actually change</h1>
             <p class="article-dek">Platform engineering doesn&#x27;t replace DevOps; it is one way to make DevOps work at scale. The value comes from treating the platform as a product with real users — and most of the hard decisions are about teams, not tools.</p>
             <div class="article-meta">
@@ -189,12 +189,13 @@
           <!-- Living guide: version + review status + changelog (generated from metadata) -->
           <section class="living-guide" aria-label="Guide status">
             <div class="living-guide-head">
-              <span class="badge badge--new">New</span>
-              <p><strong>Living guide, version 1.0.</strong> Sources last checked Nov 7, 2026.</p>
+              <span class="badge badge--updated">Updated Dec 17</span>
+              <p><strong>Living guide, version 1.1.</strong> Sources last checked Dec 17, 2026.</p>
             </div>
             <details>
               <summary>What changed in this guide</summary>
               <ol>
+                <li><time datetime="2026-12-17">Dec 17, 2026</time><span>Added a diagram of a golden path on an internal developer platform.</span></li>
                 <li><time datetime="2026-11-07">Nov 7, 2026</time><span>First published.</span></li>
               </ol>
             </details>
@@ -226,6 +227,43 @@
   <li><strong>A catalogue</strong> of what exists and who owns it.</li>
 </ul>
 <p>The change for product teams is in the default experience. Without a platform, creating a production-ready service means assembling a dozen tools and filing several tickets. With one, it means choosing a template and getting a working, compliant service that the team then owns and runs.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 206" role="img" aria-labelledby="dg-platform-engineering-vs-devops-title">
+      <title id="dg-platform-engineering-vs-devops-title">With an internal developer platform, a product team chooses a golden-path template and gets a working, compliant service that it then owns and runs. The template packages the platform's self-service capabilities: provisioning, delivery pipelines, observability, guardrails and a catalogue.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="16" y="16" width="150" height="58" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="91" y="40" text-anchor="middle" font-weight="600">Product team</text>
+        <text x="91" y="60" text-anchor="middle" font-size="11" opacity=".75">chooses a template</text>
+        <rect x="250" y="16" width="180" height="58" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="340" y="40" text-anchor="middle" font-weight="700">Golden path</text>
+        <text x="340" y="60" text-anchor="middle" font-size="11" opacity=".75">easiest route, not the only one</text>
+        <rect x="514" y="16" width="150" height="58" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="589" y="40" text-anchor="middle" font-weight="600">Working service</text>
+        <text x="589" y="60" text-anchor="middle" font-size="11" opacity=".75">team owns and runs it</text>
+        <path d="M166 45 H248" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-platform-engineering-vs-devops-arrow)"/>
+        <path d="M430 45 H512" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-platform-engineering-vs-devops-arrow)"/>
+        <path d="M340 108 V76" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-platform-engineering-vs-devops-arrow)"/>
+        <text x="354" y="96" font-size="11" opacity=".7">packages</text>
+        <rect x="16" y="108" width="648" height="88" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>
+        <text x="28" y="127" font-size="12" opacity=".7">Internal developer platform · self-service capabilities</text>
+        <rect x="24" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="84" y="166" text-anchor="middle">Provisioning</text>
+        <rect x="152" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="212" y="166" text-anchor="middle">Pipelines</text>
+        <rect x="280" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="340" y="166" text-anchor="middle">Observability</text>
+        <rect x="408" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="468" y="166" text-anchor="middle">Guardrails</text>
+        <rect x="536" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="596" y="166" text-anchor="middle">Catalogue</text>
+      </g>
+      <defs><marker id="dg-platform-engineering-vs-devops-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Instead of assembling a dozen tools and filing tickets, a product team takes one golden path that already includes the platform's shared capabilities.</figcaption>
+</figure>
 
 <h3>Golden paths</h3>
 <p>A golden path, sometimes called a paved road, is a supported, opinionated route for a common task, such as "build and deploy a containerised API". It packages the platform team's recommended tools and practices so that following them is the easiest option.</p>
@@ -337,37 +375,37 @@
             <article class="card">
               <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
               <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
+                <a class="cat cat--devops" href="/devops/">DevOps</a>
                 <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
                 <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
                 <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
               </div>
             </article>
             <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Multi-cloud cost model</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/multi-cloud-cost-egress-identity/">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</a></h3>
                 <p class="card-dek">A cost model for running workloads across AWS, Azure and Google Cloud: data transfer, duplicated security tooling, fragmented commitment discounts and the people needed to run more than one control plane.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>7 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">SaaS procurement</span></div>
-              <div class="card-body">
-                <a class="cat cat--saas" href="/?cat=saas">SaaS tools</a>
-                <h3 class="card-title"><a href="/saas-tools/saas-security-procurement-checklist/">SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</a></h3>
-                <p class="card-dek">Twelve security questions to settle before signing a SaaS contract — single sign-on, SCIM provisioning, audit logs, data residency, exit terms — and which ones vendors often reserve for their enterprise tier.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Workforce identity</span></div>
-              <div class="card-body">
-                <a class="cat cat--security" href="/?cat=security">Cybersecurity</a>
-                <h3 class="card-title"><a href="/cybersecurity/passkeys-enterprise-rollout/">Passkeys in the enterprise: rollout lessons for workforce identity</a></h3>
-                <p class="card-dek">How to roll out passkeys to employees: synced vs device-bound passkeys, what NIST SP 800-63B-4 allows, attestation and key restrictions, account recovery, and retiring SMS codes without overwhelming the help desk.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>8 min read</span></div>
               </div>
             </article>
             </div>
@@ -400,11 +438,11 @@
       <nav aria-label="Categories">
         <h2>Coverage</h2>
         <ul>
-          <li><a href="/?cat=cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops">DevOps</a></li>
-          <li><a href="/?cat=ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

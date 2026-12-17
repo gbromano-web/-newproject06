@@ -11,7 +11,7 @@
   "keywords": ["saas", "sso", "sso tax", "scim", "audit logs", "procurement", "vendor security", "soc 2", "identity"],
   "published": "2026-11-07",
   "start_here": true,
-  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}],
+  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}, {"v": "1.1", "date": "2026-12-17", "note": "Added a diagram comparing what a cheaper plan and an enterprise tier include."}],
   "changelog_summary": "Twelve questions to settle before you sign, and which ones vendors quietly reserve for their enterprise tier.",
   "takeaways": [
     "Ask which plan includes SSO, SCIM and audit log export before comparing prices; they often sit only in the top tier.",
@@ -36,6 +36,37 @@
 <h2 id="sso-tax">The SSO tax, and why tier matters</h2>
 <p>Many SaaS vendors put single sign-on, and often other security features, only in their most expensive plan. Critics call this the "SSO tax": an organisation that wants employees to sign in through its own identity provider, with its MFA and offboarding, has to pay for an enterprise tier it may not otherwise need.</p>
 <p>Vendors argue that enterprise features cost more to build and support. Security teams counter that single sign-on is a baseline control, not a premium extra. Whatever your view, the practical consequence is the same: <strong>compare plans on the security features you need, not on headline price</strong>. A cheaper plan without SSO means separate passwords, separate MFA and manual offboarding for that tool, which is a cost the security and IT teams carry instead.</p>
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 260" role="img" aria-labelledby="dg-saas-security-procurement-checklist-title">
+      <title id="dg-saas-security-procurement-checklist-title">Two plans compared on security features rather than headline price. On a cheaper plan without SSO, the tool needs separate passwords, separate MFA and manual offboarding, a cost carried by the security and IT teams. The enterprise tier, where vendors often place SSO, SCIM and audit log export, lets employees sign in through your own identity provider with its MFA and offboarding.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="10" width="320" height="240" rx="10" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="170" y="38" text-anchor="middle" font-weight="700">Cheaper plan, no SSO</text>
+        <rect x="40" y="55" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="170" y="77" text-anchor="middle">Separate passwords</text>
+        <rect x="40" y="99" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="170" y="121" text-anchor="middle">Separate MFA</text>
+        <rect x="40" y="143" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="170" y="165" text-anchor="middle">Manual offboarding</text>
+        <path d="M170 182 V205" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-saas-security-procurement-checklist-arrow)"/>
+        <text x="170" y="228" text-anchor="middle" font-size="12" opacity=".8">Cost carried by security and IT</text>
+        <rect x="350" y="10" width="320" height="240" rx="10" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="510" y="38" text-anchor="middle" font-weight="700">Enterprise tier</text>
+        <rect x="380" y="55" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="510" y="77" text-anchor="middle">Single sign-on (SSO)</text>
+        <rect x="380" y="99" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="510" y="121" text-anchor="middle">SCIM provisioning</text>
+        <rect x="380" y="143" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="510" y="165" text-anchor="middle">Audit log export</text>
+        <path d="M510 182 V205" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-saas-security-procurement-checklist-arrow)"/>
+        <text x="510" y="228" text-anchor="middle" font-size="12" opacity=".8">Your IdP, MFA and offboarding</text>
+      </g>
+      <defs><marker id="dg-saas-security-procurement-checklist-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>The "SSO tax" in one picture: a lower headline price can move the cost of identity controls onto your own security and IT teams.</figcaption>
+</figure>
 <p>Ask the vendor to confirm in writing which plan includes each item below.</p>
 
 <h2 id="identity">Identity and access: questions 1 to 4</h2>

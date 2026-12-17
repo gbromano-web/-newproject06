@@ -87,8 +87,8 @@
 
             <figure class="figure">
               <div class="diagram">
-                <svg viewBox="0 0 680 190" role="img" aria-labelledby="diag-title">
-                  <title id="diag-title">Request flow: user and device signals evaluated by Verified Access before reaching the internal app</title>
+                <svg viewBox="0 0 680 190" role="img" aria-labelledby="dg-zt-title">
+                  <title id="dg-zt-title">Request flow: user and device signals evaluated by Verified Access before reaching the internal app</title>
                   <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
                     <rect x="10" y="70" width="120" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
                     <text x="70" y="100" text-anchor="middle">User + device</text>
@@ -96,15 +96,16 @@
                     <text x="270" y="45" text-anchor="middle">Identity provider</text>
                     <rect x="200" y="130" width="140" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
                     <text x="270" y="155" text-anchor="middle">Device posture</text>
-                    <rect x="400" y="65" width="140" height="60" rx="8" fill="none" stroke="#2456e8" stroke-width="2"/>
+                    <rect x="400" y="65" width="140" height="60" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
                     <text x="470" y="92" text-anchor="middle" font-weight="700">Verified Access</text>
                     <text x="470" y="110" text-anchor="middle" font-size="11" opacity=".7">policy per request</text>
                     <rect x="590" y="70" width="80" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
                     <text x="630" y="100" text-anchor="middle">App</text>
-                    <path d="M130 95 H400 M540 95 H590" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#a)"/>
+                    <path d="M130 95 H400" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-zt-arrow)"/>
+                    <path d="M540 95 H590" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-zt-arrow)"/>
                     <path d="M340 40 Q380 40 420 66 M340 150 Q380 150 420 124" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4"/>
                   </g>
-                  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+                  <defs><marker id="dg-zt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
                 </svg>
               </div>
               <figcaption>Each request carries identity and device claims; the policy decides before traffic reaches the application.</figcaption>

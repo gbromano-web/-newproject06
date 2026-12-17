@@ -10,7 +10,7 @@
   "cover_label": "RAG evaluation",
   "keywords": ["rag", "retrieval augmented generation", "llm evaluation", "ragas", "faithfulness", "context precision", "knowledge base", "ai"],
   "published": "2026-11-07",
-  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}],
+  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}, {"v": "1.1", "date": "2026-12-17", "note": "Added a diagram showing how retrieval and generation are scored separately."}],
   "changelog_summary": "Retrieval precision, groundedness, permissions and freshness: how to score an internal assistant before employees stop trusting it.",
   "takeaways": [
     "Evaluate retrieval and generation separately: most bad answers start with the wrong documents.",
@@ -39,6 +39,46 @@
   <li><strong>Generation</strong> writes the answer from those passages. Even with perfect context, the model can ignore it, overstate it, or fill gaps with plausible inventions.</li>
 </ul>
 <p>Measuring only the final answer hides which stage failed. When you score retrieval and generation separately, a drop in quality points straight to where to look: the index, the chunking and the search settings, or the prompt and the model.</p>
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 270" role="img" aria-labelledby="dg-rag-evaluation-scorecard-title">
+      <title id="dg-rag-evaluation-scorecard-title">A RAG pipeline split into two stages scored separately: a question goes to retrieval, which passes passages to generation, which writes the answer. Retrieval is scored by hit rate at k, context precision and context recall; if it drops, check the index, chunking and search settings. Generation is scored by faithfulness, relevance and correctness; if it drops, check the prompt and the model.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="20" width="80" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="50" y="50" text-anchor="middle">Question</text>
+        <rect x="125" y="15" width="200" height="60" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="225" y="41" text-anchor="middle" font-weight="700">1. Retrieval</text>
+        <text x="225" y="60" text-anchor="middle" font-size="11" opacity=".7">finds the passages</text>
+        <rect x="385" y="15" width="200" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="485" y="41" text-anchor="middle" font-weight="700">2. Generation</text>
+        <text x="485" y="60" text-anchor="middle" font-size="11" opacity=".7">writes the answer from them</text>
+        <rect x="605" y="20" width="65" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="637.5" y="50" text-anchor="middle">Answer</text>
+        <text x="355" y="36" text-anchor="middle" font-size="11" opacity=".7">passages</text>
+        <path d="M90 45 H123" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-rag-evaluation-scorecard-arrow)"/>
+        <path d="M325 45 H383" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-rag-evaluation-scorecard-arrow)"/>
+        <path d="M585 45 H603" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-rag-evaluation-scorecard-arrow)"/>
+        <path d="M225 75 V105 M485 75 V105" stroke="currentColor" opacity=".4" fill="none" stroke-dasharray="4 4"/>
+        <rect x="125" y="105" width="200" height="85" rx="8" fill="none" stroke="currentColor" opacity=".35" stroke-dasharray="4 4"/>
+        <text x="225" y="126" text-anchor="middle" font-size="11" opacity=".7">Scored by</text>
+        <text x="225" y="146" text-anchor="middle">Hit rate at k</text>
+        <text x="225" y="164" text-anchor="middle">Context precision</text>
+        <text x="225" y="182" text-anchor="middle">Context recall</text>
+        <rect x="385" y="105" width="200" height="85" rx="8" fill="none" stroke="currentColor" opacity=".35" stroke-dasharray="4 4"/>
+        <text x="485" y="126" text-anchor="middle" font-size="11" opacity=".7">Scored by</text>
+        <text x="485" y="146" text-anchor="middle">Faithfulness</text>
+        <text x="485" y="164" text-anchor="middle">Relevance</text>
+        <text x="485" y="182" text-anchor="middle">Correctness</text>
+        <text x="225" y="220" text-anchor="middle" font-size="11" opacity=".7">If it drops, check:</text>
+        <text x="225" y="240" text-anchor="middle">index · chunking · search</text>
+        <text x="485" y="220" text-anchor="middle" font-size="11" opacity=".7">If it drops, check:</text>
+        <text x="485" y="240" text-anchor="middle">prompt · model</text>
+      </g>
+      <defs><marker id="dg-rag-evaluation-scorecard-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Scoring each stage on its own metrics tells you whether a bad answer started with the wrong documents or with the model.</figcaption>
+</figure>
 
 <h2 id="test-set">Build a test set from real questions</h2>
 <p>Evaluation is only as good as the questions you test with. Build a set of a few hundred questions, and keep growing it:</p>

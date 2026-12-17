@@ -1,0 +1,19 @@
+<!--meta
+{
+  "title": "Cloud architecture guides — TechStack Lab",
+  "description": "Source-checked guides to enterprise cloud architecture: multi-cloud costs, Azure landing zones and Kubernetes cost allocation, with worked examples and diagrams.",
+  "h1": "Cloud architecture",
+  "lead": "How to structure, govern and pay for enterprise cloud estates, written for the architects and platform teams who have to run them."
+}
+-->
+<h2 id="what-we-cover">What this section covers</h2>
+<p>Most cloud problems that reach a leadership meeting are not about a single service. They are about structure and money: how accounts and subscriptions are organised, who is allowed to create what, and why the monthly bill does not match anyone's forecast. The guides in this section deal with those questions directly. Each one explains the mechanism first, then works through a realistic example with the numbers shown, so you can repeat the reasoning with your own figures.</p>
+<p>We link every pricing figure and limit to the provider's official documentation, because cloud prices and quotas change often. Where a number is used in a worked example, treat it as an illustration of the method rather than a quote for your contract.</p>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+  <li><strong>Deciding whether to run more than one cloud?</strong> Read <a href="/cloud-architecture/multi-cloud-cost-egress-identity/">the real cost of multi-cloud</a> first. It shows how data transfer, duplicated identity and extra operational work add up, with a per-flow cost model.</li>
+  <li><strong>Setting up or cleaning up Azure?</strong> <a href="/cloud-architecture/azure-landing-zones-explained/">Azure landing zones explained</a> walks through management groups, policy assignment and subscription vending.</li>
+  <li><strong>Running shared Kubernetes clusters?</strong> <a href="/cloud-architecture/kubernetes-cost-allocation-showback/">Kubernetes cost allocation</a> builds a showback model step by step, including how to split idle and shared capacity fairly.</li>
+</ul>
+<h2 id="related-sections">Related reading</h2>
+<p>Cloud cost and structure decisions overlap with how platform teams work, so the <a href="/devops/">DevOps section</a> is a natural next stop — particularly the guide to Terraform state at scale. For identity-aware access to cloud workloads, see <a href="/cybersecurity/">Cybersecurity</a>.</p>

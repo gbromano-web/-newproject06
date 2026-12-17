@@ -10,7 +10,7 @@
   "cover_label": "ITSM automation",
   "keywords": ["ai agents", "agentic ai", "itsm", "service desk", "change management", "itil", "automation", "runbooks"],
   "published": "2026-11-07",
-  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}],
+  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}, {"v": "1.1", "date": "2026-12-17", "note": "Added a diagram mapping change types to what an agent may do on its own."}],
   "changelog_summary": "Ticket triage, runbook execution and change approvals, mapped to an autonomy level you can defend in an audit.",
   "takeaways": [
     "Decide autonomy per task, not per tool: the same agent can draft one thing and act on another.",
@@ -69,6 +69,44 @@
   <li><strong>Normal changes</strong> can be drafted and assessed by an agent, but approved by people.</li>
   <li><strong>Emergency changes</strong> need human judgement under pressure. Agents can gather data and propose actions; a person decides.</li>
 </ul>
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 230" role="img" aria-labelledby="dg-agentic-workflows-itsm-title">
+      <title id="dg-agentic-workflows-itsm-title">An action an agent wants to take is routed by its existing change type. A standard change is pre-authorised, so the agent can execute it on its own. A normal change can be drafted and assessed by the agent, but people approve it. An emergency change needs human judgement: the agent gathers data and proposes actions, and a person decides.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="85" width="130" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="75" y="111" text-anchor="middle" font-weight="700">Agent action</text>
+        <text x="75" y="129" text-anchor="middle" font-size="11" opacity=".7">which change type?</text>
+        <rect x="230" y="15" width="150" height="50" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="305" y="37" text-anchor="middle" font-weight="700">Standard</text>
+        <text x="305" y="54" text-anchor="middle" font-size="11" opacity=".7">pre-authorised</text>
+        <rect x="230" y="90" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="305" y="112" text-anchor="middle" font-weight="700">Normal</text>
+        <text x="305" y="129" text-anchor="middle" font-size="11" opacity=".7">neither of the others</text>
+        <rect x="230" y="165" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="305" y="187" text-anchor="middle" font-weight="700">Emergency</text>
+        <text x="305" y="204" text-anchor="middle" font-size="11" opacity=".7">as soon as possible</text>
+        <rect x="470" y="15" width="200" height="50" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="570" y="37" text-anchor="middle">Agent executes</text>
+        <text x="570" y="54" text-anchor="middle" font-size="11" opacity=".7">on its own, and records it</text>
+        <rect x="470" y="90" width="200" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="570" y="112" text-anchor="middle">Agent drafts and assesses</text>
+        <text x="570" y="129" text-anchor="middle" font-size="11" opacity=".7">people approve</text>
+        <rect x="470" y="165" width="200" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="570" y="187" text-anchor="middle">Agent proposes</text>
+        <text x="570" y="204" text-anchor="middle" font-size="11" opacity=".7">a person decides</text>
+        <path d="M140 115 C185 115 185 40 228 40" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-agentic-workflows-itsm-arrow)"/>
+        <path d="M140 115 H228" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-agentic-workflows-itsm-arrow)"/>
+        <path d="M140 115 C185 115 185 190 228 190" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-agentic-workflows-itsm-arrow)"/>
+        <path d="M380 40 H468" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-agentic-workflows-itsm-arrow)"/>
+        <path d="M380 115 H468" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-agentic-workflows-itsm-arrow)"/>
+        <path d="M380 190 H468" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-agentic-workflows-itsm-arrow)"/>
+      </g>
+      <defs><marker id="dg-agentic-workflows-itsm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>The change types you already use mark the boundary: only pre-approved standard changes run without a human decision.</figcaption>
+</figure>
 <p>Using existing categories also helps with auditors: you can explain agent behaviour in terms the change process already defines.</p>
 
 <h2 id="controls">Controls every agent needs</h2>

@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-11-07T08:00:00+04:00">
-  <meta property="article:modified_time" content="2026-11-07T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-17T08:00:00+04:00">
   <meta property="article:section" content="Cybersecurity">
   <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,7 +54,7 @@
         "https://techstacklab.site/assets/covers/passkeys-enterprise-rollout-1200x1200.png"
       ],
       "datePublished": "2026-11-07T08:00:00+04:00",
-      "dateModified": "2026-11-07T08:00:00+04:00",
+      "dateModified": "2026-12-17T08:00:00+04:00",
       "author": {
         "@type": "Organization",
         "name": "TechStack Lab editorial team",
@@ -75,7 +75,7 @@
         "entra id",
         "device-bound"
       ],
-      "wordCount": 1198,
+      "wordCount": 1316,
       "inLanguage": "en"
     },
     {
@@ -107,7 +107,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Cybersecurity",
-          "item": "https://techstacklab.site/?cat=security"
+          "item": "https://techstacklab.site/cybersecurity/"
         },
         {
           "@type": "ListItem",
@@ -134,11 +134,11 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
-          <li><a href="/?cat=cloud" data-cat-link="cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security" data-cat-link="security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas" data-cat-link="saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops" data-cat-link="devops">DevOps</a></li>
-          <li><a href="/?cat=ai" data-cat-link="ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
         </ul>
       </nav>
 
@@ -168,20 +168,20 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat=security">Cybersecurity</a></li>
+              <li><a href="/cybersecurity/">Cybersecurity</a></li>
               <li aria-current="page">Passkeys in the enterprise</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--security" href="/?cat=security">Cybersecurity guide</a>
+            <a class="cat cat--security" href="/cybersecurity/">Cybersecurity guide</a>
             <h1 class="article-title" id="article-title">Passkeys in the enterprise: rollout lessons for workforce identity</h1>
             <p class="article-dek">Passkeys finally give organisations a phishing-resistant sign-in that people don&#x27;t hate. The hard parts of a rollout are policy choices — which passkeys to accept, for whom, and how people recover when they lose a device.</p>
             <div class="article-meta">
               <span class="avatar" aria-hidden="true">TL</span>
               <div class="byline">
                 <span>By <strong><a href="/about.html#editorial">TechStack Lab editorial team</a></strong></span>
-                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">5 min read</span></span>
+                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">6 min read</span></span>
               </div>
             </div>
           </header>
@@ -189,12 +189,13 @@
           <!-- Living guide: version + review status + changelog (generated from metadata) -->
           <section class="living-guide" aria-label="Guide status">
             <div class="living-guide-head">
-              <span class="badge badge--new">New</span>
-              <p><strong>Living guide, version 1.0.</strong> Sources last checked Nov 7, 2026.</p>
+              <span class="badge badge--updated">Updated Dec 17</span>
+              <p><strong>Living guide, version 1.1.</strong> Sources last checked Dec 17, 2026.</p>
             </div>
             <details>
               <summary>What changed in this guide</summary>
               <ol>
+                <li><time datetime="2026-12-17">Dec 17, 2026</time><span>Added a diagram explaining why passkeys resist phishing.</span></li>
                 <li><time datetime="2026-11-07">Nov 7, 2026</time><span>First published.</span></li>
               </ol>
             </details>
@@ -219,6 +220,38 @@
   <li><strong>There is no shared secret to steal.</strong> Nothing the user types or reads can be replayed elsewhere, because the private key never leaves the authenticator.</li>
 </ul>
 <p>That is why passkeys are a phishing-resistant method in the sense used by CISA and NIST guidance, unlike SMS codes, authenticator app codes and simple push approvals.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 226" role="img" aria-labelledby="dg-passkeys-enterprise-rollout-title">
+      <title id="dg-passkeys-enterprise-rollout-title">Why passkeys resist phishing: the private key stays in the authenticator, unlocked by fingerprint, face or device PIN. The browser checks the domain, so the passkey can only be used on the registered domain that holds the public key; a look-alike domain cannot request it, and nothing the user types or reads can be replayed elsewhere.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="16" y="70" width="156" height="64" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="94" y="97" text-anchor="middle" font-weight="600">Authenticator</text>
+        <text x="94" y="117" text-anchor="middle" font-size="11" opacity=".75">private key stays here</text>
+        <text x="94" y="156" text-anchor="middle" font-size="11" opacity=".7">unlocked by fingerprint,</text>
+        <text x="94" y="171" text-anchor="middle" font-size="11" opacity=".7">face or device PIN</text>
+        <rect x="236" y="70" width="170" height="64" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="321" y="97" text-anchor="middle" font-weight="700">Browser</text>
+        <text x="321" y="117" text-anchor="middle" font-size="11" opacity=".75">checks the domain</text>
+        <rect x="480" y="18" width="184" height="58" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="572" y="42" text-anchor="middle" font-weight="600">Registered domain</text>
+        <text x="572" y="62" text-anchor="middle" font-size="11" opacity=".75">holds the public key</text>
+        <rect x="480" y="128" width="184" height="58" rx="8" fill="none" stroke="currentColor" opacity=".45" stroke-dasharray="5 4"/>
+        <text x="572" y="152" text-anchor="middle" font-weight="600" opacity=".8">Look-alike domain</text>
+        <text x="572" y="172" text-anchor="middle" font-size="11" opacity=".7">cannot request the passkey</text>
+        <path d="M172 102 H234" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-passkeys-enterprise-rollout-arrow)"/>
+        <path d="M406 90 L478 52" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-passkeys-enterprise-rollout-arrow)"/>
+        <path d="M406 114 L478 152" stroke="currentColor" opacity=".4" fill="none" stroke-dasharray="4 4"/>
+        <circle cx="442" cy="133" r="9" fill="none" stroke="currentColor" opacity=".6"/>
+        <path d="M438 129 L446 137 M446 129 L438 137" stroke="currentColor" stroke-width="1.5" opacity=".8"/>
+        <text x="340" y="214" text-anchor="middle" font-size="12" opacity=".7">No shared secret: nothing the user types or reads can be replayed elsewhere</text>
+      </g>
+      <defs><marker id="dg-passkeys-enterprise-rollout-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>The browser, not the user, decides where a passkey can be used, so a convincing fake page has nothing to collect.</figcaption>
+</figure>
 
 <h2 id="synced-vs-device-bound">Synced versus device-bound passkeys</h2>
 <p>The first policy decision is which kinds of passkey to accept.</p>
@@ -346,37 +379,37 @@
             <article class="card">
               <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Zero trust on AWS</span></div>
               <div class="card-body">
-                <a class="cat cat--security" href="/?cat=security">Cybersecurity</a>
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
                 <h3 class="card-title"><a href="/cybersecurity/zero-trust-aws-replace-vpn/">Zero Trust on AWS: replacing your VPN with identity-aware access</a></h3>
                 <p class="card-dek">A phased plan to replace a corporate VPN with identity-aware access on AWS using Verified Access, your identity provider and device posture signals, with Cedar policy examples.</p>
                 <div class="card-meta"><span><time datetime="2026-11-06">Nov 6</time></span><span>5 min read</span></div>
               </div>
             </article>
             <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Multi-cloud cost model</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/multi-cloud-cost-egress-identity/">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</a></h3>
                 <p class="card-dek">A cost model for running workloads across AWS, Azure and Google Cloud: data transfer, duplicated security tooling, fragmented commitment discounts and the people needed to run more than one control plane.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>7 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
-              <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
-                <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
-                <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">SaaS procurement</span></div>
-              <div class="card-body">
-                <a class="cat cat--saas" href="/?cat=saas">SaaS tools</a>
-                <h3 class="card-title"><a href="/saas-tools/saas-security-procurement-checklist/">SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</a></h3>
-                <p class="card-dek">Twelve security questions to settle before signing a SaaS contract — single sign-on, SCIM provisioning, audit logs, data residency, exit terms — and which ones vendors often reserve for their enterprise tier.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>8 min read</span></div>
               </div>
             </article>
             </div>
@@ -409,11 +442,11 @@
       <nav aria-label="Categories">
         <h2>Coverage</h2>
         <ul>
-          <li><a href="/?cat=cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops">DevOps</a></li>
-          <li><a href="/?cat=ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

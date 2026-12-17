@@ -10,7 +10,7 @@
   "cover_label": "Workforce identity",
   "keywords": ["passkeys", "fido2", "webauthn", "phishing-resistant mfa", "identity", "nist 800-63b", "entra id", "device-bound"],
   "published": "2026-11-07",
-  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}],
+  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}, {"v": "1.1", "date": "2026-12-17", "note": "Added a diagram explaining why passkeys resist phishing."}],
   "changelog_summary": "Synced vs device-bound passkeys, what NIST SP 800-63B-4 allows, recovery flows, and retiring SMS codes without flooding the help desk.",
   "takeaways": [
     "Passkeys are phishing-resistant because each credential is bound to the site it was created for.",
@@ -40,6 +40,38 @@
   <li><strong>There is no shared secret to steal.</strong> Nothing the user types or reads can be replayed elsewhere, because the private key never leaves the authenticator.</li>
 </ul>
 <p>That is why passkeys are a phishing-resistant method in the sense used by CISA and NIST guidance, unlike SMS codes, authenticator app codes and simple push approvals.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 226" role="img" aria-labelledby="dg-passkeys-enterprise-rollout-title">
+      <title id="dg-passkeys-enterprise-rollout-title">Why passkeys resist phishing: the private key stays in the authenticator, unlocked by fingerprint, face or device PIN. The browser checks the domain, so the passkey can only be used on the registered domain that holds the public key; a look-alike domain cannot request it, and nothing the user types or reads can be replayed elsewhere.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="16" y="70" width="156" height="64" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="94" y="97" text-anchor="middle" font-weight="600">Authenticator</text>
+        <text x="94" y="117" text-anchor="middle" font-size="11" opacity=".75">private key stays here</text>
+        <text x="94" y="156" text-anchor="middle" font-size="11" opacity=".7">unlocked by fingerprint,</text>
+        <text x="94" y="171" text-anchor="middle" font-size="11" opacity=".7">face or device PIN</text>
+        <rect x="236" y="70" width="170" height="64" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="321" y="97" text-anchor="middle" font-weight="700">Browser</text>
+        <text x="321" y="117" text-anchor="middle" font-size="11" opacity=".75">checks the domain</text>
+        <rect x="480" y="18" width="184" height="58" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="572" y="42" text-anchor="middle" font-weight="600">Registered domain</text>
+        <text x="572" y="62" text-anchor="middle" font-size="11" opacity=".75">holds the public key</text>
+        <rect x="480" y="128" width="184" height="58" rx="8" fill="none" stroke="currentColor" opacity=".45" stroke-dasharray="5 4"/>
+        <text x="572" y="152" text-anchor="middle" font-weight="600" opacity=".8">Look-alike domain</text>
+        <text x="572" y="172" text-anchor="middle" font-size="11" opacity=".7">cannot request the passkey</text>
+        <path d="M172 102 H234" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-passkeys-enterprise-rollout-arrow)"/>
+        <path d="M406 90 L478 52" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-passkeys-enterprise-rollout-arrow)"/>
+        <path d="M406 114 L478 152" stroke="currentColor" opacity=".4" fill="none" stroke-dasharray="4 4"/>
+        <circle cx="442" cy="133" r="9" fill="none" stroke="currentColor" opacity=".6"/>
+        <path d="M438 129 L446 137 M446 129 L438 137" stroke="currentColor" stroke-width="1.5" opacity=".8"/>
+        <text x="340" y="214" text-anchor="middle" font-size="12" opacity=".7">No shared secret: nothing the user types or reads can be replayed elsewhere</text>
+      </g>
+      <defs><marker id="dg-passkeys-enterprise-rollout-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>The browser, not the user, decides where a passkey can be used, so a convincing fake page has nothing to collect.</figcaption>
+</figure>
 
 <h2 id="synced-vs-device-bound">Synced versus device-bound passkeys</h2>
 <p>The first policy decision is which kinds of passkey to accept.</p>

@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-11-07T08:00:00+04:00">
-  <meta property="article:modified_time" content="2026-11-07T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-17T08:00:00+04:00">
   <meta property="article:section" content="SaaS tools">
   <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,7 +54,7 @@
         "https://techstacklab.site/assets/covers/saas-security-procurement-checklist-1200x1200.png"
       ],
       "datePublished": "2026-11-07T08:00:00+04:00",
-      "dateModified": "2026-11-07T08:00:00+04:00",
+      "dateModified": "2026-12-17T08:00:00+04:00",
       "author": {
         "@type": "Organization",
         "name": "TechStack Lab editorial team",
@@ -76,7 +76,7 @@
         "soc 2",
         "identity"
       ],
-      "wordCount": 1172,
+      "wordCount": 1289,
       "inLanguage": "en"
     },
     {
@@ -108,7 +108,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "SaaS tools",
-          "item": "https://techstacklab.site/?cat=saas"
+          "item": "https://techstacklab.site/saas-tools/"
         },
         {
           "@type": "ListItem",
@@ -135,11 +135,11 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
-          <li><a href="/?cat=cloud" data-cat-link="cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security" data-cat-link="security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas" data-cat-link="saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops" data-cat-link="devops">DevOps</a></li>
-          <li><a href="/?cat=ai" data-cat-link="ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
         </ul>
       </nav>
 
@@ -169,20 +169,20 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat=saas">SaaS tools</a></li>
+              <li><a href="/saas-tools/">SaaS tools</a></li>
               <li aria-current="page">SaaS procurement checklist</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--saas" href="/?cat=saas">SaaS tools buyer&#x27;s guide</a>
+            <a class="cat cat--saas" href="/saas-tools/">SaaS tools buyer&#x27;s guide</a>
             <h1 class="article-title" id="article-title">SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</h1>
             <p class="article-dek">The cheapest time to get a security requirement into a SaaS contract is before you sign it. These twelve questions cover identity, logging, data and exit terms, with the answers that should make you pause.</p>
             <div class="article-meta">
               <span class="avatar" aria-hidden="true">TL</span>
               <div class="byline">
                 <span>By <strong><a href="/about.html#editorial">TechStack Lab editorial team</a></strong></span>
-                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">5 min read</span></span>
+                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">6 min read</span></span>
               </div>
             </div>
           </header>
@@ -190,12 +190,13 @@
           <!-- Living guide: version + review status + changelog (generated from metadata) -->
           <section class="living-guide" aria-label="Guide status">
             <div class="living-guide-head">
-              <span class="badge badge--new">New</span>
-              <p><strong>Living guide, version 1.0.</strong> Sources last checked Nov 7, 2026.</p>
+              <span class="badge badge--updated">Updated Dec 17</span>
+              <p><strong>Living guide, version 1.1.</strong> Sources last checked Dec 17, 2026.</p>
             </div>
             <details>
               <summary>What changed in this guide</summary>
               <ol>
+                <li><time datetime="2026-12-17">Dec 17, 2026</time><span>Added a diagram comparing what a cheaper plan and an enterprise tier include.</span></li>
                 <li><time datetime="2026-11-07">Nov 7, 2026</time><span>First published.</span></li>
               </ol>
             </details>
@@ -215,6 +216,37 @@
 <h2 id="sso-tax">The SSO tax, and why tier matters</h2>
 <p>Many SaaS vendors put single sign-on, and often other security features, only in their most expensive plan. Critics call this the "SSO tax": an organisation that wants employees to sign in through its own identity provider, with its MFA and offboarding, has to pay for an enterprise tier it may not otherwise need.</p>
 <p>Vendors argue that enterprise features cost more to build and support. Security teams counter that single sign-on is a baseline control, not a premium extra. Whatever your view, the practical consequence is the same: <strong>compare plans on the security features you need, not on headline price</strong>. A cheaper plan without SSO means separate passwords, separate MFA and manual offboarding for that tool, which is a cost the security and IT teams carry instead.</p>
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 260" role="img" aria-labelledby="dg-saas-security-procurement-checklist-title">
+      <title id="dg-saas-security-procurement-checklist-title">Two plans compared on security features rather than headline price. On a cheaper plan without SSO, the tool needs separate passwords, separate MFA and manual offboarding, a cost carried by the security and IT teams. The enterprise tier, where vendors often place SSO, SCIM and audit log export, lets employees sign in through your own identity provider with its MFA and offboarding.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="10" width="320" height="240" rx="10" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="170" y="38" text-anchor="middle" font-weight="700">Cheaper plan, no SSO</text>
+        <rect x="40" y="55" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="170" y="77" text-anchor="middle">Separate passwords</text>
+        <rect x="40" y="99" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="170" y="121" text-anchor="middle">Separate MFA</text>
+        <rect x="40" y="143" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="170" y="165" text-anchor="middle">Manual offboarding</text>
+        <path d="M170 182 V205" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-saas-security-procurement-checklist-arrow)"/>
+        <text x="170" y="228" text-anchor="middle" font-size="12" opacity=".8">Cost carried by security and IT</text>
+        <rect x="350" y="10" width="320" height="240" rx="10" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="510" y="38" text-anchor="middle" font-weight="700">Enterprise tier</text>
+        <rect x="380" y="55" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="510" y="77" text-anchor="middle">Single sign-on (SSO)</text>
+        <rect x="380" y="99" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="510" y="121" text-anchor="middle">SCIM provisioning</text>
+        <rect x="380" y="143" width="260" height="34" rx="6" fill="none" stroke="currentColor" opacity=".4"/>
+        <text x="510" y="165" text-anchor="middle">Audit log export</text>
+        <path d="M510 182 V205" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-saas-security-procurement-checklist-arrow)"/>
+        <text x="510" y="228" text-anchor="middle" font-size="12" opacity=".8">Your IdP, MFA and offboarding</text>
+      </g>
+      <defs><marker id="dg-saas-security-procurement-checklist-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>The "SSO tax" in one picture: a lower headline price can move the cost of identity controls onto your own security and IT teams.</figcaption>
+</figure>
 <p>Ask the vendor to confirm in writing which plan includes each item below.</p>
 
 <h2 id="identity">Identity and access: questions 1 to 4</h2>
@@ -332,38 +364,38 @@
             <div class="section-head"><h2 id="related-heading">Related guides</h2></div>
             <div class="grid">
             <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Multi-cloud cost model</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/multi-cloud-cost-egress-identity/">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</a></h3>
                 <p class="card-dek">A cost model for running workloads across AWS, Azure and Google Cloud: data transfer, duplicated security tooling, fragmented commitment discounts and the people needed to run more than one control plane.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>7 min read</span></div>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>8 min read</span></div>
               </div>
             </article>
             <article class="card">
               <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
               <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
+                <a class="cat cat--devops" href="/devops/">DevOps</a>
                 <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
                 <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Platform engineering</span></div>
-              <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
-                <h3 class="card-title"><a href="/devops/platform-engineering-vs-devops/">Platform engineering vs. DevOps: what internal developer platforms actually change</a></h3>
-                <p class="card-dek">What platform engineering adds to DevOps, how internal developer platforms and golden paths work, how to judge maturity with the CNCF model, and the organisational questions to settle before buying a developer portal.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Workforce identity</span></div>
-              <div class="card-body">
-                <a class="cat cat--security" href="/?cat=security">Cybersecurity</a>
-                <h3 class="card-title"><a href="/cybersecurity/passkeys-enterprise-rollout/">Passkeys in the enterprise: rollout lessons for workforce identity</a></h3>
-                <p class="card-dek">How to roll out passkeys to employees: synced vs device-bound passkeys, what NIST SP 800-63B-4 allows, attestation and key restrictions, account recovery, and retiring SMS codes without overwhelming the help desk.</p>
                 <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
               </div>
             </article>
@@ -397,11 +429,11 @@
       <nav aria-label="Categories">
         <h2>Coverage</h2>
         <ul>
-          <li><a href="/?cat=cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops">DevOps</a></li>
-          <li><a href="/?cat=ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

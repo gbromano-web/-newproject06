@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI workflow guides for enterprise IT — TechStack Lab</title>
+  <meta name="description" content="Guides to using AI in enterprise operations: evaluating RAG pipelines with a practical scorecard and deciding where agentic automation in ITSM needs a human.">
+  <link rel="canonical" href="https://techstacklab.site/ai-workflows/">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TechStack Lab">
+  <meta property="og:title" content="AI workflow guides for enterprise IT — TechStack Lab">
+  <meta property="og:description" content="Guides to using AI in enterprise operations: evaluating RAG pipelines with a practical scorecard and deciding where agentic automation in ITSM needs a human.">
+  <meta property="og:url" content="https://techstacklab.site/ai-workflows/">
+  <meta property="og:image" content="https://techstacklab.site/assets/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Theme set before paint (prevents flash) -->
+  <script>(function(){try{var t=localStorage.getItem('tsl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google AdSense site verification (the ad library itself is lazy-loaded by adsense-config.js) -->
+  <meta name="google-adsense-account" content="ca-pub-6723626743879731">
+
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="TechStack Lab — new and updated guides" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://techstacklab.site/ai-workflows/#page",
+      "url": "https://techstacklab.site/ai-workflows/",
+      "name": "AI workflows",
+      "description": "Guides to using AI in enterprise operations: evaluating RAG pipelines with a practical scorecard and deciding where agentic automation in ITSM needs a human.",
+      "isPartOf": {
+        "@id": "https://techstacklab.site/#website"
+      },
+      "publisher": {
+        "@id": "https://techstacklab.site/#organization"
+      },
+      "inLanguage": "en",
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://techstacklab.site/ai-workflows/rag-evaluation-scorecard/",
+            "name": "Evaluating RAG pipelines for internal knowledge bases: a practical scorecard"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://techstacklab.site/ai-workflows/agentic-workflows-itsm/",
+            "name": "Agentic workflows in ITSM: where automation helps and where it needs a human"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://techstacklab.site/#organization",
+      "name": "TechStack Lab",
+      "url": "https://techstacklab.site/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techstacklab.site/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "gbromano.5bdf@gmail.com",
+      "publishingPrinciples": "https://techstacklab.site/about.html#editorial",
+      "correctionsPolicy": "https://techstacklab.site/about.html#corrections",
+      "actionableFeedbackPolicy": "https://techstacklab.site/contact.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techstacklab.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI workflows"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TechStack Lab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="brand-name">TechStack <span>Lab</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <form class="search" role="search" action="/" method="get" id="siteSearch">
+        <label for="q" class="sr-only">Search TechStack Lab</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, tools, topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">AI workflows</li>
+        </ol>
+      </nav>
+      <header class="page-header">
+        <p class="eyebrow">2 guides</p>
+        <h1 class="page-title">AI workflows</h1>
+        <p class="page-lead">Putting AI to work inside IT operations and internal knowledge systems, with the controls that make it trustworthy.</p>
+      </header>
+
+      <section class="related" aria-labelledby="guides-heading">
+        <div class="section-head"><h2 id="guides-heading">Guides in AI workflows</h2></div>
+        <div class="grid">
+            <article class="card">
+              <div class="card-art art art--ai"><div class="card-badges"></div><span class="art-label">RAG evaluation</span></div>
+              <div class="card-body">
+                <a class="cat cat--ai" href="/ai-workflows/">AI workflows</a>
+                <h3 class="card-title"><a href="/ai-workflows/rag-evaluation-scorecard/">Evaluating RAG pipelines for internal knowledge bases: a practical scorecard</a></h3>
+                <p class="card-dek">How to evaluate a retrieval-augmented generation assistant before employees rely on it: building a test set, measuring retrieval and faithfulness, permission-aware retrieval, freshness, and a scorecard to track releases.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>6 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--ai"><div class="card-badges"></div><span class="art-label">ITSM automation</span></div>
+              <div class="card-body">
+                <a class="cat cat--ai" href="/ai-workflows/">AI workflows</a>
+                <h3 class="card-title"><a href="/ai-workflows/agentic-workflows-itsm/">Agentic workflows in ITSM: where automation helps and where it needs a human</a></h3>
+                <p class="card-dek">How to introduce AI agents into IT service management safely: an autonomy scale, mapping triage, runbooks and change approvals to it, the controls agents need, and how to stay auditable.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+        </div>
+      </section>
+
+      <div class="legal section-intro">
+<h2 id="what-we-cover">What this section covers</h2>
+<p>Enterprise AI projects rarely fail because a model is not capable enough. They fail because nobody measured whether answers were correct, or because an automated action reached production without the right approval. The guides in this section focus on those two problems: how to evaluate AI systems with evidence, and how to decide which tasks an AI agent may perform on its own.</p>
+<p>We describe methods and controls rather than ranking models, because model capabilities change quickly. Where a guide refers to a framework or metric, it links to the original documentation so you can check the definition.</p>
+<h2 id="where-to-start">Where to start</h2>
+<ul>
+  <li><strong>Building a knowledge assistant?</strong> <a href="/ai-workflows/rag-evaluation-scorecard/">Evaluating RAG pipelines</a> shows how to score retrieval and generation separately, build a test set from real questions, and track results over time.</li>
+  <li><strong>Adding agents to your service desk?</strong> <a href="/ai-workflows/agentic-workflows-itsm/">Agentic workflows in ITSM</a> uses the change types you already have — standard, normal and emergency — to set what an agent may do alone and where a person must approve.</li>
+</ul>
+<h2 id="related-sections">Related reading</h2>
+<p>AI systems that read internal data inherit your identity and access model, so the <a href="/cybersecurity/">Cybersecurity</a> guides are relevant. For the platform work that hosts these systems, see <a href="/devops/">DevOps</a>.</p>
+      </div>
+
+      <section aria-labelledby="other-sections" style="margin-top:32px">
+        <h2 id="other-sections" style="font-size:1.1rem;margin-bottom:12px">Other sections</h2>
+        <ul class="pills">
+          <li><a class="pill" href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a class="pill" href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a class="pill" href="/saas-tools/">SaaS tools</a></li>
+          <li><a class="pill" href="/devops/">DevOps</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="TechStack Lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="brand-name">TechStack <span>Lab</span></span>
+        </a>
+        <p>Independent, source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows. Advertising never influences editorial coverage.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Coverage</h2>
+        <ul>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/about.html#editorial">Editorial guidelines</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms and disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> TechStack Lab. All rights reserved.</p>
+      <button class="link-btn" type="button" data-open-consent>Cookie settings</button>
+    </div>
+  </footer>
+
+
+  <!-- ===================== CONSENT BANNER ===================== -->
+  <div class="consent" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Your privacy choices</h2>
+    <p>We use cookies to keep the site working and, with your permission, to measure traffic and show ads — including personalized ads from Google and its partners. You can change this anytime via “Cookie settings”. <a href="/privacy.html#cookies">Learn more</a>.</p>
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <label class="toggle-row"><span>Strictly necessary<small>Theme, consent choice, security. Always on.</small></span><input type="checkbox" checked disabled></label>
+      <label class="toggle-row"><span>Analytics<small>Anonymous traffic measurement.</small></span><input type="checkbox" id="c-analytics"></label>
+      <label class="toggle-row"><span>Advertising<small>Store ad cookies to serve and measure ads.</small></span><input type="checkbox" id="c-ads"></label>
+      <label class="toggle-row"><span>Ad personalization<small>Tailor ads to your interests across sites.</small></span><input type="checkbox" id="c-personalization"></label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn--ghost" type="button" data-consent="reject">Reject non-essential</button>
+      <button class="btn btn--ghost" type="button" data-consent="customize" id="consentCustomize">Customize</button>
+      <button class="btn" type="button" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+
+  <script src="/adsense-config.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

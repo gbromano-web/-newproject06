@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-11-07T08:00:00+04:00">
-  <meta property="article:modified_time" content="2026-11-07T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-17T08:00:00+04:00">
   <meta property="article:section" content="Cloud architecture">
   <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,7 +54,7 @@
         "https://techstacklab.site/assets/covers/multi-cloud-cost-egress-identity-1200x1200.png"
       ],
       "datePublished": "2026-11-07T08:00:00+04:00",
-      "dateModified": "2026-11-07T08:00:00+04:00",
+      "dateModified": "2026-12-17T08:00:00+04:00",
       "author": {
         "@type": "Organization",
         "name": "TechStack Lab editorial team",
@@ -75,7 +75,7 @@
         "Google Cloud",
         "cloud cost"
       ],
-      "wordCount": 1712,
+      "wordCount": 1862,
       "inLanguage": "en"
     },
     {
@@ -107,7 +107,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Cloud architecture",
-          "item": "https://techstacklab.site/?cat=cloud"
+          "item": "https://techstacklab.site/cloud-architecture/"
         },
         {
           "@type": "ListItem",
@@ -134,11 +134,11 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
-          <li><a href="/?cat=cloud" data-cat-link="cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security" data-cat-link="security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas" data-cat-link="saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops" data-cat-link="devops">DevOps</a></li>
-          <li><a href="/?cat=ai" data-cat-link="ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
         </ul>
       </nav>
 
@@ -168,20 +168,20 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat=cloud">Cloud architecture</a></li>
+              <li><a href="/cloud-architecture/">Cloud architecture</a></li>
               <li aria-current="page">The real cost of multi-cloud</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture analysis</a>
+            <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture analysis</a>
             <h1 class="article-title" id="article-title">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</h1>
             <p class="article-dek">Multi-cloud is often sold as leverage against lock-in. The bill tends to arrive as data transfer fees, duplicated tooling, weaker volume discounts and the headcount it takes to run several control planes. Here is how to model it before you commit.</p>
             <div class="article-meta">
               <span class="avatar" aria-hidden="true">TL</span>
               <div class="byline">
                 <span>By <strong><a href="/about.html#editorial">TechStack Lab editorial team</a></strong></span>
-                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">7 min read</span></span>
+                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">8 min read</span></span>
               </div>
             </div>
           </header>
@@ -189,12 +189,13 @@
           <!-- Living guide: version + review status + changelog (generated from metadata) -->
           <section class="living-guide" aria-label="Guide status">
             <div class="living-guide-head">
-              <span class="badge badge--new">New</span>
-              <p><strong>Living guide, version 1.0.</strong> Sources last checked Nov 7, 2026.</p>
+              <span class="badge badge--updated">Updated Dec 17</span>
+              <p><strong>Living guide, version 1.1.</strong> Sources last checked Dec 17, 2026.</p>
             </div>
             <details>
               <summary>What changed in this guide</summary>
               <ol>
+                <li><time datetime="2026-12-17">Dec 17, 2026</time><span>Added a diagram of the worked example's metered data-transfer hops.</span></li>
                 <li><time datetime="2026-11-07">Nov 7, 2026</time><span>First published.</span></li>
               </ol>
             </details>
@@ -223,6 +224,43 @@
 
 <h2 id="data-transfer">Data transfer: model it per flow</h2>
 <p>Egress is the most visible of the five, and the easiest to underestimate. The mistake is to look up a single "egress price" and multiply it by an estimate of total traffic. Real costs depend on the path each flow takes, and a single request can be metered more than once.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 205" role="img" aria-labelledby="dg-multi-cloud-cost-egress-identity-title">
+      <title id="dg-multi-cloud-cost-egress-identity-title">Path of the worked example flow: application databases in AWS private subnets send data through a NAT gateway, which charges a processing fee of about $0.045 per GB, then out over the internet, charged as egress at about $0.09 per GB in the first tier, to an analytics pipeline in Google Cloud. The same data is metered twice, for up to $6,750 a month at 50 TB before ingress-side charges.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="340" y="16" text-anchor="middle" font-size="12" opacity=".7">Worked example: 50 TB a month from AWS databases to Google Cloud analytics</text>
+        <rect x="10" y="28" width="320" height="112" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>
+        <text x="22" y="47" font-size="12" opacity=".7">AWS · private subnets</text>
+        <rect x="420" y="28" width="250" height="112" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>
+        <text x="432" y="47" font-size="12" opacity=".7">Google Cloud</text>
+        <rect x="24" y="60" width="122" height="52" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="91" text-anchor="middle">App databases</text>
+        <rect x="184" y="60" width="132" height="52" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="250" y="91" text-anchor="middle" font-weight="700">NAT gateway</text>
+        <rect x="452" y="60" width="186" height="52" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="545" y="91" text-anchor="middle">Analytics pipeline</text>
+        <line x1="375" y1="56" x2="375" y2="150" stroke="currentColor" opacity=".45" stroke-dasharray="3 4"/>
+        <text x="375" y="47" text-anchor="middle" font-size="12" opacity=".7">Internet</text>
+        <path d="M146 86 H182" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-multi-cloud-cost-egress-identity-arrow)"/>
+        <path d="M316 86 H450" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-multi-cloud-cost-egress-identity-arrow)"/>
+        <circle cx="250" cy="126" r="10" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="250" y="130.5" text-anchor="middle" font-size="12" font-weight="700">1</text>
+        <circle cx="375" cy="126" r="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+        <text x="375" y="130.5" text-anchor="middle" font-size="12" font-weight="700">2</text>
+        <text x="250" y="168" text-anchor="middle" font-weight="600">NAT processing</text>
+        <text x="250" y="186" text-anchor="middle" font-size="12" opacity=".7">≈ $0.045 per GB</text>
+        <text x="375" y="168" text-anchor="middle" font-weight="600">Internet egress</text>
+        <text x="375" y="186" text-anchor="middle" font-size="12" opacity=".7">≈ $0.09 per GB</text>
+        <text x="545" y="168" text-anchor="middle" font-size="12" opacity=".7">Up to $6,750 a month</text>
+        <text x="545" y="186" text-anchor="middle" font-size="12" opacity=".7">before ingress-side charges</text>
+      </g>
+      <defs><marker id="dg-multi-cloud-cost-egress-identity-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>One flow, two meters: the same gigabyte is charged once by the NAT gateway and again as internet egress, so price each flow by its path, not by a single egress rate.</figcaption>
+</figure>
 
 <p>Taking AWS as the example, because its price list is public and widely tracked:</p>
 <ul>
@@ -297,6 +335,7 @@
 <h2 id="people">The people cost</h2>
 <p>The hardest number to estimate is often the largest. Someone has to be on call for each cloud, keep up with its changes, and be able to diagnose its failure modes at 3 a.m. Depth matters more than breadth here: an engineer who knows two clouds superficially is not a substitute for one who knows a single cloud thoroughly.</p>
 <p>A practical way to estimate it is to ask your platform team which roles they would need to add, not which skills they would need to learn. If running a second cloud properly means a second networking specialist and a second security engineer, those salaries belong in the model.</p>
+
 
 <h2 id="cost-model">A cost model you can fill in</h2>
 <p>Use this as a template. Estimate each line for a single-cloud baseline and for the multi-cloud design, then compare the totals.</p>
@@ -379,7 +418,7 @@
             <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Kubernetes FinOps</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/kubernetes-cost-allocation-showback/">Kubernetes cost allocation: building a showback model finance will trust</a></h3>
                 <p class="card-dek">How to split shared Kubernetes cluster costs fairly across teams: requests vs usage, idle capacity, platform overhead, and a worked showback example using the OpenCost allocation rules.</p>
                 <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>6 min read</span></div>
@@ -388,28 +427,28 @@
             <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Azure governance</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/azure-landing-zones-explained/">Azure landing zones explained: management groups, policy, and subscription vending</a></h3>
                 <p class="card-dek">A plain-language walkthrough of the Azure landing zone reference hierarchy: what each management group is for, where to assign policy and access, and how subscription vending gives teams environments safely.</p>
                 <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
               </div>
             </article>
             <article class="card">
-              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
               <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
-                <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
-                <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
               </div>
             </article>
             <article class="card">
-              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">SaaS procurement</span></div>
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
               <div class="card-body">
-                <a class="cat cat--saas" href="/?cat=saas">SaaS tools</a>
-                <h3 class="card-title"><a href="/saas-tools/saas-security-procurement-checklist/">SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</a></h3>
-                <p class="card-dek">Twelve security questions to settle before signing a SaaS contract — single sign-on, SCIM provisioning, audit logs, data residency, exit terms — and which ones vendors often reserve for their enterprise tier.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
               </div>
             </article>
             </div>
@@ -442,11 +481,11 @@
       <nav aria-label="Categories">
         <h2>Coverage</h2>
         <ul>
-          <li><a href="/?cat=cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops">DevOps</a></li>
-          <li><a href="/?cat=ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-11-07T08:00:00+04:00">
-  <meta property="article:modified_time" content="2026-11-07T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-17T08:00:00+04:00">
   <meta property="article:section" content="AI workflows">
   <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -54,7 +54,7 @@
         "https://techstacklab.site/assets/covers/rag-evaluation-scorecard-1200x1200.png"
       ],
       "datePublished": "2026-11-07T08:00:00+04:00",
-      "dateModified": "2026-11-07T08:00:00+04:00",
+      "dateModified": "2026-12-17T08:00:00+04:00",
       "author": {
         "@type": "Organization",
         "name": "TechStack Lab editorial team",
@@ -75,7 +75,7 @@
         "knowledge base",
         "ai"
       ],
-      "wordCount": 1191,
+      "wordCount": 1322,
       "inLanguage": "en"
     },
     {
@@ -107,7 +107,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "AI workflows",
-          "item": "https://techstacklab.site/?cat=ai"
+          "item": "https://techstacklab.site/ai-workflows/"
         },
         {
           "@type": "ListItem",
@@ -134,11 +134,11 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
-          <li><a href="/?cat=cloud" data-cat-link="cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security" data-cat-link="security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas" data-cat-link="saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops" data-cat-link="devops">DevOps</a></li>
-          <li><a href="/?cat=ai" data-cat-link="ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
         </ul>
       </nav>
 
@@ -168,20 +168,20 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="/">Home</a></li>
-              <li><a href="/?cat=ai">AI workflows</a></li>
+              <li><a href="/ai-workflows/">AI workflows</a></li>
               <li aria-current="page">Evaluating RAG pipelines</li>
             </ol>
           </nav>
 
           <header class="article-header">
-            <a class="cat cat--ai" href="/?cat=ai">AI workflows guide</a>
+            <a class="cat cat--ai" href="/ai-workflows/">AI workflows guide</a>
             <h1 class="article-title" id="article-title">Evaluating RAG pipelines for internal knowledge bases: a practical scorecard</h1>
             <p class="article-dek">An internal assistant loses trust the first time it confidently cites the wrong policy. Here is how to measure what matters — whether it finds the right documents, sticks to them, respects permissions and stays current — before you launch and after every change.</p>
             <div class="article-meta">
               <span class="avatar" aria-hidden="true">TL</span>
               <div class="byline">
                 <span>By <strong><a href="/about.html#editorial">TechStack Lab editorial team</a></strong></span>
-                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">5 min read</span></span>
+                <span>Published <time datetime="2026-11-07">Nov 7, 2026</time>, <span id="readTime">6 min read</span></span>
               </div>
             </div>
           </header>
@@ -189,12 +189,13 @@
           <!-- Living guide: version + review status + changelog (generated from metadata) -->
           <section class="living-guide" aria-label="Guide status">
             <div class="living-guide-head">
-              <span class="badge badge--new">New</span>
-              <p><strong>Living guide, version 1.0.</strong> Sources last checked Nov 7, 2026.</p>
+              <span class="badge badge--updated">Updated Dec 17</span>
+              <p><strong>Living guide, version 1.1.</strong> Sources last checked Dec 17, 2026.</p>
             </div>
             <details>
               <summary>What changed in this guide</summary>
               <ol>
+                <li><time datetime="2026-12-17">Dec 17, 2026</time><span>Added a diagram showing how retrieval and generation are scored separately.</span></li>
                 <li><time datetime="2026-11-07">Nov 7, 2026</time><span>First published.</span></li>
               </ol>
             </details>
@@ -218,6 +219,46 @@
   <li><strong>Generation</strong> writes the answer from those passages. Even with perfect context, the model can ignore it, overstate it, or fill gaps with plausible inventions.</li>
 </ul>
 <p>Measuring only the final answer hides which stage failed. When you score retrieval and generation separately, a drop in quality points straight to where to look: the index, the chunking and the search settings, or the prompt and the model.</p>
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 270" role="img" aria-labelledby="dg-rag-evaluation-scorecard-title">
+      <title id="dg-rag-evaluation-scorecard-title">A RAG pipeline split into two stages scored separately: a question goes to retrieval, which passes passages to generation, which writes the answer. Retrieval is scored by hit rate at k, context precision and context recall; if it drops, check the index, chunking and search settings. Generation is scored by faithfulness, relevance and correctness; if it drops, check the prompt and the model.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="20" width="80" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="50" y="50" text-anchor="middle">Question</text>
+        <rect x="125" y="15" width="200" height="60" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="225" y="41" text-anchor="middle" font-weight="700">1. Retrieval</text>
+        <text x="225" y="60" text-anchor="middle" font-size="11" opacity=".7">finds the passages</text>
+        <rect x="385" y="15" width="200" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="485" y="41" text-anchor="middle" font-weight="700">2. Generation</text>
+        <text x="485" y="60" text-anchor="middle" font-size="11" opacity=".7">writes the answer from them</text>
+        <rect x="605" y="20" width="65" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="637.5" y="50" text-anchor="middle">Answer</text>
+        <text x="355" y="36" text-anchor="middle" font-size="11" opacity=".7">passages</text>
+        <path d="M90 45 H123" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-rag-evaluation-scorecard-arrow)"/>
+        <path d="M325 45 H383" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-rag-evaluation-scorecard-arrow)"/>
+        <path d="M585 45 H603" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-rag-evaluation-scorecard-arrow)"/>
+        <path d="M225 75 V105 M485 75 V105" stroke="currentColor" opacity=".4" fill="none" stroke-dasharray="4 4"/>
+        <rect x="125" y="105" width="200" height="85" rx="8" fill="none" stroke="currentColor" opacity=".35" stroke-dasharray="4 4"/>
+        <text x="225" y="126" text-anchor="middle" font-size="11" opacity=".7">Scored by</text>
+        <text x="225" y="146" text-anchor="middle">Hit rate at k</text>
+        <text x="225" y="164" text-anchor="middle">Context precision</text>
+        <text x="225" y="182" text-anchor="middle">Context recall</text>
+        <rect x="385" y="105" width="200" height="85" rx="8" fill="none" stroke="currentColor" opacity=".35" stroke-dasharray="4 4"/>
+        <text x="485" y="126" text-anchor="middle" font-size="11" opacity=".7">Scored by</text>
+        <text x="485" y="146" text-anchor="middle">Faithfulness</text>
+        <text x="485" y="164" text-anchor="middle">Relevance</text>
+        <text x="485" y="182" text-anchor="middle">Correctness</text>
+        <text x="225" y="220" text-anchor="middle" font-size="11" opacity=".7">If it drops, check:</text>
+        <text x="225" y="240" text-anchor="middle">index · chunking · search</text>
+        <text x="485" y="220" text-anchor="middle" font-size="11" opacity=".7">If it drops, check:</text>
+        <text x="485" y="240" text-anchor="middle">prompt · model</text>
+      </g>
+      <defs><marker id="dg-rag-evaluation-scorecard-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Scoring each stage on its own metrics tells you whether a bad answer started with the wrong documents or with the model.</figcaption>
+</figure>
 
 <h2 id="test-set">Build a test set from real questions</h2>
 <p>Evaluation is only as good as the questions you test with. Build a set of a few hundred questions, and keep growing it:</p>
@@ -342,37 +383,37 @@
             <article class="card">
               <div class="card-art art art--ai"><div class="card-badges"></div><span class="art-label">ITSM automation</span></div>
               <div class="card-body">
-                <a class="cat cat--ai" href="/?cat=ai">AI workflows</a>
+                <a class="cat cat--ai" href="/ai-workflows/">AI workflows</a>
                 <h3 class="card-title"><a href="/ai-workflows/agentic-workflows-itsm/">Agentic workflows in ITSM: where automation helps and where it needs a human</a></h3>
                 <p class="card-dek">How to introduce AI agents into IT service management safely: an autonomy scale, mapping triage, runbooks and change approvals to it, the controls agents need, and how to stay auditable.</p>
                 <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
               </div>
             </article>
             <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
               <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Multi-cloud cost model</span></div>
               <div class="card-body">
-                <a class="cat cat--cloud" href="/?cat=cloud">Cloud architecture</a>
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
                 <h3 class="card-title"><a href="/cloud-architecture/multi-cloud-cost-egress-identity/">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</a></h3>
                 <p class="card-dek">A cost model for running workloads across AWS, Azure and Google Cloud: data transfer, duplicated security tooling, fragmented commitment discounts and the people needed to run more than one control plane.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>7 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
-              <div class="card-body">
-                <a class="cat cat--devops" href="/?cat=devops">DevOps</a>
-                <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
-                <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
-              </div>
-            </article>
-            <article class="card">
-              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">SaaS procurement</span></div>
-              <div class="card-body">
-                <a class="cat cat--saas" href="/?cat=saas">SaaS tools</a>
-                <h3 class="card-title"><a href="/saas-tools/saas-security-procurement-checklist/">SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</a></h3>
-                <p class="card-dek">Twelve security questions to settle before signing a SaaS contract — single sign-on, SCIM provisioning, audit logs, data residency, exit terms — and which ones vendors often reserve for their enterprise tier.</p>
-                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>8 min read</span></div>
               </div>
             </article>
             </div>
@@ -405,11 +446,11 @@
       <nav aria-label="Categories">
         <h2>Coverage</h2>
         <ul>
-          <li><a href="/?cat=cloud">Cloud architecture</a></li>
-          <li><a href="/?cat=security">Cybersecurity</a></li>
-          <li><a href="/?cat=saas">SaaS tools</a></li>
-          <li><a href="/?cat=devops">DevOps</a></li>
-          <li><a href="/?cat=ai">AI workflows</a></li>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">

@@ -6,7 +6,79 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 07 Nov 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>Updated: The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</title>
+      <link>https://techstacklab.site/cloud-architecture/multi-cloud-cost-egress-identity/</link>
+      <guid isPermaLink="false">techstacklab-multi-cloud-cost-egress-identity-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>Cloud architecture</category>
+      <description>Added a diagram of the worked example&#x27;s metered data-transfer hops.</description>
+    </item>
+    <item>
+      <title>Updated: SSO tax, SCIM, and audit logs: the SaaS procurement checklist for security teams</title>
+      <link>https://techstacklab.site/saas-tools/saas-security-procurement-checklist/</link>
+      <guid isPermaLink="false">techstacklab-saas-security-procurement-checklist-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>SaaS tools</category>
+      <description>Added a diagram comparing what a cheaper plan and an enterprise tier include.</description>
+    </item>
+    <item>
+      <title>Updated: Platform engineering vs. DevOps: what internal developer platforms actually change</title>
+      <link>https://techstacklab.site/devops/platform-engineering-vs-devops/</link>
+      <guid isPermaLink="false">techstacklab-platform-engineering-vs-devops-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>DevOps</category>
+      <description>Added a diagram of a golden path on an internal developer platform.</description>
+    </item>
+    <item>
+      <title>Updated: Passkeys in the enterprise: rollout lessons for workforce identity</title>
+      <link>https://techstacklab.site/cybersecurity/passkeys-enterprise-rollout/</link>
+      <guid isPermaLink="false">techstacklab-passkeys-enterprise-rollout-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>Cybersecurity</category>
+      <description>Added a diagram explaining why passkeys resist phishing.</description>
+    </item>
+    <item>
+      <title>Updated: Kubernetes cost allocation: building a showback model finance will trust</title>
+      <link>https://techstacklab.site/cloud-architecture/kubernetes-cost-allocation-showback/</link>
+      <guid isPermaLink="false">techstacklab-kubernetes-cost-allocation-showback-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>Cloud architecture</category>
+      <description>Added a diagram showing how shared and idle cost is reallocated in the worked example.</description>
+    </item>
+    <item>
+      <title>Updated: Evaluating RAG pipelines for internal knowledge bases: a practical scorecard</title>
+      <link>https://techstacklab.site/ai-workflows/rag-evaluation-scorecard/</link>
+      <guid isPermaLink="false">techstacklab-rag-evaluation-scorecard-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>AI workflows</category>
+      <description>Added a diagram showing how retrieval and generation are scored separately.</description>
+    </item>
+    <item>
+      <title>Updated: Agentic workflows in ITSM: where automation helps and where it needs a human</title>
+      <link>https://techstacklab.site/ai-workflows/agentic-workflows-itsm/</link>
+      <guid isPermaLink="false">techstacklab-agentic-workflows-itsm-v1.1</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>AI workflows</category>
+      <description>Added a diagram mapping change types to what an agent may do on its own.</description>
+    </item>
+    <item>
+      <title>New: Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</title>
+      <link>https://techstacklab.site/saas-tools/saas-contract-negotiation-it-buyers/</link>
+      <guid isPermaLink="false">techstacklab-saas-contract-negotiation-it-buyers-v1.0</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>SaaS tools</category>
+      <description>Renewal timing, price caps, true-up and true-down, multi-year trade-offs, SLA credits, exit and security terms, with a 120-day timeline and a clause checklist.</description>
+    </item>
+    <item>
+      <title>New: Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</title>
+      <link>https://techstacklab.site/saas-tools/saas-license-waste-shadow-it/</link>
+      <guid isPermaLink="false">techstacklab-saas-license-waste-shadow-it-v1.0</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0400</pubDate>
+      <category>SaaS tools</category>
+      <description>Four discovery sources, a reclamation workflow with thresholds and owner sign-off, a renewal calendar, and a worked example.</description>
+    </item>
     <item>
       <title>New: The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</title>
       <link>https://techstacklab.site/cloud-architecture/multi-cloud-cost-egress-identity/</link>

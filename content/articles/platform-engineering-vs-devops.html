@@ -10,7 +10,7 @@
   "cover_label": "Platform engineering",
   "keywords": ["platform engineering", "devops", "internal developer platform", "golden path", "developer portal", "backstage", "cncf", "team topologies"],
   "published": "2026-11-07",
-  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}],
+  "versions": [{"v": "1.0", "date": "2026-11-07", "note": "First published."}, {"v": "1.1", "date": "2026-12-17", "note": "Added a diagram of a golden path on an internal developer platform."}],
   "changelog_summary": "Golden paths, the CNCF maturity model, and the org chart questions to answer before buying a developer portal.",
   "takeaways": [
     "DevOps is a set of practices; platform engineering is a way of providing shared capabilities so teams can follow them without each rebuilding the basics.",
@@ -47,6 +47,43 @@
   <li><strong>A catalogue</strong> of what exists and who owns it.</li>
 </ul>
 <p>The change for product teams is in the default experience. Without a platform, creating a production-ready service means assembling a dozen tools and filing several tickets. With one, it means choosing a template and getting a working, compliant service that the team then owns and runs.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 206" role="img" aria-labelledby="dg-platform-engineering-vs-devops-title">
+      <title id="dg-platform-engineering-vs-devops-title">With an internal developer platform, a product team chooses a golden-path template and gets a working, compliant service that it then owns and runs. The template packages the platform's self-service capabilities: provisioning, delivery pipelines, observability, guardrails and a catalogue.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="16" y="16" width="150" height="58" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="91" y="40" text-anchor="middle" font-weight="600">Product team</text>
+        <text x="91" y="60" text-anchor="middle" font-size="11" opacity=".75">chooses a template</text>
+        <rect x="250" y="16" width="180" height="58" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="340" y="40" text-anchor="middle" font-weight="700">Golden path</text>
+        <text x="340" y="60" text-anchor="middle" font-size="11" opacity=".75">easiest route, not the only one</text>
+        <rect x="514" y="16" width="150" height="58" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="589" y="40" text-anchor="middle" font-weight="600">Working service</text>
+        <text x="589" y="60" text-anchor="middle" font-size="11" opacity=".75">team owns and runs it</text>
+        <path d="M166 45 H248" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-platform-engineering-vs-devops-arrow)"/>
+        <path d="M430 45 H512" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-platform-engineering-vs-devops-arrow)"/>
+        <path d="M340 108 V76" stroke="currentColor" opacity=".55" fill="none" marker-end="url(#dg-platform-engineering-vs-devops-arrow)"/>
+        <text x="354" y="96" font-size="11" opacity=".7">packages</text>
+        <rect x="16" y="108" width="648" height="88" rx="10" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 4"/>
+        <text x="28" y="127" font-size="12" opacity=".7">Internal developer platform · self-service capabilities</text>
+        <rect x="24" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="84" y="166" text-anchor="middle">Provisioning</text>
+        <rect x="152" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="212" y="166" text-anchor="middle">Pipelines</text>
+        <rect x="280" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="340" y="166" text-anchor="middle">Observability</text>
+        <rect x="408" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="468" y="166" text-anchor="middle">Guardrails</text>
+        <rect x="536" y="140" width="120" height="42" rx="6" fill="none" stroke="currentColor" opacity=".5"/>
+        <text x="596" y="166" text-anchor="middle">Catalogue</text>
+      </g>
+      <defs><marker id="dg-platform-engineering-vs-devops-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Instead of assembling a dozen tools and filing tickets, a product team takes one golden path that already includes the platform's shared capabilities.</figcaption>
+</figure>
 
 <h3>Golden paths</h3>
 <p>A golden path, sometimes called a paved road, is a supported, opinionated route for a common task, such as "build and deploy a containerised API". It packages the platform team's recommended tools and practices so that following them is the easiest option.</p>
