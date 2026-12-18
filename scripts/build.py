@@ -32,6 +32,7 @@ EMAIL = "gbromano.5bdf@gmail.com"
 AUTHOR_NAME = "Gino Romano"
 AUTHOR_ROLE = "Founder and editor, TechStack Lab"
 AUTHOR_INITIALS = "GR"
+FACEBOOK_URL = "https://www.facebook.com/profile.php?id=122101428039589519"
 AUTHOR_LINKEDIN = "https://www.linkedin.com/in/gino-romano-497849a5/"
 TZ = "+04:00"
 
@@ -168,6 +169,7 @@ ORG = {
     "publishingPrinciples": f"{SITE}/about.html#editorial",
     "correctionsPolicy": f"{SITE}/about.html#corrections",
     "actionableFeedbackPolicy": f"{SITE}/contact.html",
+    "sameAs": [FACEBOOK_URL],
 }
 
 
@@ -357,10 +359,11 @@ def article_page(a, arts):
           <aside class="follow-cta" aria-labelledby="follow-heading">
             <div>
               <h2 id="follow-heading">Get notified when this guide changes</h2>
-              <p>Vendors change features and pricing often. We log every revision in the guide and in our RSS feed.</p>
+              <p>Vendors change features and pricing often. We log every revision in the guide, share new guides on Facebook, and publish every change in our RSS feed.</p>
             </div>
             <div class="follow-cta-actions">
               <a class="btn" href="/#newsletter">Get updates by email</a>
+              <a class="btn btn--ghost" href="{FACEBOOK_URL}" rel="noopener" target="_blank">Follow on Facebook</a>
               <a class="btn btn--ghost" href="/feed.xml">RSS feed</a>
             </div>
           </aside>
