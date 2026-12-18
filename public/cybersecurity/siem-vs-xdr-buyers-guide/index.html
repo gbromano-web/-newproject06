@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIEM vs XDR: what each does, where they overlap, and how to choose — TechStack Lab</title>
+  <meta name="description" content="A buyer&#x27;s guide to SIEM and XDR: what each platform actually does, where they overlap, when you need both, how pricing works, and the criteria to evaluate them.">
+  <link rel="canonical" href="https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechStack Lab">
+  <meta property="og:title" content="SIEM vs XDR: what each does, where they overlap, and how to choose — TechStack Lab">
+  <meta property="og:description" content="A buyer&#x27;s guide to SIEM and XDR: what each platform actually does, where they overlap, when you need both, how pricing works, and the criteria to evaluate them.">
+  <meta property="og:url" content="https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/">
+  <meta property="og:image" content="https://techstacklab.site/assets/covers/siem-vs-xdr-buyers-guide-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-18T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-18T08:00:00+04:00">
+  <meta property="article:section" content="Cybersecurity">
+  <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Theme set before paint (prevents flash) -->
+  <script>(function(){try{var t=localStorage.getItem('tsl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google AdSense site verification (the ad library itself is lazy-loaded by adsense-config.js) -->
+  <meta name="google-adsense-account" content="ca-pub-6723626743879731">
+
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="TechStack Lab — new and updated guides" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/#article",
+      "headline": "SIEM vs XDR: what each does, where they overlap, and how to choose",
+      "description": "A buyer's guide to SIEM and XDR: what each platform actually does, where they overlap, when you need both, how pricing works, and the criteria to evaluate them.",
+      "image": [
+        "https://techstacklab.site/assets/covers/siem-vs-xdr-buyers-guide-1200x675.png",
+        "https://techstacklab.site/assets/covers/siem-vs-xdr-buyers-guide-1200x900.png",
+        "https://techstacklab.site/assets/covers/siem-vs-xdr-buyers-guide-1200x1200.png"
+      ],
+      "datePublished": "2026-12-18T08:00:00+04:00",
+      "dateModified": "2026-12-18T08:00:00+04:00",
+      "author": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "jobTitle": "Founder and editor",
+        "url": "https://techstacklab.site/about.html#team",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ],
+        "worksFor": {
+          "@id": "https://techstacklab.site/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://techstacklab.site/#organization"
+      },
+      "mainEntityOfPage": "https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/",
+      "articleSection": "Cybersecurity",
+      "keywords": [
+        "siem",
+        "xdr",
+        "extended detection and response",
+        "security operations",
+        "soc",
+        "soar",
+        "edr",
+        "log management",
+        "threat detection",
+        "security buyer's guide"
+      ],
+      "wordCount": 2389,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://techstacklab.site/#organization",
+      "name": "TechStack Lab",
+      "url": "https://techstacklab.site/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techstacklab.site/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "gbromano.5bdf@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ]
+      },
+      "publishingPrinciples": "https://techstacklab.site/about.html#editorial",
+      "correctionsPolicy": "https://techstacklab.site/about.html#corrections",
+      "actionableFeedbackPolicy": "https://techstacklab.site/contact.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techstacklab.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cybersecurity",
+          "item": "https://techstacklab.site/cybersecurity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SIEM vs XDR"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="readProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TechStack Lab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="brand-name">TechStack <span>Lab</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <form class="search" role="search" action="/" method="get" id="siteSearch">
+        <label for="q" class="sr-only">Search TechStack Lab</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, tools, topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="layout">
+        <article aria-labelledby="article-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/cybersecurity/">Cybersecurity</a></li>
+              <li aria-current="page">SIEM vs XDR</li>
+            </ol>
+          </nav>
+
+          <header class="article-header">
+            <a class="cat cat--security" href="/cybersecurity/">Cybersecurity buyer&#x27;s guide</a>
+            <h1 class="article-title" id="article-title">SIEM vs XDR: what each does, where they overlap, and how to choose</h1>
+            <p class="article-dek">SIEM and XDR are sold as rivals, but they answer different questions. Here is what each one is good at, where the overlap is real, and how to run an evaluation that tests your own detections rather than the vendor&#x27;s demo.</p>
+            <div class="article-meta">
+              <span class="avatar" aria-hidden="true">GR</span>
+              <div class="byline">
+                <span>By <strong><a href="/about.html#team">Gino Romano</a></strong></span>
+                <span>Published <time datetime="2026-12-18">Dec 18, 2026</time>, <span id="readTime">10 min read</span></span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Living guide: version + review status + changelog (generated from metadata) -->
+          <section class="living-guide" aria-label="Guide status">
+            <div class="living-guide-head">
+              <span class="badge badge--new">New</span>
+              <p><strong>Living guide, version 1.0.</strong> Sources last checked Dec 18, 2026.</p>
+            </div>
+            <details>
+              <summary>What changed in this guide</summary>
+              <ol>
+                <li><time datetime="2026-12-18">Dec 18, 2026</time><span>First published.</span></li>
+              </ol>
+            </details>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="Table of contents (mobile)" data-toc></nav>
+          </details>
+
+          <div class="prose" id="articleBody">
+<p>Few security purchases generate as much confusion as the choice between a SIEM and an XDR platform. Feature lists increasingly look alike, and some suites now ship both under one console. Meanwhile the budget conversation is usually framed as "which one", when for many organisations the honest answer is "both, wired together properly".</p>
+
+<p>This guide separates the two by what they actually do with data, shows where the overlap is real and where it is marketing, and gives you a set of evaluation criteria and a proof-of-value plan you can run against your own environment. It does not rank products, because features and pricing in this market change too often.</p>
+
+
+<h2 id="what-a-siem-does">What a SIEM does</h2>
+<p>A security information and event management (SIEM) platform is, at its core, a log pipeline with a detection engine on top. The Australian Signals Directorate's <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance" rel="noopener" target="_blank">practitioner guidance</a>, published jointly with CISA and other partners, describes it as software that collects, centralises and analyses log data and raises alerts on suspicious activity. Those three verbs are the whole value proposition:</p>
+<ul>
+  <li><strong>Collect.</strong> A SIEM is designed to take logs from almost anything: identity providers, firewalls, proxies, cloud control planes, databases, SaaS audit logs, custom applications and other security tools. Breadth is the point.</li>
+  <li><strong>Centralise and normalise.</strong> Events are parsed into a common shape so that a sign-in from your identity provider and a connection from your firewall can be queried together. Some platforms map to open schemas such as the <a href="https://github.com/ocsf/ocsf-docs/blob/main/overview/understanding-ocsf.md" rel="noopener" target="_blank">Open Cybersecurity Schema Framework (OCSF)</a>.</li>
+  <li><strong>Analyse.</strong> Correlation rules, scheduled queries and, in many products, behavioural analytics turn events into alerts. Crucially, the detection logic is largely <em>yours</em>: the SIEM ships content, but the rules that matter most are the ones your team writes for your environment.</li>
+</ul>
+<p>SIEMs also carry a second job that XDR rarely does well: being the searchable record. When an investigation asks "what did this account do across every system over the last six months?", the SIEM is usually the only place that can answer. That is also why SIEM is so often paired with SOAR (security orchestration, automation and response), which runs playbooks off SIEM alerts. The same joint guidance is blunt about sequencing: a SIEM should be working accurately before you add SOAR, and automation complements human responders rather than replacing them.</p>
+
+<h2 id="what-xdr-does">What XDR does</h2>
+<p>Extended detection and response (XDR) grew out of endpoint detection and response (EDR). IBM's <a href="https://www.ibm.com/think/topics/xdr" rel="noopener" target="_blank">overview</a> notes it was often described early on as EDR "extended to span all enterprise security layers". In practice, an XDR platform takes deep, vendor-controlled telemetry from a handful of domains — typically endpoints, identity, email and sometimes cloud workloads or network sensors — correlates it into incidents with detections the vendor builds and maintains, and lets an analyst act from the same console: isolate a host, disable an account, pull a message from mailboxes, kill a process.</p>
+<p>Microsoft's description of its own product is a useful example of the scope. Its <a href="https://learn.microsoft.com/en-us/security/operations/siem-xdr-overview" rel="noopener" target="_blank">Zero Trust guidance</a> says Defender XDR collects, correlates and analyses signal, threat and alert data "from across your Microsoft 365 environment", covering users, identities, devices, apps and email, while Microsoft Sentinel provides the SIEM and SOAR capabilities and is the part that integrates multicloud environments and third-party sources.</p>
+<p>The distinction worth holding on to is between <strong>native</strong> XDR, which integrates the vendor's own tools, and <strong>open</strong> XDR, which aims to integrate tools from any vendor. IBM's overview draws that line, and notes that buyers increasingly expect even native XDR to accept third-party data. Expect that in practice: a native platform will ingest some third-party alerts, but its detections are tuned for its own sensors, and third-party data is often a second-class citizen in correlation and response.</p>
+
+<h2 id="overlap">Where they overlap, and where they do not</h2>
+<p>The overlap is real in three places: both correlate events into incidents, both offer a hunting query language, and both increasingly bundle automation.</p>
+<p>The differences show up at the edges: what data goes in, who writes the detections, how long data stays searchable, and what the tool can do about what it finds.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">How SIEM and XDR differ on the dimensions that matter to a buyer</caption>
+    <thead>
+      <tr><th scope="col">Dimension</th><th scope="col">SIEM</th><th scope="col">XDR</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Data sources</strong></td><td>Anything that produces logs, including custom apps and other vendors' tools</td><td>Deep telemetry from the vendor's own sensors; third-party data varies widely</td></tr>
+      <tr><td><strong>Detection content</strong></td><td>Vendor content plus rules your team writes and maintains</td><td>Mostly vendor-built and vendor-tuned; less customisation</td></tr>
+      <tr><td><strong>Response</strong></td><td>Via SOAR playbooks calling other tools' APIs</td><td>Native containment actions on its own sensors (isolate, disable, quarantine)</td></tr>
+      <tr><td><strong>Retention</strong></td><td>Configurable, often months to years, priced accordingly</td><td>Often a fixed hot-search window set by licence tier; check the current terms</td></tr>
+      <tr><td><strong>Effort to run</strong></td><td>High: onboarding sources, parsing, tuning, content engineering</td><td>Lower to start; tuning is mostly suppression and exclusions</td></tr>
+      <tr><td><strong>Pricing driver</strong></td><td>Usually data ingested or stored</td><td>Usually per endpoint, user or bundle</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The table explains why the "which one" framing breaks down. XDR is strongest where the vendor controls the sensor and can both see deeply and act quickly. SIEM is strongest where you need to join data from systems no single vendor owns, keep it for an investigation months later, or write detections specific to your business — an unusual export from your finance system, say, or a service account touching production outside a change window.</p>
+
+<h2 id="when-you-need-both">When you need both, and how to wire them</h2>
+<p>A reasonable rule of thumb: if your critical detections depend on log sources that your XDR vendor does not supply, you need a SIEM. That covers most organisations with a meaningful cloud estate, a non-Microsoft or non-single-vendor identity stack, network security appliances, or in-house applications. Conversely, if you run a SIEM without an EDR or XDR layer, you can see a compromised laptop but may have no fast way to stop it.</p>
+<p>When you run both, the common pattern is to let each do what it is good at and to be deliberate about the hand-off.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="dg-siem-vs-xdr-buyers-guide-title">
+      <title id="dg-siem-vs-xdr-buyers-guide-title">Endpoint, identity and email telemetry feed XDR; cloud, network and application logs feed the SIEM; XDR incidents flow into the SIEM queue and analysts contain through XDR</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="20" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="45" text-anchor="middle">Endpoint</text>
+        <rect x="10" y="70" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="95" text-anchor="middle">Identity</text>
+        <rect x="10" y="120" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="145" text-anchor="middle">Email</text>
+        <rect x="10" y="180" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="205" text-anchor="middle">Cloud control plane</text>
+        <rect x="10" y="230" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="255" text-anchor="middle">Firewall / proxy</text>
+        <rect x="10" y="280" width="150" height="34" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="302" text-anchor="middle">SaaS and app logs</text>
+
+        <rect x="230" y="40" width="150" height="100" rx="8" fill="none" stroke="currentColor" opacity=".8"/>
+        <text x="305" y="80" text-anchor="middle" font-weight="700">XDR</text>
+        <text x="305" y="100" text-anchor="middle" font-size="11" opacity=".7">vendor telemetry</text>
+        <text x="305" y="116" text-anchor="middle" font-size="11" opacity=".7">detect + contain</text>
+
+        <rect x="230" y="200" width="150" height="100" rx="8" fill="none" stroke="currentColor" opacity=".8"/>
+        <text x="305" y="240" text-anchor="middle" font-weight="700">SIEM</text>
+        <text x="305" y="260" text-anchor="middle" font-size="11" opacity=".7">all log sources</text>
+        <text x="305" y="276" text-anchor="middle" font-size="11" opacity=".7">correlate + retain</text>
+
+        <rect x="480" y="140" width="160" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="560" y="166" text-anchor="middle">SOC queue</text>
+        <text x="560" y="184" text-anchor="middle" font-size="11" opacity=".7">triage + SOAR</text>
+
+        <text x="315" y="174" font-size="11" opacity=".8">incidents</text>
+        <text x="420" y="104" font-size="11" opacity=".7">contain</text>
+
+        <path d="M160 40 L228 68" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 90 L228 90" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 140 L228 112" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 200 L228 228" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 250 L228 250" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 297 L228 272" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M305 140 L305 198" stroke-width="2" fill="none" style="stroke:var(--accent)" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M380 250 L478 186" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M480 155 L382 96" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+      </g>
+      <defs><marker id="dg-siem-vs-xdr-buyers-guide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>XDR handles the domains its vendor instruments and sends correlated incidents to the SIEM, which joins them with everything else; analysts work one queue and contain through XDR.</figcaption>
+</figure>
+
+<p>Four decisions make or break this design:</p>
+<ol>
+  <li><strong>Forward incidents, not raw telemetry, by default.</strong> Sending every endpoint event into an ingestion-priced SIEM is the fastest way to blow the budget. Forward XDR incidents and alerts, and add specific raw tables only where you have a cross-source detection that genuinely needs them, such as joining endpoint process data with firewall egress.</li>
+  <li><strong>Pick one queue.</strong> If analysts triage in two consoles, incidents get worked twice or not at all. Most teams make the SIEM (or its SOAR layer) the system of record and pivot into the XDR console for investigation and containment.</li>
+  <li><strong>Synchronise status.</strong> Closing an incident in one tool should close it in the other. Check that the integration is bi-directional before you assume it.</li>
+  <li><strong>Decide who owns each detection.</strong> A credential-theft technique might be caught by the XDR vendor's content and by your own SIEM rule. Keep both, but deduplicate so analysts see one incident.</li>
+</ol>
+<p>If you are moving applications behind identity-aware access, those per-request logs are exactly the kind of source a SIEM is for; our <a href="/cybersecurity/zero-trust-aws-replace-vpn/">Zero Trust on AWS guide</a> recommends routing them there from day one.</p>
+
+
+<h2 id="pricing">How pricing works, and where it surprises people</h2>
+<p>The joint CISA and ASD guidance notes that most SIEM pricing is based on the quantity of data ingested, and that uncapped ingestion can become very expensive if it is not managed. It also lists less obvious costs: vendor lock-in, implementation and switching costs, outsourcing fees and query charges. Many platforms now offer cheaper archive tiers with slower or pay-per-query search.</p>
+<p>The same guidance makes a point many buyers miss: a SIEM should not be used as the primary log centraliser for compliance or audit purposes, and logs without security value are better kept in a data lake or other storage. NIST's draft <a href="https://csrc.nist.gov/pubs/sp/800/92/r1/ipd" rel="noopener" target="_blank">Cybersecurity Log Management Planning Guide (SP 800-92 Rev. 1)</a> treats log management as a wider discipline — creating, moving, storing, accessing and disposing of log data — of which security monitoring is one consumer. Plan the log architecture first, then decide which subset the SIEM needs.</p>
+<p>XDR pricing is usually per protected endpoint or per user, often bundled with the vendor's EDR, identity or email protection licences. The trap here is different: retention and advanced hunting are frequently tied to licence tiers, and third-party data ingestion may be charged separately. Because tiers and prices change often, read the vendor's current licensing pages and get the retention period, search window and ingestion limits written into the quote rather than relying on a sales slide.</p>
+
+<h2 id="evaluation-criteria">Evaluation criteria</h2>
+<p>The criteria below are phrased as things you can verify in a trial.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Evaluation criteria for SIEM and XDR platforms</caption>
+    <thead>
+      <tr><th scope="col">Criterion</th><th scope="col">What to verify</th><th scope="col">Matters most for</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Source coverage</strong></td><td>Your top ten log sources onboard with maintained parsers, not custom regex you will own forever</td><td>SIEM</td></tr>
+      <tr><td><strong>Third-party depth</strong></td><td>Third-party alerts take part in correlation and can trigger response, not just appear in a list</td><td>XDR</td></tr>
+      <tr><td><strong>Response actions</strong></td><td>Which containment actions exist, on which platforms, and whether they can be scoped and approved</td><td>XDR</td></tr>
+      <tr><td><strong>Detection engineering</strong></td><td>Rules can be version-controlled, tested and deployed as code; ATT&amp;CK technique mapping is visible</td><td>SIEM</td></tr>
+      <tr><td><strong>Query performance</strong></td><td>A 90-day search across your largest source returns in a time your analysts will tolerate</td><td>Both</td></tr>
+      <tr><td><strong>Retention and tiers</strong></td><td>Hot, warm and archive periods, what search looks like in each, and the cost of rehydrating data</td><td>Both</td></tr>
+      <tr><td><strong>Cost predictability</strong></td><td>What happens when ingestion spikes during an incident; caps, overage terms and commitment discounts</td><td>SIEM</td></tr>
+      <tr><td><strong>Data portability</strong></td><td>Raw data and detections can be exported in a usable format if you leave</td><td>Both</td></tr>
+      <tr><td><strong>Integration with the other half</strong></td><td>Bi-directional incident sync with your existing SIEM or XDR, including status and comments</td><td>Both</td></tr>
+      <tr><td><strong>Operating model</strong></td><td>Realistic staffing to run it, and if outsourced, what visibility and contract terms you keep</td><td>Both</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>For XDR in particular, the <a href="https://www.mitre.org/news-insights/impact-story/mitre-attck-evaluations-indispensable-resource-global-cyber-defenders" rel="noopener" target="_blank">MITRE ATT&amp;CK Evaluations</a> are a useful independent input. MITRE is explicit that the programme does not rank products against one another; it shows how each participating product detects and reports specific emulated adversary behaviours. Use the published results to see how a product surfaces the techniques you care about and how much context it gives the analyst, rather than repeating a vendor's headline percentage.</p>
+<p>If the platform will hold or process data from SaaS tools, the same procurement questions about audit logs and API access apply as for any other vendor; our <a href="/saas-tools/saas-security-procurement-checklist/">SaaS security procurement checklist</a> covers them.</p>
+
+
+<h2 id="proof-of-value">Running a proof of value that tells you something</h2>
+<p>A vendor demo runs on the vendor's data. A useful trial runs on yours, for long enough to see normal noise, with success criteria agreed before it starts.</p>
+<ol>
+  <li><strong>Choose the sources.</strong> Onboard the log sources behind your most important detections, plus one awkward one — a legacy application or an appliance with an unusual format — to see how parsing really works.</li>
+  <li><strong>Choose the techniques.</strong> Pick a short list of attack techniques you expect to catch. The ASD practitioner guidance suggests regularly exercising known techniques such as credential dumping from LSASS memory, Golden Ticket and DCSync attacks, and command-and-control traffic; run equivalent safe tests in a controlled segment with your red team or a breach-and-attack simulation tool.</li>
+  <li><strong>Measure the analyst's experience, not just the detection.</strong> For each test, record whether it was detected, how long until an incident appeared, how many separate alerts it generated, and how many clicks or queries it took to reach a containment decision.</li>
+  <li><strong>Measure the noise.</strong> Count alerts per day on normal activity and how many needed tuning. The joint guidance warns that too many false positives cause alert fatigue, and too many false negatives create blind spots; a trial is the cheapest time to learn which way a product leans in your environment.</li>
+  <li><strong>Model the bill.</strong> Use real ingestion volumes from the trial to project a year's cost, including an incident month with a spike, and the cost of keeping data for your required retention period.</li>
+</ol>
+<div class="callout">
+  <strong>Hypothetical illustration.</strong>
+  A 1,500-person company already licensed for an XDR suite covering endpoints and email is considering a SIEM. Its critical detections include suspicious changes in its cloud accounts and unusual exports from a finance application, neither of which the XDR suite ingests. A trial onboarding the cloud audit logs, the finance application's logs and XDR incidents shows those detections working, while forwarding raw endpoint telemetry would roughly triple projected ingestion. The team buys the SIEM, forwards only XDR incidents plus one endpoint table needed for a specific detection, and keeps network flow logs in cheaper storage. The figures are illustrative.
+</div>
+
+<h2 id="choosing">Choosing: a short decision guide</h2>
+<p>The decision usually follows from the shape of your estate and your team:</p>
+<ul>
+  <li><strong>Small team, largely one vendor's stack, few custom applications.</strong> Start with XDR, and turn on the vendor's own log retention and hunting. Add a SIEM when a detection you need depends on a source the XDR does not cover, or when retention requirements outgrow it.</li>
+  <li><strong>Mixed vendors, significant cloud or on-premises infrastructure, in-house applications.</strong> You almost certainly need a SIEM. Keep or add an EDR or XDR layer for containment, and wire the two together as described above.</li>
+  <li><strong>Regulated environment with long retention obligations.</strong> Design the log management architecture first, with a separate archive for compliance, then size the SIEM for the security-relevant subset.</li>
+  <li><strong>No staff to run either.</strong> A managed detection and response service may be the realistic option. The joint guidance notes that in-house operation needs multiple full-time staff and ongoing training, and that outsourcing contracts should spell out how effectiveness is verified and what visibility you keep.</li>
+</ul>
+<p>In every case, the platform is the smaller part of the outcome. Detection quality comes from knowing which sources matter, writing and testing detections against them, and tuning continuously as the environment changes. Buy the tool that makes that work easier for the team you actually have. More security guides are on the <a href="/cybersecurity/">cybersecurity section page</a>.</p>
+
+            <section class="key-takeaways" aria-labelledby="takeaways-heading">
+              <h2 id="takeaways-heading">Key takeaways</h2>
+              <ul>
+                <li>XDR is best at deep detection and fast containment on the telemetry its vendor controls; SIEM is best at correlating everything else and keeping it searchable.</li>
+                <li>Most organisations with more than one security vendor end up with both: XDR incidents flow into the SIEM, and analysts pivot back to XDR to contain.</li>
+                <li>SIEM cost is driven by ingestion, so decide which logs have security value before you sign, and send the rest to cheaper storage.</li>
+                <li>Judge XDR on the response actions it can take and the third-party sources it really ingests, not on the length of its integration list.</li>
+                <li>Run a proof of value with your own log sources and a short list of attack techniques you expect to catch, and measure analyst effort as well as detections.</li>
+              </ul>
+            </section>
+
+            <h2 id="sources">Sources and further reading</h2>
+            <ul>
+              <li><a href="https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation" rel="noopener" target="_blank">Guidance for SIEM and SOAR implementation (CISA)</a></li>
+              <li><a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance" rel="noopener" target="_blank">Implementing SIEM and SOAR platforms: practitioner guidance (Australian Signals Directorate)</a></li>
+              <li><a href="https://learn.microsoft.com/en-us/security/operations/siem-xdr-overview" rel="noopener" target="_blank">Implement Microsoft Sentinel and Microsoft Defender XDR for Zero Trust (Microsoft Learn)</a></li>
+              <li><a href="https://www.ibm.com/think/topics/xdr" rel="noopener" target="_blank">What is extended detection and response (XDR)? (IBM)</a></li>
+              <li><a href="https://www.mitre.org/news-insights/impact-story/mitre-attck-evaluations-indispensable-resource-global-cyber-defenders" rel="noopener" target="_blank">MITRE ATT&amp;CK Evaluations: an indispensable resource for global cyber defenders (MITRE)</a></li>
+              <li><a href="https://csrc.nist.gov/pubs/sp/800/92/r1/ipd" rel="noopener" target="_blank">NIST SP 800-92 Rev. 1 (initial public draft): Cybersecurity Log Management Planning Guide</a></li>
+            </ul>
+
+            <p class="updated-note">Spot an error? <a href="/contact.html?topic=correction">Request a correction</a>. Our <a href="/about.html#corrections">corrections policy</a> explains how we handle them.</p>
+          </div>
+
+          <aside class="follow-cta" aria-labelledby="follow-heading">
+            <div>
+              <h2 id="follow-heading">Get notified when this guide changes</h2>
+              <p>Vendors change features and pricing often. We log every revision in the guide and in our RSS feed.</p>
+            </div>
+            <div class="follow-cta-actions">
+              <a class="btn" href="/#newsletter">Get updates by email</a>
+              <a class="btn btn--ghost" href="/feed.xml">RSS feed</a>
+            </div>
+          </aside>
+
+          <section class="author-box" aria-labelledby="author-name">
+            <span class="avatar avatar--lg" aria-hidden="true">GR</span>
+            <div>
+              <h2 id="author-name">Gino Romano</h2>
+              <p class="role">Founder and editor, TechStack Lab</p>
+              <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
+              <div class="author-links">
+                <a href="https://www.linkedin.com/in/gino-romano-497849a5/" rel="noopener me" target="_blank">LinkedIn</a>
+                <a href="/about.html#editorial">Editorial guidelines</a>
+                <a href="/contact.html">Contact Gino</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="related" aria-labelledby="related-heading">
+            <div class="section-head"><h2 id="related-heading">Related guides</h2></div>
+            <div class="grid">
+            <article class="card">
+              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Workforce identity</span></div>
+              <div class="card-body">
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
+                <h3 class="card-title"><a href="/cybersecurity/passkeys-enterprise-rollout/">Passkeys in the enterprise: rollout lessons for workforce identity</a></h3>
+                <p class="card-dek">How to roll out passkeys to employees: synced vs device-bound passkeys, what NIST SP 800-63B-4 allows, attestation and key restrictions, account recovery, and retiring SMS codes without overwhelming the help desk.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>6 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Zero trust on AWS</span></div>
+              <div class="card-body">
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
+                <h3 class="card-title"><a href="/cybersecurity/zero-trust-aws-replace-vpn/">Zero Trust on AWS: replacing your VPN with identity-aware access</a></h3>
+                <p class="card-dek">A phased plan to replace a corporate VPN with identity-aware access on AWS using Verified Access, your identity provider and device posture signals, with Cedar policy examples.</p>
+                <div class="card-meta"><span><time datetime="2026-11-06">Nov 6</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Licence reclamation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-license-waste-shadow-it/">Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams</a></h3>
+                <p class="card-dek">How to find unused SaaS seats and unsanctioned apps from identity logs, expense data, endpoint discovery and OAuth grants, then reclaim them with usage thresholds, owner sign-off and a renewal calendar.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+        </article>
+
+        <aside class="sidebar" aria-label="Sidebar">
+          <div class="sidebar-sticky">
+            <section class="widget ad-desktop-only" aria-labelledby="toc-heading" style="margin-bottom:24px">
+              <h2 id="toc-heading">On this page</h2>
+              <nav class="toc" aria-label="Table of contents" data-toc></nav>
+            </section>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="TechStack Lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="brand-name">TechStack <span>Lab</span></span>
+        </a>
+        <p>Independent, source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows. Advertising never influences editorial coverage.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Coverage</h2>
+        <ul>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/about.html#editorial">Editorial guidelines</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms and disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> TechStack Lab. All rights reserved.</p>
+      <button class="link-btn" type="button" data-open-consent>Cookie settings</button>
+    </div>
+  </footer>
+
+
+  <!-- ===================== CONSENT BANNER ===================== -->
+  <div class="consent" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Your privacy choices</h2>
+    <p>We use cookies to keep the site working and, with your permission, to measure traffic and show ads — including personalized ads from Google and its partners. You can change this anytime via “Cookie settings”. <a href="/privacy.html#cookies">Learn more</a>.</p>
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <label class="toggle-row"><span>Strictly necessary<small>Theme, consent choice, security. Always on.</small></span><input type="checkbox" checked disabled></label>
+      <label class="toggle-row"><span>Analytics<small>Anonymous traffic measurement.</small></span><input type="checkbox" id="c-analytics"></label>
+      <label class="toggle-row"><span>Advertising<small>Store ad cookies to serve and measure ads.</small></span><input type="checkbox" id="c-ads"></label>
+      <label class="toggle-row"><span>Ad personalization<small>Tailor ads to your interests across sites.</small></span><input type="checkbox" id="c-personalization"></label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn--ghost" type="button" data-consent="reject">Reject non-essential</button>
+      <button class="btn btn--ghost" type="button" data-consent="customize" id="consentCustomize">Customize</button>
+      <button class="btn" type="button" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+
+  <script src="/adsense-config.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: SIEM vs XDR: what each does, where they overlap, and how to choose</title>
+      <link>https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/</link>
+      <guid isPermaLink="false">techstacklab-siem-vs-xdr-buyers-guide-v1.0</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0400</pubDate>
+      <category>Cybersecurity</category>
+      <description>What SIEM and XDR each do, where they overlap, when you need both, pricing models, an evaluation criteria table and a proof-of-value plan.</description>
+    </item>
     <item>
       <title>Updated: The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</title>
       <link>https://techstacklab.site/cloud-architecture/multi-cloud-cost-egress-identity/</link>

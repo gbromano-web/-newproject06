@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://techstacklab.site/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://techstacklab.site/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://techstacklab.site/cloud-architecture/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://techstacklab.site/cybersecurity/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://techstacklab.site/cybersecurity/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://techstacklab.site/saas-tools/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://techstacklab.site/devops/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://techstacklab.site/ai-workflows/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://techstacklab.site/saas-tools/saas-contract-negotiation-it-buyers/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://techstacklab.site/saas-tools/saas-license-waste-shadow-it/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://techstacklab.site/cloud-architecture/multi-cloud-cost-egress-identity/</loc><lastmod>2026-12-17</lastmod></url>
@@ -18,8 +19,8 @@
   <url><loc>https://techstacklab.site/cloud-architecture/azure-landing-zones-explained/</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://techstacklab.site/ai-workflows/agentic-workflows-itsm/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://techstacklab.site/cybersecurity/zero-trust-aws-replace-vpn/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://techstacklab.site/about.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://techstacklab.site/contact.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://techstacklab.site/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://techstacklab.site/terms.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://techstacklab.site/about.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://techstacklab.site/contact.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://techstacklab.site/privacy.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://techstacklab.site/terms.html</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

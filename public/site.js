@@ -11,6 +11,7 @@
 
   /* ---------- Search index (replace with a generated JSON file as the site grows) ---------- */
   var ARTICLES = [
+    {"t": "SIEM vs XDR: what each does, where they overlap, and how to choose", "c": "Cybersecurity", "k": "siem xdr extended detection and response security operations soc soar edr log management threat detection security buyer's guide", "u": "/cybersecurity/siem-vs-xdr-buyers-guide/"},
     {"t": "Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers", "c": "SaaS tools", "k": "saas contract negotiation renewal auto-renewal notice period true-up sla service credits data act procurement exit terms", "u": "/saas-tools/saas-contract-negotiation-it-buyers/"},
     {"t": "Finding unused SaaS licences and shadow IT: a reclamation playbook for IT teams", "c": "SaaS tools", "k": "saas licence management license management shadow it saas management platform oauth sso renewals it asset management cost optimisation", "u": "/saas-tools/saas-license-waste-shadow-it/"},
     {"t": "The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for", "c": "Cloud architecture", "k": "multi-cloud egress data transfer finops aws azure google cloud cloud cost", "u": "/cloud-architecture/multi-cloud-cost-egress-identity/"},

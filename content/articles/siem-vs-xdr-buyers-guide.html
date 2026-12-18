@@ -1,0 +1,191 @@
+<!--meta
+{
+  "slug": "siem-vs-xdr-buyers-guide",
+  "section": "security",
+  "kind": "Buyer's guide",
+  "short_title": "SIEM vs XDR",
+  "title": "SIEM vs XDR: what each does, where they overlap, and how to choose",
+  "description": "A buyer's guide to SIEM and XDR: what each platform actually does, where they overlap, when you need both, how pricing works, and the criteria to evaluate them.",
+  "dek": "SIEM and XDR are sold as rivals, but they answer different questions. Here is what each one is good at, where the overlap is real, and how to run an evaluation that tests your own detections rather than the vendor's demo.",
+  "cover_label": "SIEM vs XDR",
+  "keywords": ["siem", "xdr", "extended detection and response", "security operations", "soc", "soar", "edr", "log management", "threat detection", "security buyer's guide"],
+  "published": "2026-12-18",
+  "versions": [{"v": "1.0", "date": "2026-12-18", "note": "First published."}],
+  "changelog_summary": "What SIEM and XDR each do, where they overlap, when you need both, pricing models, an evaluation criteria table and a proof-of-value plan.",
+  "takeaways": [
+    "XDR is best at deep detection and fast containment on the telemetry its vendor controls; SIEM is best at correlating everything else and keeping it searchable.",
+    "Most organisations with more than one security vendor end up with both: XDR incidents flow into the SIEM, and analysts pivot back to XDR to contain.",
+    "SIEM cost is driven by ingestion, so decide which logs have security value before you sign, and send the rest to cheaper storage.",
+    "Judge XDR on the response actions it can take and the third-party sources it really ingests, not on the length of its integration list.",
+    "Run a proof of value with your own log sources and a short list of attack techniques you expect to catch, and measure analyst effort as well as detections."
+  ],
+  "sources": [
+    {"title": "Guidance for SIEM and SOAR implementation (CISA)", "url": "https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation"},
+    {"title": "Implementing SIEM and SOAR platforms: practitioner guidance (Australian Signals Directorate)", "url": "https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance"},
+    {"title": "Implement Microsoft Sentinel and Microsoft Defender XDR for Zero Trust (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/security/operations/siem-xdr-overview"},
+    {"title": "What is extended detection and response (XDR)? (IBM)", "url": "https://www.ibm.com/think/topics/xdr"},
+    {"title": "MITRE ATT&CK Evaluations: an indispensable resource for global cyber defenders (MITRE)", "url": "https://www.mitre.org/news-insights/impact-story/mitre-attck-evaluations-indispensable-resource-global-cyber-defenders"},
+    {"title": "NIST SP 800-92 Rev. 1 (initial public draft): Cybersecurity Log Management Planning Guide", "url": "https://csrc.nist.gov/pubs/sp/800/92/r1/ipd"}
+  ]
+}
+-->
+<p>Few security purchases generate as much confusion as the choice between a SIEM and an XDR platform. Feature lists increasingly look alike, and some suites now ship both under one console. Meanwhile the budget conversation is usually framed as "which one", when for many organisations the honest answer is "both, wired together properly".</p>
+
+<p>This guide separates the two by what they actually do with data, shows where the overlap is real and where it is marketing, and gives you a set of evaluation criteria and a proof-of-value plan you can run against your own environment. It does not rank products, because features and pricing in this market change too often.</p>
+
+<h2 id="what-a-siem-does">What a SIEM does</h2>
+<p>A security information and event management (SIEM) platform is, at its core, a log pipeline with a detection engine on top. The Australian Signals Directorate's <a href="https://www.cyber.gov.au/business-government/detecting-responding-to-threats/event-logging/implementing-siem-soar-platforms/practitioner-guidance" rel="noopener" target="_blank">practitioner guidance</a>, published jointly with CISA and other partners, describes it as software that collects, centralises and analyses log data and raises alerts on suspicious activity. Those three verbs are the whole value proposition:</p>
+<ul>
+  <li><strong>Collect.</strong> A SIEM is designed to take logs from almost anything: identity providers, firewalls, proxies, cloud control planes, databases, SaaS audit logs, custom applications and other security tools. Breadth is the point.</li>
+  <li><strong>Centralise and normalise.</strong> Events are parsed into a common shape so that a sign-in from your identity provider and a connection from your firewall can be queried together. Some platforms map to open schemas such as the <a href="https://github.com/ocsf/ocsf-docs/blob/main/overview/understanding-ocsf.md" rel="noopener" target="_blank">Open Cybersecurity Schema Framework (OCSF)</a>.</li>
+  <li><strong>Analyse.</strong> Correlation rules, scheduled queries and, in many products, behavioural analytics turn events into alerts. Crucially, the detection logic is largely <em>yours</em>: the SIEM ships content, but the rules that matter most are the ones your team writes for your environment.</li>
+</ul>
+<p>SIEMs also carry a second job that XDR rarely does well: being the searchable record. When an investigation asks "what did this account do across every system over the last six months?", the SIEM is usually the only place that can answer. That is also why SIEM is so often paired with SOAR (security orchestration, automation and response), which runs playbooks off SIEM alerts. The same joint guidance is blunt about sequencing: a SIEM should be working accurately before you add SOAR, and automation complements human responders rather than replacing them.</p>
+
+<h2 id="what-xdr-does">What XDR does</h2>
+<p>Extended detection and response (XDR) grew out of endpoint detection and response (EDR). IBM's <a href="https://www.ibm.com/think/topics/xdr" rel="noopener" target="_blank">overview</a> notes it was often described early on as EDR "extended to span all enterprise security layers". In practice, an XDR platform takes deep, vendor-controlled telemetry from a handful of domains — typically endpoints, identity, email and sometimes cloud workloads or network sensors — correlates it into incidents with detections the vendor builds and maintains, and lets an analyst act from the same console: isolate a host, disable an account, pull a message from mailboxes, kill a process.</p>
+<p>Microsoft's description of its own product is a useful example of the scope. Its <a href="https://learn.microsoft.com/en-us/security/operations/siem-xdr-overview" rel="noopener" target="_blank">Zero Trust guidance</a> says Defender XDR collects, correlates and analyses signal, threat and alert data "from across your Microsoft 365 environment", covering users, identities, devices, apps and email, while Microsoft Sentinel provides the SIEM and SOAR capabilities and is the part that integrates multicloud environments and third-party sources.</p>
+<p>The distinction worth holding on to is between <strong>native</strong> XDR, which integrates the vendor's own tools, and <strong>open</strong> XDR, which aims to integrate tools from any vendor. IBM's overview draws that line, and notes that buyers increasingly expect even native XDR to accept third-party data. Expect that in practice: a native platform will ingest some third-party alerts, but its detections are tuned for its own sensors, and third-party data is often a second-class citizen in correlation and response.</p>
+
+<h2 id="overlap">Where they overlap, and where they do not</h2>
+<p>The overlap is real in three places: both correlate events into incidents, both offer a hunting query language, and both increasingly bundle automation.</p>
+<p>The differences show up at the edges: what data goes in, who writes the detections, how long data stays searchable, and what the tool can do about what it finds.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">How SIEM and XDR differ on the dimensions that matter to a buyer</caption>
+    <thead>
+      <tr><th scope="col">Dimension</th><th scope="col">SIEM</th><th scope="col">XDR</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Data sources</strong></td><td>Anything that produces logs, including custom apps and other vendors' tools</td><td>Deep telemetry from the vendor's own sensors; third-party data varies widely</td></tr>
+      <tr><td><strong>Detection content</strong></td><td>Vendor content plus rules your team writes and maintains</td><td>Mostly vendor-built and vendor-tuned; less customisation</td></tr>
+      <tr><td><strong>Response</strong></td><td>Via SOAR playbooks calling other tools' APIs</td><td>Native containment actions on its own sensors (isolate, disable, quarantine)</td></tr>
+      <tr><td><strong>Retention</strong></td><td>Configurable, often months to years, priced accordingly</td><td>Often a fixed hot-search window set by licence tier; check the current terms</td></tr>
+      <tr><td><strong>Effort to run</strong></td><td>High: onboarding sources, parsing, tuning, content engineering</td><td>Lower to start; tuning is mostly suppression and exclusions</td></tr>
+      <tr><td><strong>Pricing driver</strong></td><td>Usually data ingested or stored</td><td>Usually per endpoint, user or bundle</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The table explains why the "which one" framing breaks down. XDR is strongest where the vendor controls the sensor and can both see deeply and act quickly. SIEM is strongest where you need to join data from systems no single vendor owns, keep it for an investigation months later, or write detections specific to your business — an unusual export from your finance system, say, or a service account touching production outside a change window.</p>
+
+<h2 id="when-you-need-both">When you need both, and how to wire them</h2>
+<p>A reasonable rule of thumb: if your critical detections depend on log sources that your XDR vendor does not supply, you need a SIEM. That covers most organisations with a meaningful cloud estate, a non-Microsoft or non-single-vendor identity stack, network security appliances, or in-house applications. Conversely, if you run a SIEM without an EDR or XDR layer, you can see a compromised laptop but may have no fast way to stop it.</p>
+<p>When you run both, the common pattern is to let each do what it is good at and to be deliberate about the hand-off.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="dg-siem-vs-xdr-buyers-guide-title">
+      <title id="dg-siem-vs-xdr-buyers-guide-title">Endpoint, identity and email telemetry feed XDR; cloud, network and application logs feed the SIEM; XDR incidents flow into the SIEM queue and analysts contain through XDR</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="20" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="45" text-anchor="middle">Endpoint</text>
+        <rect x="10" y="70" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="95" text-anchor="middle">Identity</text>
+        <rect x="10" y="120" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="145" text-anchor="middle">Email</text>
+        <rect x="10" y="180" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="205" text-anchor="middle">Cloud control plane</text>
+        <rect x="10" y="230" width="150" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="255" text-anchor="middle">Firewall / proxy</text>
+        <rect x="10" y="280" width="150" height="34" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="85" y="302" text-anchor="middle">SaaS and app logs</text>
+
+        <rect x="230" y="40" width="150" height="100" rx="8" fill="none" stroke="currentColor" opacity=".8"/>
+        <text x="305" y="80" text-anchor="middle" font-weight="700">XDR</text>
+        <text x="305" y="100" text-anchor="middle" font-size="11" opacity=".7">vendor telemetry</text>
+        <text x="305" y="116" text-anchor="middle" font-size="11" opacity=".7">detect + contain</text>
+
+        <rect x="230" y="200" width="150" height="100" rx="8" fill="none" stroke="currentColor" opacity=".8"/>
+        <text x="305" y="240" text-anchor="middle" font-weight="700">SIEM</text>
+        <text x="305" y="260" text-anchor="middle" font-size="11" opacity=".7">all log sources</text>
+        <text x="305" y="276" text-anchor="middle" font-size="11" opacity=".7">correlate + retain</text>
+
+        <rect x="480" y="140" width="160" height="60" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="560" y="166" text-anchor="middle">SOC queue</text>
+        <text x="560" y="184" text-anchor="middle" font-size="11" opacity=".7">triage + SOAR</text>
+
+        <text x="315" y="174" font-size="11" opacity=".8">incidents</text>
+        <text x="420" y="104" font-size="11" opacity=".7">contain</text>
+
+        <path d="M160 40 L228 68" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 90 L228 90" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 140 L228 112" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 200 L228 228" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 250 L228 250" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M160 297 L228 272" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M305 140 L305 198" stroke-width="2" fill="none" style="stroke:var(--accent)" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M380 250 L478 186" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+        <path d="M480 155 L382 96" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-siem-vs-xdr-buyers-guide-arrow)"/>
+      </g>
+      <defs><marker id="dg-siem-vs-xdr-buyers-guide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>XDR handles the domains its vendor instruments and sends correlated incidents to the SIEM, which joins them with everything else; analysts work one queue and contain through XDR.</figcaption>
+</figure>
+
+<p>Four decisions make or break this design:</p>
+<ol>
+  <li><strong>Forward incidents, not raw telemetry, by default.</strong> Sending every endpoint event into an ingestion-priced SIEM is the fastest way to blow the budget. Forward XDR incidents and alerts, and add specific raw tables only where you have a cross-source detection that genuinely needs them, such as joining endpoint process data with firewall egress.</li>
+  <li><strong>Pick one queue.</strong> If analysts triage in two consoles, incidents get worked twice or not at all. Most teams make the SIEM (or its SOAR layer) the system of record and pivot into the XDR console for investigation and containment.</li>
+  <li><strong>Synchronise status.</strong> Closing an incident in one tool should close it in the other. Check that the integration is bi-directional before you assume it.</li>
+  <li><strong>Decide who owns each detection.</strong> A credential-theft technique might be caught by the XDR vendor's content and by your own SIEM rule. Keep both, but deduplicate so analysts see one incident.</li>
+</ol>
+<p>If you are moving applications behind identity-aware access, those per-request logs are exactly the kind of source a SIEM is for; our <a href="/cybersecurity/zero-trust-aws-replace-vpn/">Zero Trust on AWS guide</a> recommends routing them there from day one.</p>
+
+<h2 id="pricing">How pricing works, and where it surprises people</h2>
+<p>The joint CISA and ASD guidance notes that most SIEM pricing is based on the quantity of data ingested, and that uncapped ingestion can become very expensive if it is not managed. It also lists less obvious costs: vendor lock-in, implementation and switching costs, outsourcing fees and query charges. Many platforms now offer cheaper archive tiers with slower or pay-per-query search.</p>
+<p>The same guidance makes a point many buyers miss: a SIEM should not be used as the primary log centraliser for compliance or audit purposes, and logs without security value are better kept in a data lake or other storage. NIST's draft <a href="https://csrc.nist.gov/pubs/sp/800/92/r1/ipd" rel="noopener" target="_blank">Cybersecurity Log Management Planning Guide (SP 800-92 Rev. 1)</a> treats log management as a wider discipline — creating, moving, storing, accessing and disposing of log data — of which security monitoring is one consumer. Plan the log architecture first, then decide which subset the SIEM needs.</p>
+<p>XDR pricing is usually per protected endpoint or per user, often bundled with the vendor's EDR, identity or email protection licences. The trap here is different: retention and advanced hunting are frequently tied to licence tiers, and third-party data ingestion may be charged separately. Because tiers and prices change often, read the vendor's current licensing pages and get the retention period, search window and ingestion limits written into the quote rather than relying on a sales slide.</p>
+
+<h2 id="evaluation-criteria">Evaluation criteria</h2>
+<p>The criteria below are phrased as things you can verify in a trial.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Evaluation criteria for SIEM and XDR platforms</caption>
+    <thead>
+      <tr><th scope="col">Criterion</th><th scope="col">What to verify</th><th scope="col">Matters most for</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Source coverage</strong></td><td>Your top ten log sources onboard with maintained parsers, not custom regex you will own forever</td><td>SIEM</td></tr>
+      <tr><td><strong>Third-party depth</strong></td><td>Third-party alerts take part in correlation and can trigger response, not just appear in a list</td><td>XDR</td></tr>
+      <tr><td><strong>Response actions</strong></td><td>Which containment actions exist, on which platforms, and whether they can be scoped and approved</td><td>XDR</td></tr>
+      <tr><td><strong>Detection engineering</strong></td><td>Rules can be version-controlled, tested and deployed as code; ATT&amp;CK technique mapping is visible</td><td>SIEM</td></tr>
+      <tr><td><strong>Query performance</strong></td><td>A 90-day search across your largest source returns in a time your analysts will tolerate</td><td>Both</td></tr>
+      <tr><td><strong>Retention and tiers</strong></td><td>Hot, warm and archive periods, what search looks like in each, and the cost of rehydrating data</td><td>Both</td></tr>
+      <tr><td><strong>Cost predictability</strong></td><td>What happens when ingestion spikes during an incident; caps, overage terms and commitment discounts</td><td>SIEM</td></tr>
+      <tr><td><strong>Data portability</strong></td><td>Raw data and detections can be exported in a usable format if you leave</td><td>Both</td></tr>
+      <tr><td><strong>Integration with the other half</strong></td><td>Bi-directional incident sync with your existing SIEM or XDR, including status and comments</td><td>Both</td></tr>
+      <tr><td><strong>Operating model</strong></td><td>Realistic staffing to run it, and if outsourced, what visibility and contract terms you keep</td><td>Both</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>For XDR in particular, the <a href="https://www.mitre.org/news-insights/impact-story/mitre-attck-evaluations-indispensable-resource-global-cyber-defenders" rel="noopener" target="_blank">MITRE ATT&amp;CK Evaluations</a> are a useful independent input. MITRE is explicit that the programme does not rank products against one another; it shows how each participating product detects and reports specific emulated adversary behaviours. Use the published results to see how a product surfaces the techniques you care about and how much context it gives the analyst, rather than repeating a vendor's headline percentage.</p>
+<p>If the platform will hold or process data from SaaS tools, the same procurement questions about audit logs and API access apply as for any other vendor; our <a href="/saas-tools/saas-security-procurement-checklist/">SaaS security procurement checklist</a> covers them.</p>
+
+<h2 id="proof-of-value">Running a proof of value that tells you something</h2>
+<p>A vendor demo runs on the vendor's data. A useful trial runs on yours, for long enough to see normal noise, with success criteria agreed before it starts.</p>
+<ol>
+  <li><strong>Choose the sources.</strong> Onboard the log sources behind your most important detections, plus one awkward one — a legacy application or an appliance with an unusual format — to see how parsing really works.</li>
+  <li><strong>Choose the techniques.</strong> Pick a short list of attack techniques you expect to catch. The ASD practitioner guidance suggests regularly exercising known techniques such as credential dumping from LSASS memory, Golden Ticket and DCSync attacks, and command-and-control traffic; run equivalent safe tests in a controlled segment with your red team or a breach-and-attack simulation tool.</li>
+  <li><strong>Measure the analyst's experience, not just the detection.</strong> For each test, record whether it was detected, how long until an incident appeared, how many separate alerts it generated, and how many clicks or queries it took to reach a containment decision.</li>
+  <li><strong>Measure the noise.</strong> Count alerts per day on normal activity and how many needed tuning. The joint guidance warns that too many false positives cause alert fatigue, and too many false negatives create blind spots; a trial is the cheapest time to learn which way a product leans in your environment.</li>
+  <li><strong>Model the bill.</strong> Use real ingestion volumes from the trial to project a year's cost, including an incident month with a spike, and the cost of keeping data for your required retention period.</li>
+</ol>
+<div class="callout">
+  <strong>Hypothetical illustration.</strong>
+  A 1,500-person company already licensed for an XDR suite covering endpoints and email is considering a SIEM. Its critical detections include suspicious changes in its cloud accounts and unusual exports from a finance application, neither of which the XDR suite ingests. A trial onboarding the cloud audit logs, the finance application's logs and XDR incidents shows those detections working, while forwarding raw endpoint telemetry would roughly triple projected ingestion. The team buys the SIEM, forwards only XDR incidents plus one endpoint table needed for a specific detection, and keeps network flow logs in cheaper storage. The figures are illustrative.
+</div>
+
+<h2 id="choosing">Choosing: a short decision guide</h2>
+<p>The decision usually follows from the shape of your estate and your team:</p>
+<ul>
+  <li><strong>Small team, largely one vendor's stack, few custom applications.</strong> Start with XDR, and turn on the vendor's own log retention and hunting. Add a SIEM when a detection you need depends on a source the XDR does not cover, or when retention requirements outgrow it.</li>
+  <li><strong>Mixed vendors, significant cloud or on-premises infrastructure, in-house applications.</strong> You almost certainly need a SIEM. Keep or add an EDR or XDR layer for containment, and wire the two together as described above.</li>
+  <li><strong>Regulated environment with long retention obligations.</strong> Design the log management architecture first, with a separate archive for compliance, then size the SIEM for the security-relevant subset.</li>
+  <li><strong>No staff to run either.</strong> A managed detection and response service may be the realistic option. The joint guidance notes that in-house operation needs multiple full-time staff and ongoing training, and that outsourcing contracts should spell out how effectiveness is verified and what visibility you keep.</li>
+</ul>
+<p>In every case, the platform is the smaller part of the outcome. Detection quality comes from knowing which sources matter, writing and testing detections against them, and tuning continuously as the environment changes. Buy the tool that makes that work easier for the team you actually have. More security guides are on the <a href="/cybersecurity/">cybersecurity section page</a>.</p>
