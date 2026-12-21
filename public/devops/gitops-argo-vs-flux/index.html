@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared — TechStack Lab</title>
+  <meta name="description" content="Argo CD and Flux compared on architecture, multi-cluster topology, user interface and access control, with a decision table to help you choose.">
+  <link rel="canonical" href="https://techstacklab.site/devops/gitops-argo-vs-flux/">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechStack Lab">
+  <meta property="og:title" content="Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared — TechStack Lab">
+  <meta property="og:description" content="Argo CD and Flux compared on architecture, multi-cluster topology, user interface and access control, with a decision table to help you choose.">
+  <meta property="og:url" content="https://techstacklab.site/devops/gitops-argo-vs-flux/">
+  <meta property="og:image" content="https://techstacklab.site/assets/covers/gitops-argo-vs-flux-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-21T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-21T08:00:00+04:00">
+  <meta property="article:section" content="DevOps">
+  <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Theme set before paint (prevents flash) -->
+  <script>(function(){try{var t=localStorage.getItem('tsl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google AdSense site verification (the ad library itself is lazy-loaded by adsense-config.js) -->
+  <meta name="google-adsense-account" content="ca-pub-6723626743879731">
+
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="TechStack Lab — new and updated guides" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://techstacklab.site/devops/gitops-argo-vs-flux/#article",
+      "headline": "Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared",
+      "description": "Argo CD and Flux compared on architecture, multi-cluster topology, user interface and access control, with a decision table to help you choose.",
+      "image": [
+        "https://techstacklab.site/assets/covers/gitops-argo-vs-flux-1200x675.png",
+        "https://techstacklab.site/assets/covers/gitops-argo-vs-flux-1200x900.png",
+        "https://techstacklab.site/assets/covers/gitops-argo-vs-flux-1200x1200.png"
+      ],
+      "datePublished": "2026-12-21T08:00:00+04:00",
+      "dateModified": "2026-12-21T08:00:00+04:00",
+      "author": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "jobTitle": "Founder and editor",
+        "url": "https://techstacklab.site/about.html#team",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ],
+        "worksFor": {
+          "@id": "https://techstacklab.site/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://techstacklab.site/#organization"
+      },
+      "mainEntityOfPage": "https://techstacklab.site/devops/gitops-argo-vs-flux/",
+      "articleSection": "DevOps",
+      "keywords": [
+        "gitops",
+        "argo cd",
+        "flux",
+        "fluxcd",
+        "kubernetes deployment",
+        "continuous delivery",
+        "applicationset",
+        "multi-cluster",
+        "kubernetes rbac",
+        "multi-tenancy"
+      ],
+      "wordCount": 2314,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://techstacklab.site/#organization",
+      "name": "TechStack Lab",
+      "url": "https://techstacklab.site/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techstacklab.site/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "gbromano.5bdf@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ]
+      },
+      "publishingPrinciples": "https://techstacklab.site/about.html#editorial",
+      "correctionsPolicy": "https://techstacklab.site/about.html#corrections",
+      "actionableFeedbackPolicy": "https://techstacklab.site/contact.html",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=122101428039589519"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techstacklab.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DevOps",
+          "item": "https://techstacklab.site/devops/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Argo CD vs Flux"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="readProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TechStack Lab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="brand-name">TechStack <span>Lab</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <form class="search" role="search" action="/" method="get" id="siteSearch">
+        <label for="q" class="sr-only">Search TechStack Lab</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, tools, topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="layout">
+        <article aria-labelledby="article-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/devops/">DevOps</a></li>
+              <li aria-current="page">Argo CD vs Flux</li>
+            </ol>
+          </nav>
+
+          <header class="article-header">
+            <a class="cat cat--devops" href="/devops/">DevOps comparison</a>
+            <h1 class="article-title" id="article-title">Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared</h1>
+            <p class="article-dek">Both are graduated CNCF projects that reconcile Kubernetes clusters from Git. The real differences are where the controller runs, who it answers to, and how much of Kubernetes your teams are expected to understand.</p>
+            <div class="article-meta">
+              <span class="avatar" aria-hidden="true">GR</span>
+              <div class="byline">
+                <span>By <strong><a href="/about.html#team">Gino Romano</a></strong></span>
+                <span>Published <time datetime="2026-12-21">Dec 21, 2026</time>, <span id="readTime">10 min read</span></span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Living guide: version + review status + changelog (generated from metadata) -->
+          <section class="living-guide" aria-label="Guide status">
+            <div class="living-guide-head">
+              <span class="badge badge--new">New</span>
+              <p><strong>Living guide, version 1.0.</strong> Sources last checked Dec 21, 2026.</p>
+            </div>
+            <details>
+              <summary>What changed in this guide</summary>
+              <ol>
+                <li><time datetime="2026-12-21">Dec 21, 2026</time><span>First published.</span></li>
+              </ol>
+            </details>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="Table of contents (mobile)" data-toc></nav>
+          </details>
+
+          <div class="prose" id="articleBody">
+<p>Argo CD and Flux are the two GitOps tools most Kubernetes teams end up shortlisting, and both graduated from the Cloud Native Computing Foundation within a week of each other in late 2022. They solve the same core problem: keep what is running in a cluster equal to what is declared in a repository, and correct the drift when it is not. Comparisons that stop at "Argo has a UI, Flux is CLI-first" miss the more important differences, which are architectural and shape how you run multiple clusters and multiple teams.</p>
+
+<p>This guide compares the two on the four questions that usually decide the choice: how each is built, how each handles many clusters, what the user interface looks like for the people who are not on the platform team, and how access control works. It does not benchmark performance, and features move quickly in both projects, so check the release notes for the version you plan to run.</p>
+
+
+<h2 id="same-job">The same job, two philosophies</h2>
+<p>Both tools implement the familiar GitOps loop. Desired state is written declaratively, usually as plain manifests, Kustomize overlays or Helm charts. It is stored in a versioned source such as a Git repository or an OCI registry. An agent inside the platform pulls that state and continuously compares it with what is actually running, then applies changes or reports drift. Neither tool requires your CI pipeline to hold cluster credentials, which is one of the main security arguments for GitOps in the first place.</p>
+<p>Where they diverge is in what they consider the product to be. Argo CD is an <strong>application</strong>: it has its own API server, its own web UI, its own login and its own permission model, and Kubernetes is the thing it manages. Flux is a <strong>toolkit of controllers</strong>: each one owns a set of Kubernetes custom resources, and you interact with it through those resources, the <code>flux</code> CLI, or whatever tooling already speaks the Kubernetes API. That single difference explains most of what follows.</p>
+
+<h2 id="argo-architecture">How Argo CD is built</h2>
+<p>The <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/" rel="noopener" target="_blank">Argo CD architecture documentation</a> describes three main components:</p>
+<ul>
+  <li><strong>API server.</strong> A gRPC and REST server used by the web UI, the CLI and CI systems. It handles application management and status, triggers operations such as sync and rollback, stores repository and cluster credentials as Kubernetes Secrets, delegates authentication to external identity providers, enforces RBAC and receives Git webhooks.</li>
+  <li><strong>Repository server.</strong> Keeps a local cache of your Git repositories and renders the final Kubernetes manifests from a given repository, revision and path, applying Helm values, Kustomize or other templating along the way.</li>
+  <li><strong>Application controller.</strong> Continuously compares live state with the rendered desired state, marks applications <em>OutOfSync</em> when they differ, optionally corrects them, and runs lifecycle hooks such as PreSync, Sync and PostSync.</li>
+</ul>
+<p>The central object is the <code>Application</code>, which points a source (repository, path, revision) at a destination (cluster and namespace). Applications are grouped into <code>AppProject</code> resources that restrict which repositories, clusters and namespaces they may use. For generating many Applications from a template, the ApplicationSet controller builds them from lists, Git directories, cluster registrations and other generators.</p>
+<p>Ordering is handled with sync waves and hooks, which suits teams that think in terms of a deployment run: migrate the database, roll the deployment, run the smoke test.</p>
+
+<h2 id="flux-architecture">How Flux is built</h2>
+<p>Flux is split into specialised controllers, each with its own custom resources. The <a href="https://fluxcd.io/flux/components/" rel="noopener" target="_blank">GitOps Toolkit components page</a> lists them:</p>
+<ul>
+  <li><strong>Source controllers</strong> fetch and package artefacts from <code>GitRepository</code>, <code>OCIRepository</code>, <code>HelmRepository</code>, <code>HelmChart</code> and <code>Bucket</code> sources.</li>
+  <li><strong>Kustomize controller</strong> reconciles <code>Kustomization</code> objects, which apply a path from a source to the cluster.</li>
+  <li><strong>Helm controller</strong> reconciles <code>HelmRelease</code> objects, managing installs, upgrades, tests and rollbacks.</li>
+  <li><strong>Notification controller</strong> handles inbound webhooks (<code>Receiver</code>) and outbound alerts (<code>Provider</code>, <code>Alert</code>) to chat tools and Git commit statuses.</li>
+  <li><strong>Image reflector and automation controllers</strong> scan container registries and can commit updated image tags back to Git according to a policy.</li>
+</ul>
+<p>Because everything is a custom resource, Flux has no separate API or user database of its own. Ordering is expressed with <code>dependsOn</code> between Kustomizations or HelmReleases, together with health checks, rather than with numbered waves. Image update automation is built in; the closest Argo equivalent, Argo CD Image Updater, is a separate project you install alongside it.</p>
+<p>The practical consequence is that Flux is easy to compose. You can install only the controllers you need, manage Flux itself with Flux, and inspect everything with <code>kubectl</code>. The cost is that there is less of a "front door" for developers who do not want to read custom resources, which is the gap the newer web UI tries to fill.</p>
+
+<h2 id="multi-cluster">Multi-cluster: one hub or one copy per cluster</h2>
+<p>This is the difference that most often decides the choice, because it changes your network design, your blast radius and where credentials live.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 300" role="img" aria-labelledby="dg-gitops-argo-vs-flux-title">
+      <title id="dg-gitops-argo-vs-flux-title">Argo CD's default model runs one hub that applies changes to several clusters; Flux's default model runs a copy in each cluster that pulls from Git</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="170" y="22" text-anchor="middle" font-weight="700">Argo CD: hub and spoke</text>
+        <text x="510" y="22" text-anchor="middle" font-weight="700">Flux: runs in every cluster</text>
+        <path d="M340 36 V286" stroke="currentColor" opacity=".25" fill="none" stroke-dasharray="3 5"/>
+
+        <rect x="20" y="50" width="120" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="80" y="75" text-anchor="middle">Git repo</text>
+        <rect x="180" y="40" width="140" height="60" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="250" y="66" text-anchor="middle" font-weight="700">Argo CD</text>
+        <text x="250" y="84" text-anchor="middle" font-size="11" opacity=".7">hub cluster</text>
+        <rect x="20" y="210" width="90" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="65" y="237" text-anchor="middle">Cluster A</text>
+        <rect x="120" y="210" width="90" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="165" y="237" text-anchor="middle">Cluster B</text>
+        <rect x="220" y="210" width="90" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="265" y="237" text-anchor="middle">Cluster C</text>
+        <text x="165" y="282" text-anchor="middle" font-size="11" opacity=".7">hub applies to each cluster API</text>
+
+        <rect x="440" y="50" width="140" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="510" y="75" text-anchor="middle">Git / OCI source</text>
+        <rect x="370" y="200" width="90" height="54" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="415" y="223" text-anchor="middle">Cluster D</text>
+        <text x="415" y="242" text-anchor="middle" font-size="11" opacity=".7">Flux inside</text>
+        <rect x="465" y="200" width="90" height="54" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="510" y="223" text-anchor="middle">Cluster E</text>
+        <text x="510" y="242" text-anchor="middle" font-size="11" opacity=".7">Flux inside</text>
+        <rect x="560" y="200" width="90" height="54" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="605" y="223" text-anchor="middle">Cluster F</text>
+        <text x="605" y="242" text-anchor="middle" font-size="11" opacity=".7">Flux inside</text>
+        <text x="510" y="282" text-anchor="middle" font-size="11" opacity=".7">each cluster pulls and reconciles</text>
+
+        <path d="M140 70 H178" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M240 100 L72 208" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M250 100 L168 208" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M260 100 L264 208" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M495 90 L420 198" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M510 90 L510 198" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M525 90 L600 198" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+      </g>
+      <defs><marker id="dg-gitops-argo-vs-flux-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>In the default setups, Argo CD centralises reconciliation in one hub that needs credentials for every cluster, while Flux runs inside each cluster and pulls its own desired state.</figcaption>
+</figure>
+
+<p><strong>Argo CD</strong> is typically deployed as a hub. You register remote clusters with it, and their credentials are stored as Secrets in the Argo CD namespace. The application controller then connects to each cluster's API server to read live state and apply changes. The <a href="https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/applicationset/Generators-Cluster/" rel="noopener" target="_blank">ApplicationSet cluster generator</a> reads those same cluster Secrets, so you can label clusters (say <code>env: production</code>, <code>region: eu</code>) and stamp out an Application for every matching cluster. The strengths are a single pane of glass and a single place to govern access. The trade-offs are that the hub needs network reach and credentials for every cluster, it becomes a high-value target, and its controller has to scale with the total number of resources it watches. Teams can also run one Argo CD per cluster instead, giving up the single view in exchange for isolation. The Argo project's separate <em>argocd-agent</em> effort, hosted under argoproj-labs, explores a hub-and-agent model where an agent runs on each workload cluster and connects back to a central principal; treat its maturity as something to check before you design around it.</p>
+
+<p><strong>Flux</strong> is typically installed in every cluster, each instance pulling from its own path in the repository. There is no central component that must reach into clusters, so a cluster behind a restrictive firewall, at the edge or in a disconnected site only needs outbound access to its source. The trade-off is that there is no built-in fleet view: you aggregate status through notifications, metrics or a dashboard of your choice. Flux can also run in a management-cluster pattern, because Kustomizations and HelmReleases can target a remote cluster through a referenced kubeconfig, but that is a deliberate choice rather than the default.</p>
+
+
+<h2 id="ui-and-experience">User interface and developer experience</h2>
+<p>Argo CD's web UI is a large part of its appeal. It shows each Application as a resource tree, highlights drift, renders diffs, and lets authorised users sync, roll back, view logs and, if permitted, open a shell. For organisations where application developers are not Kubernetes specialists, that visual model of "what is deployed and is it healthy" is often the deciding factor.</p>
+<p>Flux historically had no first-party UI. That has changed: the <a href="https://fluxcd.io/blog/2026/02/flux-v2.8.0/" rel="noopener" target="_blank">Flux 2.8 announcement</a> introduces the Flux Web UI, delivered through the Flux Operator, with a cluster dashboard, views for Kustomizations and HelmReleases, a dependency graph, SSO via OIDC and "GitOps Actions guarded by RBAC" such as reconcile, suspend and resume. It is a meaningful step, but it is younger than Argo CD's UI and is designed as an operational view over Flux resources rather than the primary way users interact with the system. If a UI is a hard requirement, trial both against the tasks your developers actually perform.</p>
+<p>On the command line the experience is closer. Both have capable CLIs; Flux's <code>flux</code> CLI also handles bootstrap, writing its own manifests to your repository so Flux manages its own upgrades.</p>
+
+<h2 id="rbac-and-tenancy">RBAC and multi-tenancy</h2>
+<p>Here the "application versus controllers" split matters most, because it decides which permission system your auditors need to review.</p>
+<p><strong>Argo CD has its own RBAC layer.</strong> According to the <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/" rel="noopener" target="_blank">RBAC documentation</a>, it is built on Casbin and configured in a <code>policy.csv</code> with lines in the form <code>p, &lt;role/user/group&gt;, &lt;resource&gt;, &lt;action&gt;, &lt;object&gt;, &lt;effect&gt;</code>. Resources include applications, applicationsets, clusters, projects, repositories, logs and exec; actions include get, create, update, delete, sync and rollback. SSO groups are mapped to roles with <code>g</code> lines, and application permissions can be scoped to an AppProject. Two details are worth knowing before you design policy: an explicit <code>deny</code> always wins over a matching <code>allow</code>, and the <code>policy.default</code> role applies to every authenticated user and cannot be blocked by a deny, so keep it minimal. The important architectural point is that Argo CD itself usually holds broad rights on the target clusters, and its RBAC decides who may ask it to use them. That is a second permission system alongside Kubernetes RBAC, and it needs its own review process.</p>
+<p><strong>Flux uses Kubernetes RBAC directly.</strong> The <a href="https://fluxcd.io/flux/installation/configuration/multitenancy/" rel="noopener" target="_blank">Flux multi-tenancy guide</a> is explicit that the controllers run as a service account bound to cluster-admin by default, which is only appropriate when every user with write access to the repository is trusted. To lock it down you enable service account impersonation, so each tenant's Kustomization or HelmRelease names a <code>serviceAccountName</code> and can only do what that account may do; set <code>--default-service-account</code> so objects without one fall back to a powerless account; and set <code>--no-cross-namespace-refs=true</code> so a tenant cannot reference another tenant's sources. The guide also recommends <code>--no-remote-bases=true</code> on the kustomize controller. The appeal is one permission model; the risk is that none of this is on by default.</p>
+
+<h2 id="side-by-side">Side by side</h2>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Argo CD and Flux compared on the dimensions that usually decide the choice</caption>
+    <thead>
+      <tr><th scope="col">Dimension</th><th scope="col">Argo CD</th><th scope="col">Flux</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Shape</strong></td><td>Application with API server, repo server and controller</td><td>Set of independent controllers and custom resources</td></tr>
+      <tr><td><strong>Core objects</strong></td><td><code>Application</code>, <code>AppProject</code>, <code>ApplicationSet</code></td><td>Sources, <code>Kustomization</code>, <code>HelmRelease</code></td></tr>
+      <tr><td><strong>Default topology</strong></td><td>Central hub managing registered clusters</td><td>One installation per cluster, pulling its own state</td></tr>
+      <tr><td><strong>Fleet templating</strong></td><td>ApplicationSet generators (clusters, Git, lists and more)</td><td>Kustomize overlays and per-cluster repository paths</td></tr>
+      <tr><td><strong>Ordering</strong></td><td>Sync waves and PreSync/Sync/PostSync hooks</td><td><code>dependsOn</code> plus health checks</td></tr>
+      <tr><td><strong>UI</strong></td><td>Built in and central to the product</td><td>Optional Flux Web UI via the Flux Operator (newer)</td></tr>
+      <tr><td><strong>Access control</strong></td><td>Own RBAC (Casbin policy, AppProjects, SSO group mapping)</td><td>Kubernetes RBAC with service account impersonation</td></tr>
+      <tr><td><strong>Image updates</strong></td><td>Separate Argo CD Image Updater project</td><td>Built-in image reflector and automation controllers</td></tr>
+      <tr><td><strong>Network needs</strong></td><td>Hub must reach every cluster API</td><td>Each cluster needs outbound access to its source</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<h2 id="choosing">How to choose</h2>
+<p>Start from your operating model rather than a feature checklist. A few patterns hold up well in practice:</p>
+<ul>
+  <li><strong>A central platform team serving many application teams</strong>, who want a self-service view of their deployments without learning Kubernetes custom resources, tends to fit Argo CD. The UI, AppProjects and SSO-mapped roles give each team a scoped front door. This is the model discussed in our guide to <a href="/devops/platform-engineering-vs-devops/">platform engineering versus DevOps</a>.</li>
+  <li><strong>Large fleets of autonomous clusters</strong>, including edge sites, regulated environments where no central system may hold production credentials, or clusters with no inbound connectivity, tend to fit Flux, because each cluster is self-sufficient.</li>
+  <li><strong>Teams already fluent in Kubernetes RBAC</strong>, who want one permission model and are comfortable working with <code>kubectl</code> and custom resources, often prefer Flux's composability.</li>
+  <li><strong>Heavy Helm users</strong> should test both with their real charts. Argo CD renders Helm charts to manifests and applies them, while Flux's helm controller manages them as Helm releases, which affects how release history, hooks and rollbacks behave.</li>
+</ul>
+<p>Whichever you pick, a few decisions matter more than the tool. Agree a repository layout (one repository per environment, or a monorepo with per-cluster paths) before the first team onboards. Decide how secrets reach clusters, since neither tool wants plaintext secrets in Git. Put cluster bootstrap under the same GitOps control as applications, as you would with the infrastructure code covered in <a href="/devops/terraform-state-at-scale/">managing Terraform state at scale</a>. And if cost visibility is a goal, consistent labels applied through GitOps make <a href="/cloud-architecture/kubernetes-cost-allocation-showback/">Kubernetes cost allocation</a> far easier.</p>
+
+<h2 id="proof-of-concept">Running a fair proof of concept</h2>
+<p>A short, structured trial tells you more than any comparison article. Run both tools against the same repository and two or three non-production clusters, and test the things that will hurt later rather than the happy path:</p>
+<ol>
+  <li><strong>Onboard a new team.</strong> Time how long it takes to give a team access to deploy to one namespace and nothing else, and have someone outside the platform team review whether the resulting permissions are what you intended.</li>
+  <li><strong>Add a cluster.</strong> Register or bootstrap a new cluster and measure the manual steps, and note where credentials end up.</li>
+  <li><strong>Break something.</strong> Change a resource by hand, push a broken manifest, and push a change with a failing dependency. Check how quickly each tool reports the problem and whether the message is useful to the developer who caused it.</li>
+  <li><strong>Roll back.</strong> Revert a bad release through Git and, separately, through the tool's own rollback, and confirm that the repository and the cluster end up agreeing.</li>
+  <li><strong>Upgrade the tool itself.</strong> Practise one minor version upgrade, because you will be doing it regularly.</li>
+</ol>
+<p>Record the results in a simple table and make the decision with the teams who will live with it. Both projects are mature and well supported; the wrong choice is usually the one made without testing your own topology and tenancy model.</p>
+
+            <section class="key-takeaways" aria-labelledby="takeaways-heading">
+              <h2 id="takeaways-heading">Key takeaways</h2>
+              <ul>
+                <li>Argo CD is an application with its own API, UI and RBAC layer; Flux is a set of Kubernetes controllers that lean on Kubernetes RBAC and custom resources.</li>
+                <li>Argo CD's default multi-cluster model is a central hub that reaches into each cluster's API; Flux's default is a copy running in every cluster that pulls its own state.</li>
+                <li>Argo CD RBAC lives in its own policy file and AppProjects, so it needs governing separately from Kubernetes RBAC; Flux tenancy depends on service account impersonation being switched on.</li>
+                <li>The UI gap has narrowed: Flux now ships an optional web UI through the Flux Operator, but Argo CD's UI remains the more central part of the product.</li>
+                <li>Choose on topology and team model, not feature lists: a central platform team serving many app teams often prefers Argo CD; fleets of autonomous or edge clusters often prefer Flux.</li>
+              </ul>
+            </section>
+
+            <h2 id="sources">Sources and further reading</h2>
+            <ul>
+              <li><a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/" rel="noopener" target="_blank">Argo CD architectural overview (Argo CD documentation)</a></li>
+              <li><a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/" rel="noopener" target="_blank">Argo CD RBAC configuration (Argo CD documentation)</a></li>
+              <li><a href="https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/applicationset/Generators-Cluster/" rel="noopener" target="_blank">ApplicationSet cluster generator (Argo CD documentation)</a></li>
+              <li><a href="https://fluxcd.io/flux/components/" rel="noopener" target="_blank">GitOps Toolkit components (Flux documentation)</a></li>
+              <li><a href="https://fluxcd.io/flux/installation/configuration/multitenancy/" rel="noopener" target="_blank">Flux multi-tenancy (Flux documentation)</a></li>
+              <li><a href="https://fluxcd.io/blog/2026/02/flux-v2.8.0/" rel="noopener" target="_blank">Announcing Flux 2.8 GA (Flux blog)</a></li>
+            </ul>
+
+            <p class="updated-note">Spot an error? <a href="/contact.html?topic=correction">Request a correction</a>. Our <a href="/about.html#corrections">corrections policy</a> explains how we handle them.</p>
+          </div>
+
+          <aside class="follow-cta" aria-labelledby="follow-heading">
+            <div>
+              <h2 id="follow-heading">Get notified when this guide changes</h2>
+              <p>Vendors change features and pricing often. We log every revision in the guide, share new guides on Facebook, and publish every change in our RSS feed.</p>
+            </div>
+            <div class="follow-cta-actions">
+              <a class="btn" href="/#newsletter">Get updates by email</a>
+              <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Follow on Facebook</a>
+              <a class="btn btn--ghost" href="/feed.xml">RSS feed</a>
+            </div>
+          </aside>
+
+          <section class="author-box" aria-labelledby="author-name">
+            <span class="avatar avatar--lg" aria-hidden="true">GR</span>
+            <div>
+              <h2 id="author-name">Gino Romano</h2>
+              <p class="role">Founder and editor, TechStack Lab</p>
+              <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
+              <div class="author-links">
+                <a href="https://www.linkedin.com/in/gino-romano-497849a5/" rel="noopener me" target="_blank">LinkedIn</a>
+                <a href="/about.html#editorial">Editorial guidelines</a>
+                <a href="/contact.html">Contact Gino</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="related" aria-labelledby="related-heading">
+            <div class="section-head"><h2 id="related-heading">Related guides</h2></div>
+            <div class="grid">
+            <article class="card">
+              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Terraform state</span></div>
+              <div class="card-body">
+                <a class="cat cat--devops" href="/devops/">DevOps</a>
+                <h3 class="card-title"><a href="/devops/terraform-state-at-scale/">Terraform state at scale: remote backends, locking, and drift detection</a></h3>
+                <p class="card-dek">How to organise Terraform state for a growing estate: splitting state by blast radius, S3 backends with native lockfile locking, migrating off DynamoDB locks, and detecting drift in CI.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Platform engineering</span></div>
+              <div class="card-body">
+                <a class="cat cat--devops" href="/devops/">DevOps</a>
+                <h3 class="card-title"><a href="/devops/platform-engineering-vs-devops/">Platform engineering vs. DevOps: what internal developer platforms actually change</a></h3>
+                <p class="card-dek">What platform engineering adds to DevOps, how internal developer platforms and golden paths work, how to judge maturity with the CNCF model, and the organisational questions to settle before buying a developer portal.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">SIEM vs XDR</span></div>
+              <div class="card-body">
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
+                <h3 class="card-title"><a href="/cybersecurity/siem-vs-xdr-buyers-guide/">SIEM vs XDR: what each does, where they overlap, and how to choose</a></h3>
+                <p class="card-dek">A buyer&#x27;s guide to SIEM and XDR: what each platform actually does, where they overlap, when you need both, how pricing works, and the criteria to evaluate them.</p>
+                <div class="card-meta"><span><time datetime="2026-12-18">Dec 18</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--saas"><div class="card-badges"></div><span class="art-label">Contract negotiation</span></div>
+              <div class="card-body">
+                <a class="cat cat--saas" href="/saas-tools/">SaaS tools</a>
+                <h3 class="card-title"><a href="/saas-tools/saas-contract-negotiation-it-buyers/">Negotiating SaaS renewals: notice periods, price caps, true-downs and exit terms for IT buyers</a></h3>
+                <p class="card-dek">A practical guide for IT buyers to SaaS contract terms that decide what you pay and how easily you can leave: auto-renewal and notice periods, price-increase caps, true-up and true-down, multi-year deals, SLA credits, data export and security addenda.</p>
+                <div class="card-meta"><span><time datetime="2026-12-17">Dec 17</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+        </article>
+
+        <aside class="sidebar" aria-label="Sidebar">
+          <div class="sidebar-sticky">
+            <section class="widget ad-desktop-only" aria-labelledby="toc-heading" style="margin-bottom:24px">
+              <h2 id="toc-heading">On this page</h2>
+              <nav class="toc" aria-label="Table of contents" data-toc></nav>
+            </section>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="TechStack Lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="brand-name">TechStack <span>Lab</span></span>
+        </a>
+        <p>Independent, source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows. Advertising never influences editorial coverage.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Coverage</h2>
+        <ul>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/about.html#editorial">Editorial guidelines</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms and disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> TechStack Lab. All rights reserved.</p>
+      <button class="link-btn" type="button" data-open-consent>Cookie settings</button>
+    </div>
+  </footer>
+
+
+  <!-- ===================== CONSENT BANNER ===================== -->
+  <div class="consent" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Your privacy choices</h2>
+    <p>We use cookies to keep the site working and, with your permission, to measure traffic and show ads — including personalized ads from Google and its partners. You can change this anytime via “Cookie settings”. <a href="/privacy.html#cookies">Learn more</a>.</p>
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <label class="toggle-row"><span>Strictly necessary<small>Theme, consent choice, security. Always on.</small></span><input type="checkbox" checked disabled></label>
+      <label class="toggle-row"><span>Analytics<small>Anonymous traffic measurement.</small></span><input type="checkbox" id="c-analytics"></label>
+      <label class="toggle-row"><span>Advertising<small>Store ad cookies to serve and measure ads.</small></span><input type="checkbox" id="c-ads"></label>
+      <label class="toggle-row"><span>Ad personalization<small>Tailor ads to your interests across sites.</small></span><input type="checkbox" id="c-personalization"></label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn--ghost" type="button" data-consent="reject">Reject non-essential</button>
+      <button class="btn btn--ghost" type="button" data-consent="customize" id="consentCustomize">Customize</button>
+      <button class="btn" type="button" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+
+  <script src="/adsense-config.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

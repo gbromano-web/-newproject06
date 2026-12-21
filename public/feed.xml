@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared</title>
+      <link>https://techstacklab.site/devops/gitops-argo-vs-flux/</link>
+      <guid isPermaLink="false">techstacklab-gitops-argo-vs-flux-v1.0</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0400</pubDate>
+      <category>DevOps</category>
+      <description>How Argo CD and Flux differ in architecture, multi-cluster topology, UI and RBAC, with a side-by-side table and a decision guide.</description>
+    </item>
     <item>
       <title>New: SIEM vs XDR: what each does, where they overlap, and how to choose</title>
       <link>https://techstacklab.site/cybersecurity/siem-vs-xdr-buyers-guide/</link>

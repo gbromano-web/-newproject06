@@ -1,0 +1,168 @@
+<!--meta
+{
+  "slug": "gitops-argo-vs-flux",
+  "section": "devops",
+  "kind": "Comparison",
+  "short_title": "Argo CD vs Flux",
+  "title": "Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared",
+  "description": "Argo CD and Flux compared on architecture, multi-cluster topology, user interface and access control, with a decision table to help you choose.",
+  "dek": "Both are graduated CNCF projects that reconcile Kubernetes clusters from Git. The real differences are where the controller runs, who it answers to, and how much of Kubernetes your teams are expected to understand.",
+  "cover_label": "Argo CD vs Flux",
+  "keywords": ["gitops", "argo cd", "flux", "fluxcd", "kubernetes deployment", "continuous delivery", "applicationset", "multi-cluster", "kubernetes rbac", "multi-tenancy"],
+  "published": "2026-12-21",
+  "versions": [{"v": "1.0", "date": "2026-12-21", "note": "First published."}],
+  "changelog_summary": "How Argo CD and Flux differ in architecture, multi-cluster topology, UI and RBAC, with a side-by-side table and a decision guide.",
+  "takeaways": [
+    "Argo CD is an application with its own API, UI and RBAC layer; Flux is a set of Kubernetes controllers that lean on Kubernetes RBAC and custom resources.",
+    "Argo CD's default multi-cluster model is a central hub that reaches into each cluster's API; Flux's default is a copy running in every cluster that pulls its own state.",
+    "Argo CD RBAC lives in its own policy file and AppProjects, so it needs governing separately from Kubernetes RBAC; Flux tenancy depends on service account impersonation being switched on.",
+    "The UI gap has narrowed: Flux now ships an optional web UI through the Flux Operator, but Argo CD's UI remains the more central part of the product.",
+    "Choose on topology and team model, not feature lists: a central platform team serving many app teams often prefers Argo CD; fleets of autonomous or edge clusters often prefer Flux."
+  ],
+  "sources": [
+    {"title": "Argo CD architectural overview (Argo CD documentation)", "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/"},
+    {"title": "Argo CD RBAC configuration (Argo CD documentation)", "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/"},
+    {"title": "ApplicationSet cluster generator (Argo CD documentation)", "url": "https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/applicationset/Generators-Cluster/"},
+    {"title": "GitOps Toolkit components (Flux documentation)", "url": "https://fluxcd.io/flux/components/"},
+    {"title": "Flux multi-tenancy (Flux documentation)", "url": "https://fluxcd.io/flux/installation/configuration/multitenancy/"},
+    {"title": "Announcing Flux 2.8 GA (Flux blog)", "url": "https://fluxcd.io/blog/2026/02/flux-v2.8.0/"}
+  ]
+}
+-->
+<p>Argo CD and Flux are the two GitOps tools most Kubernetes teams end up shortlisting, and both graduated from the Cloud Native Computing Foundation within a week of each other in late 2022. They solve the same core problem: keep what is running in a cluster equal to what is declared in a repository, and correct the drift when it is not. Comparisons that stop at "Argo has a UI, Flux is CLI-first" miss the more important differences, which are architectural and shape how you run multiple clusters and multiple teams.</p>
+
+<p>This guide compares the two on the four questions that usually decide the choice: how each is built, how each handles many clusters, what the user interface looks like for the people who are not on the platform team, and how access control works. It does not benchmark performance, and features move quickly in both projects, so check the release notes for the version you plan to run.</p>
+
+<h2 id="same-job">The same job, two philosophies</h2>
+<p>Both tools implement the familiar GitOps loop. Desired state is written declaratively, usually as plain manifests, Kustomize overlays or Helm charts. It is stored in a versioned source such as a Git repository or an OCI registry. An agent inside the platform pulls that state and continuously compares it with what is actually running, then applies changes or reports drift. Neither tool requires your CI pipeline to hold cluster credentials, which is one of the main security arguments for GitOps in the first place.</p>
+<p>Where they diverge is in what they consider the product to be. Argo CD is an <strong>application</strong>: it has its own API server, its own web UI, its own login and its own permission model, and Kubernetes is the thing it manages. Flux is a <strong>toolkit of controllers</strong>: each one owns a set of Kubernetes custom resources, and you interact with it through those resources, the <code>flux</code> CLI, or whatever tooling already speaks the Kubernetes API. That single difference explains most of what follows.</p>
+
+<h2 id="argo-architecture">How Argo CD is built</h2>
+<p>The <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/" rel="noopener" target="_blank">Argo CD architecture documentation</a> describes three main components:</p>
+<ul>
+  <li><strong>API server.</strong> A gRPC and REST server used by the web UI, the CLI and CI systems. It handles application management and status, triggers operations such as sync and rollback, stores repository and cluster credentials as Kubernetes Secrets, delegates authentication to external identity providers, enforces RBAC and receives Git webhooks.</li>
+  <li><strong>Repository server.</strong> Keeps a local cache of your Git repositories and renders the final Kubernetes manifests from a given repository, revision and path, applying Helm values, Kustomize or other templating along the way.</li>
+  <li><strong>Application controller.</strong> Continuously compares live state with the rendered desired state, marks applications <em>OutOfSync</em> when they differ, optionally corrects them, and runs lifecycle hooks such as PreSync, Sync and PostSync.</li>
+</ul>
+<p>The central object is the <code>Application</code>, which points a source (repository, path, revision) at a destination (cluster and namespace). Applications are grouped into <code>AppProject</code> resources that restrict which repositories, clusters and namespaces they may use. For generating many Applications from a template, the ApplicationSet controller builds them from lists, Git directories, cluster registrations and other generators.</p>
+<p>Ordering is handled with sync waves and hooks, which suits teams that think in terms of a deployment run: migrate the database, roll the deployment, run the smoke test.</p>
+
+<h2 id="flux-architecture">How Flux is built</h2>
+<p>Flux is split into specialised controllers, each with its own custom resources. The <a href="https://fluxcd.io/flux/components/" rel="noopener" target="_blank">GitOps Toolkit components page</a> lists them:</p>
+<ul>
+  <li><strong>Source controllers</strong> fetch and package artefacts from <code>GitRepository</code>, <code>OCIRepository</code>, <code>HelmRepository</code>, <code>HelmChart</code> and <code>Bucket</code> sources.</li>
+  <li><strong>Kustomize controller</strong> reconciles <code>Kustomization</code> objects, which apply a path from a source to the cluster.</li>
+  <li><strong>Helm controller</strong> reconciles <code>HelmRelease</code> objects, managing installs, upgrades, tests and rollbacks.</li>
+  <li><strong>Notification controller</strong> handles inbound webhooks (<code>Receiver</code>) and outbound alerts (<code>Provider</code>, <code>Alert</code>) to chat tools and Git commit statuses.</li>
+  <li><strong>Image reflector and automation controllers</strong> scan container registries and can commit updated image tags back to Git according to a policy.</li>
+</ul>
+<p>Because everything is a custom resource, Flux has no separate API or user database of its own. Ordering is expressed with <code>dependsOn</code> between Kustomizations or HelmReleases, together with health checks, rather than with numbered waves. Image update automation is built in; the closest Argo equivalent, Argo CD Image Updater, is a separate project you install alongside it.</p>
+<p>The practical consequence is that Flux is easy to compose. You can install only the controllers you need, manage Flux itself with Flux, and inspect everything with <code>kubectl</code>. The cost is that there is less of a "front door" for developers who do not want to read custom resources, which is the gap the newer web UI tries to fill.</p>
+
+<h2 id="multi-cluster">Multi-cluster: one hub or one copy per cluster</h2>
+<p>This is the difference that most often decides the choice, because it changes your network design, your blast radius and where credentials live.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 300" role="img" aria-labelledby="dg-gitops-argo-vs-flux-title">
+      <title id="dg-gitops-argo-vs-flux-title">Argo CD's default model runs one hub that applies changes to several clusters; Flux's default model runs a copy in each cluster that pulls from Git</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="170" y="22" text-anchor="middle" font-weight="700">Argo CD: hub and spoke</text>
+        <text x="510" y="22" text-anchor="middle" font-weight="700">Flux: runs in every cluster</text>
+        <path d="M340 36 V286" stroke="currentColor" opacity=".25" fill="none" stroke-dasharray="3 5"/>
+
+        <rect x="20" y="50" width="120" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="80" y="75" text-anchor="middle">Git repo</text>
+        <rect x="180" y="40" width="140" height="60" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="250" y="66" text-anchor="middle" font-weight="700">Argo CD</text>
+        <text x="250" y="84" text-anchor="middle" font-size="11" opacity=".7">hub cluster</text>
+        <rect x="20" y="210" width="90" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="65" y="237" text-anchor="middle">Cluster A</text>
+        <rect x="120" y="210" width="90" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="165" y="237" text-anchor="middle">Cluster B</text>
+        <rect x="220" y="210" width="90" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="265" y="237" text-anchor="middle">Cluster C</text>
+        <text x="165" y="282" text-anchor="middle" font-size="11" opacity=".7">hub applies to each cluster API</text>
+
+        <rect x="440" y="50" width="140" height="40" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="510" y="75" text-anchor="middle">Git / OCI source</text>
+        <rect x="370" y="200" width="90" height="54" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="415" y="223" text-anchor="middle">Cluster D</text>
+        <text x="415" y="242" text-anchor="middle" font-size="11" opacity=".7">Flux inside</text>
+        <rect x="465" y="200" width="90" height="54" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="510" y="223" text-anchor="middle">Cluster E</text>
+        <text x="510" y="242" text-anchor="middle" font-size="11" opacity=".7">Flux inside</text>
+        <rect x="560" y="200" width="90" height="54" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="605" y="223" text-anchor="middle">Cluster F</text>
+        <text x="605" y="242" text-anchor="middle" font-size="11" opacity=".7">Flux inside</text>
+        <text x="510" y="282" text-anchor="middle" font-size="11" opacity=".7">each cluster pulls and reconciles</text>
+
+        <path d="M140 70 H178" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M240 100 L72 208" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M250 100 L168 208" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M260 100 L264 208" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M495 90 L420 198" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M510 90 L510 198" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+        <path d="M525 90 L600 198" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-gitops-argo-vs-flux-arrow)"/>
+      </g>
+      <defs><marker id="dg-gitops-argo-vs-flux-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>In the default setups, Argo CD centralises reconciliation in one hub that needs credentials for every cluster, while Flux runs inside each cluster and pulls its own desired state.</figcaption>
+</figure>
+
+<p><strong>Argo CD</strong> is typically deployed as a hub. You register remote clusters with it, and their credentials are stored as Secrets in the Argo CD namespace. The application controller then connects to each cluster's API server to read live state and apply changes. The <a href="https://argo-cd.readthedocs.io/en/release-3.6/operator-manual/applicationset/Generators-Cluster/" rel="noopener" target="_blank">ApplicationSet cluster generator</a> reads those same cluster Secrets, so you can label clusters (say <code>env: production</code>, <code>region: eu</code>) and stamp out an Application for every matching cluster. The strengths are a single pane of glass and a single place to govern access. The trade-offs are that the hub needs network reach and credentials for every cluster, it becomes a high-value target, and its controller has to scale with the total number of resources it watches. Teams can also run one Argo CD per cluster instead, giving up the single view in exchange for isolation. The Argo project's separate <em>argocd-agent</em> effort, hosted under argoproj-labs, explores a hub-and-agent model where an agent runs on each workload cluster and connects back to a central principal; treat its maturity as something to check before you design around it.</p>
+
+<p><strong>Flux</strong> is typically installed in every cluster, each instance pulling from its own path in the repository. There is no central component that must reach into clusters, so a cluster behind a restrictive firewall, at the edge or in a disconnected site only needs outbound access to its source. The trade-off is that there is no built-in fleet view: you aggregate status through notifications, metrics or a dashboard of your choice. Flux can also run in a management-cluster pattern, because Kustomizations and HelmReleases can target a remote cluster through a referenced kubeconfig, but that is a deliberate choice rather than the default.</p>
+
+<h2 id="ui-and-experience">User interface and developer experience</h2>
+<p>Argo CD's web UI is a large part of its appeal. It shows each Application as a resource tree, highlights drift, renders diffs, and lets authorised users sync, roll back, view logs and, if permitted, open a shell. For organisations where application developers are not Kubernetes specialists, that visual model of "what is deployed and is it healthy" is often the deciding factor.</p>
+<p>Flux historically had no first-party UI. That has changed: the <a href="https://fluxcd.io/blog/2026/02/flux-v2.8.0/" rel="noopener" target="_blank">Flux 2.8 announcement</a> introduces the Flux Web UI, delivered through the Flux Operator, with a cluster dashboard, views for Kustomizations and HelmReleases, a dependency graph, SSO via OIDC and "GitOps Actions guarded by RBAC" such as reconcile, suspend and resume. It is a meaningful step, but it is younger than Argo CD's UI and is designed as an operational view over Flux resources rather than the primary way users interact with the system. If a UI is a hard requirement, trial both against the tasks your developers actually perform.</p>
+<p>On the command line the experience is closer. Both have capable CLIs; Flux's <code>flux</code> CLI also handles bootstrap, writing its own manifests to your repository so Flux manages its own upgrades.</p>
+
+<h2 id="rbac-and-tenancy">RBAC and multi-tenancy</h2>
+<p>Here the "application versus controllers" split matters most, because it decides which permission system your auditors need to review.</p>
+<p><strong>Argo CD has its own RBAC layer.</strong> According to the <a href="https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/" rel="noopener" target="_blank">RBAC documentation</a>, it is built on Casbin and configured in a <code>policy.csv</code> with lines in the form <code>p, &lt;role/user/group&gt;, &lt;resource&gt;, &lt;action&gt;, &lt;object&gt;, &lt;effect&gt;</code>. Resources include applications, applicationsets, clusters, projects, repositories, logs and exec; actions include get, create, update, delete, sync and rollback. SSO groups are mapped to roles with <code>g</code> lines, and application permissions can be scoped to an AppProject. Two details are worth knowing before you design policy: an explicit <code>deny</code> always wins over a matching <code>allow</code>, and the <code>policy.default</code> role applies to every authenticated user and cannot be blocked by a deny, so keep it minimal. The important architectural point is that Argo CD itself usually holds broad rights on the target clusters, and its RBAC decides who may ask it to use them. That is a second permission system alongside Kubernetes RBAC, and it needs its own review process.</p>
+<p><strong>Flux uses Kubernetes RBAC directly.</strong> The <a href="https://fluxcd.io/flux/installation/configuration/multitenancy/" rel="noopener" target="_blank">Flux multi-tenancy guide</a> is explicit that the controllers run as a service account bound to cluster-admin by default, which is only appropriate when every user with write access to the repository is trusted. To lock it down you enable service account impersonation, so each tenant's Kustomization or HelmRelease names a <code>serviceAccountName</code> and can only do what that account may do; set <code>--default-service-account</code> so objects without one fall back to a powerless account; and set <code>--no-cross-namespace-refs=true</code> so a tenant cannot reference another tenant's sources. The guide also recommends <code>--no-remote-bases=true</code> on the kustomize controller. The appeal is one permission model; the risk is that none of this is on by default.</p>
+
+<h2 id="side-by-side">Side by side</h2>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Argo CD and Flux compared on the dimensions that usually decide the choice</caption>
+    <thead>
+      <tr><th scope="col">Dimension</th><th scope="col">Argo CD</th><th scope="col">Flux</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Shape</strong></td><td>Application with API server, repo server and controller</td><td>Set of independent controllers and custom resources</td></tr>
+      <tr><td><strong>Core objects</strong></td><td><code>Application</code>, <code>AppProject</code>, <code>ApplicationSet</code></td><td>Sources, <code>Kustomization</code>, <code>HelmRelease</code></td></tr>
+      <tr><td><strong>Default topology</strong></td><td>Central hub managing registered clusters</td><td>One installation per cluster, pulling its own state</td></tr>
+      <tr><td><strong>Fleet templating</strong></td><td>ApplicationSet generators (clusters, Git, lists and more)</td><td>Kustomize overlays and per-cluster repository paths</td></tr>
+      <tr><td><strong>Ordering</strong></td><td>Sync waves and PreSync/Sync/PostSync hooks</td><td><code>dependsOn</code> plus health checks</td></tr>
+      <tr><td><strong>UI</strong></td><td>Built in and central to the product</td><td>Optional Flux Web UI via the Flux Operator (newer)</td></tr>
+      <tr><td><strong>Access control</strong></td><td>Own RBAC (Casbin policy, AppProjects, SSO group mapping)</td><td>Kubernetes RBAC with service account impersonation</td></tr>
+      <tr><td><strong>Image updates</strong></td><td>Separate Argo CD Image Updater project</td><td>Built-in image reflector and automation controllers</td></tr>
+      <tr><td><strong>Network needs</strong></td><td>Hub must reach every cluster API</td><td>Each cluster needs outbound access to its source</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="choosing">How to choose</h2>
+<p>Start from your operating model rather than a feature checklist. A few patterns hold up well in practice:</p>
+<ul>
+  <li><strong>A central platform team serving many application teams</strong>, who want a self-service view of their deployments without learning Kubernetes custom resources, tends to fit Argo CD. The UI, AppProjects and SSO-mapped roles give each team a scoped front door. This is the model discussed in our guide to <a href="/devops/platform-engineering-vs-devops/">platform engineering versus DevOps</a>.</li>
+  <li><strong>Large fleets of autonomous clusters</strong>, including edge sites, regulated environments where no central system may hold production credentials, or clusters with no inbound connectivity, tend to fit Flux, because each cluster is self-sufficient.</li>
+  <li><strong>Teams already fluent in Kubernetes RBAC</strong>, who want one permission model and are comfortable working with <code>kubectl</code> and custom resources, often prefer Flux's composability.</li>
+  <li><strong>Heavy Helm users</strong> should test both with their real charts. Argo CD renders Helm charts to manifests and applies them, while Flux's helm controller manages them as Helm releases, which affects how release history, hooks and rollbacks behave.</li>
+</ul>
+<p>Whichever you pick, a few decisions matter more than the tool. Agree a repository layout (one repository per environment, or a monorepo with per-cluster paths) before the first team onboards. Decide how secrets reach clusters, since neither tool wants plaintext secrets in Git. Put cluster bootstrap under the same GitOps control as applications, as you would with the infrastructure code covered in <a href="/devops/terraform-state-at-scale/">managing Terraform state at scale</a>. And if cost visibility is a goal, consistent labels applied through GitOps make <a href="/cloud-architecture/kubernetes-cost-allocation-showback/">Kubernetes cost allocation</a> far easier.</p>
+
+<h2 id="proof-of-concept">Running a fair proof of concept</h2>
+<p>A short, structured trial tells you more than any comparison article. Run both tools against the same repository and two or three non-production clusters, and test the things that will hurt later rather than the happy path:</p>
+<ol>
+  <li><strong>Onboard a new team.</strong> Time how long it takes to give a team access to deploy to one namespace and nothing else, and have someone outside the platform team review whether the resulting permissions are what you intended.</li>
+  <li><strong>Add a cluster.</strong> Register or bootstrap a new cluster and measure the manual steps, and note where credentials end up.</li>
+  <li><strong>Break something.</strong> Change a resource by hand, push a broken manifest, and push a change with a failing dependency. Check how quickly each tool reports the problem and whether the message is useful to the developer who caused it.</li>
+  <li><strong>Roll back.</strong> Revert a bad release through Git and, separately, through the tool's own rollback, and confirm that the repository and the cluster end up agreeing.</li>
+  <li><strong>Upgrade the tool itself.</strong> Practise one minor version upgrade, because you will be doing it regularly.</li>
+</ol>
+<p>Record the results in a simple table and make the decision with the teams who will live with it. Both projects are mature and well supported; the wrong choice is usually the one made without testing your own topology and tenancy model.</p>
