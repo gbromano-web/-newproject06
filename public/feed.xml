@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days</title>
+      <link>https://techstacklab.site/cloud-architecture/finops-maturity-model/</link>
+      <guid isPermaLink="false">techstacklab-finops-maturity-model-v1.0</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0400</pubDate>
+      <category>Cloud architecture</category>
+      <description>The framework&#x27;s structure, the three phases, Crawl–Walk–Run with the Foundation&#x27;s sample targets, a practical stage-by-stage table, an assessment method and a first-90-day plan.</description>
+    </item>
     <item>
       <title>New: Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared</title>
       <link>https://techstacklab.site/devops/gitops-argo-vs-flux/</link>

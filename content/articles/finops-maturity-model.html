@@ -1,0 +1,187 @@
+<!--meta
+{
+  "slug": "finops-maturity-model",
+  "section": "cloud",
+  "kind": "Guide",
+  "short_title": "FinOps maturity model",
+  "title": "The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days",
+  "description": "How the FinOps Foundation framework fits together, what Crawl, Walk and Run look like in real teams, how to assess maturity honestly, and a first-90-day plan.",
+  "dek": "The FinOps Framework is easy to read and hard to apply. Here is how its phases, domains and maturity levels translate into work a small team can start on Monday, and why aiming for Run everywhere is a mistake.",
+  "cover_label": "FinOps maturity",
+  "keywords": ["finops", "finops framework", "finops foundation", "maturity model", "crawl walk run", "cloud cost management", "cost allocation", "showback", "chargeback", "focus", "unit economics"],
+  "published": "2026-12-23",
+  "versions": [{"v": "1.0", "date": "2026-12-23", "note": "First published."}],
+  "changelog_summary": "The framework's structure, the three phases, Crawl–Walk–Run with the Foundation's sample targets, a practical stage-by-stage table, an assessment method and a first-90-day plan.",
+  "takeaways": [
+    "Maturity is measured per capability, not for the organisation as a whole: a team can be at Run for allocation and Crawl for forecasting, and that is normal.",
+    "The Inform, Optimize and Operate phases are an iterative loop, not a one-way project plan; most teams cycle through them many times a year.",
+    "The FinOps Foundation's own guidance says the goal is not to reach Run in every capability; pick target levels from business goals and the cost of getting there.",
+    "Allocation comes first: until most spend has a known owner, optimisation recommendations have nobody to act on them.",
+    "A first 90 days should end with an allocation baseline, a recurring cost review, a small set of KPIs and a written list of target maturity levels."
+  ],
+  "sources": [
+    {"title": "FinOps Framework Overview (FinOps Foundation)", "url": "https://www.finops.org/framework/"},
+    {"title": "FinOps Maturity Model (FinOps Foundation)", "url": "https://www.finops.org/framework/maturity-model/"},
+    {"title": "How to use the FinOps Maturity Model (FinOps Foundation)", "url": "https://www.finops.org/insights/finops-maturity-model/"},
+    {"title": "2026 FinOps Framework updates (FinOps Foundation)", "url": "https://www.finops.org/insights/2026-finops-framework/"},
+    {"title": "FinOps phases — Get started with FinOps (Microsoft Learn)", "url": "https://learn.microsoft.com/en-ie/training/modules/get-started-with-finops/5-finops-phases"},
+    {"title": "FinOps Foundation launches FOCUS 1.3 (Linux Foundation)", "url": "https://www.linuxfoundation.org/press/finops-foundation-launches-focus-1.3-to-deepen-cloud-and-saas-billing-transparency-announces-expanded-vendor-support-for-focus-1.2"},
+    {"title": "Activating user-defined cost allocation tags (AWS Billing documentation)", "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"}
+  ]
+}
+-->
+<p>Most organisations that adopt FinOps start by reading the FinOps Foundation's framework, find a grid of domains and capabilities, and then struggle to work out what to do first. The framework describes what a mature practice covers; it does not tell you which part matters to you this quarter. That gap is where maturity models are supposed to help, and where they are most often misused.</p>
+
+<p>This guide explains how the framework's pieces relate to each other, what the three phases and the Crawl–Walk–Run levels mean in practice, how to run an honest self-assessment, and what a realistic first 90 days looks like for a team starting with little more than a monthly bill and a spreadsheet.</p>
+
+<h2 id="framework-structure">How the framework fits together</h2>
+<p>The <a href="https://www.finops.org/framework/" rel="noopener" target="_blank">FinOps Framework</a> is published by the FinOps Foundation under a Creative Commons licence and revised regularly. It has several layers, and confusion usually comes from mixing them up.</p>
+<ul>
+  <li><strong>Principles</strong> are the values behind the practice. There are six, including "Teams need to collaborate", "Everyone takes ownership for their technology usage" and "FinOps data should be accessible, timely, and accurate". They are useful as a test when two teams disagree about process.</li>
+  <li><strong>Personas</strong> are the roles involved. The framework lists core personas (FinOps practitioner, engineering, finance, leadership, procurement and product) and allied personas such as IT asset management, IT service management, security and sustainability.</li>
+  <li><strong>Phases</strong> — Inform, Optimize and Operate — describe the cycle of work, covered below.</li>
+  <li><strong>Domains</strong> group the work into four areas: Understand Usage &amp; Cost, Quantify Business Value, Optimize Usage &amp; Cost, and Manage the FinOps Practice.</li>
+  <li><strong>Capabilities</strong> sit inside the domains and are the unit you actually assess. Allocation, Anomaly Management, Forecasting, Budgeting, Unit Economics, Rate Optimization, Usage Optimization, and Invoicing &amp; Chargeback are examples.</li>
+  <li><strong>Scopes</strong> define which spending a practice covers. The framework describes a scope as "a defined segment of spending across Technology Categories, aligned to business constructs", with technology categories that now include public cloud, SaaS, data centre, data platforms, licences and AI.</li>
+</ul>
+<p>The framework changes. The <a href="https://www.finops.org/insights/2026-finops-framework/" rel="noopener" target="_blank">2026 update</a> added an Executive Strategy Alignment capability and renamed several others: Workload Optimization became Usage Optimization, Policy &amp; Governance became Governance, Policy &amp; Risk, and Benchmarking became KPI &amp; Benchmarking. If you are reading older internal documents or training material, expect the names to differ, and check the live framework pages before building an assessment around them.</p>
+
+<h2 id="phases">The three phases are a loop, not a project plan</h2>
+<p>Microsoft's FinOps training, which follows the Foundation's framework, puts the point plainly: the <a href="https://learn.microsoft.com/en-ie/training/modules/get-started-with-finops/5-finops-phases" rel="noopener" target="_blank">phases are "an iterative loop"</a> that "don't need to follow a strict sequence", and different teams may be in different phases at the same time.</p>
+<ul>
+  <li><strong>Inform</strong> is about getting cost, usage and efficiency data into a usable shape: identifying the data sources, allocating spend to owners, and building the reports, budgets, forecasts and KPIs that let people see what they spend and why.</li>
+  <li><strong>Optimize</strong> uses that data to find and act on improvements: rightsizing, removing idle resources, buying commitment discounts, changing architecture.</li>
+  <li><strong>Operate</strong> turns one-off improvements into the normal way of working: governance policies, compliance monitoring, training, guidelines and automation aligned to the organisation's objectives.</li>
+</ul>
+<p>The practical consequence is that you never "finish" Inform. A new product line, an acquisition or a move into AI services sends you back to allocation and reporting for that spend while the rest of the estate is being optimised. Treating the phases as a waterfall — "we'll do optimisation once reporting is complete" — stalls programmes, because reporting is never complete.</p>
+
+<h2 id="crawl-walk-run">What Crawl, Walk and Run mean</h2>
+<p>The <a href="https://www.finops.org/framework/maturity-model/" rel="noopener" target="_blank">FinOps maturity model</a> uses three levels, and they apply to each capability separately. Crawl is characterised by "very little reporting and tooling" and basic KPIs; Walk means a capability "is understood and followed within the organization" with automation or processes covering most of its requirements; Run means it is followed by all teams, with "automation is the preferred approach".</p>
+<p>The Foundation also gives sample targets for each level. They are illustrations of what each stage tends to look like, not certification thresholds:</p>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">FinOps Foundation sample targets by maturity level</caption>
+    <thead><tr><th scope="col">Sample measure</th><th scope="col">Crawl</th><th scope="col">Walk</th><th scope="col">Run</th></tr></thead>
+    <tbody>
+      <tr><td>Cost allocated to a known owner</td><td>At least 70%</td><td>At least 85%</td><td>More than 90%</td></tr>
+      <tr><td>Commitment discount target coverage</td><td>About 60%</td><td>More than 75%</td><td>More than 80%</td></tr>
+      <tr><td>Forecast vs actual spend variance</td><td>Below 20%</td><td>Less than 10%</td><td>Less than 5%</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Two lines in the Foundation's guidance matter more than the table. The maturity page says "an organization's goal should never be simply to achieve a "Run" maturity in every Capability". The accompanying article on <a href="https://www.finops.org/insights/finops-maturity-model/" rel="noopener" target="_blank">how to use the model</a> goes further: the goal "is not to be at "Run" maturity in all (or indeed any) of your Capabilities", and "maturity assessment is a goals-based activity, not a compliance-based activity". It also advises against using the terms to describe the FinOps team itself.</p>
+<p>In other words, a mid-sized company whose cloud bill is stable and mostly on-demand compute may be perfectly well served by Walk in forecasting and Crawl in unit economics. The question is always what the next level would be worth against what it would cost to reach.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="dg-finops-maturity-model-title">
+      <title id="dg-finops-maturity-model-title">The Inform, Optimize and Operate phases form a loop, while each capability sits at its own Crawl, Walk or Run level</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="40" y="30" width="160" height="56" rx="8" fill="none" style="stroke:var(--accent)" stroke-width="2"/>
+        <text x="120" y="54" text-anchor="middle" font-weight="700">Inform</text>
+        <text x="120" y="72" text-anchor="middle" font-size="11" opacity=".7">allocate, report</text>
+        <rect x="260" y="30" width="160" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="340" y="54" text-anchor="middle" font-weight="700">Optimize</text>
+        <text x="340" y="72" text-anchor="middle" font-size="11" opacity=".7">rates, usage</text>
+        <rect x="480" y="30" width="160" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="560" y="54" text-anchor="middle" font-weight="700">Operate</text>
+        <text x="560" y="72" text-anchor="middle" font-size="11" opacity=".7">policy, automation</text>
+        <path d="M200 58 H258" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-finops-maturity-model-arrow)"/>
+        <path d="M420 58 H478" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-finops-maturity-model-arrow)"/>
+        <path d="M560 86 V112 H120 V88" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-finops-maturity-model-arrow)"/>
+        <text x="340" y="128" text-anchor="middle" font-size="11" opacity=".7">repeat for new spend, teams and scopes</text>
+        <text x="40" y="168" font-weight="700">Maturity is set per capability</text>
+        <text x="290" y="168" text-anchor="middle" font-size="11" opacity=".7">Crawl</text>
+        <text x="420" y="168" text-anchor="middle" font-size="11" opacity=".7">Walk</text>
+        <text x="550" y="168" text-anchor="middle" font-size="11" opacity=".7">Run</text>
+        <line x1="225" y1="176" x2="615" y2="176" stroke="currentColor" opacity=".3"/>
+        <text x="40" y="200">Allocation</text>
+        <rect x="225" y="188" width="390" height="18" rx="4" fill="currentColor" opacity=".08"/>
+        <rect x="225" y="188" width="260" height="18" rx="4" fill="currentColor" opacity=".35"/>
+        <text x="40" y="236">Anomaly management</text>
+        <rect x="225" y="224" width="390" height="18" rx="4" fill="currentColor" opacity=".08"/>
+        <rect x="225" y="224" width="200" height="18" rx="4" fill="currentColor" opacity=".35"/>
+        <text x="40" y="272">Forecasting</text>
+        <rect x="225" y="260" width="390" height="18" rx="4" fill="currentColor" opacity=".08"/>
+        <rect x="225" y="260" width="110" height="18" rx="4" fill="currentColor" opacity=".35"/>
+        <text x="40" y="308">Unit economics</text>
+        <rect x="225" y="296" width="390" height="18" rx="4" fill="currentColor" opacity=".08"/>
+        <rect x="225" y="296" width="60" height="18" rx="4" fill="currentColor" opacity=".35"/>
+      </g>
+      <defs><marker id="dg-finops-maturity-model-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>A hypothetical profile: the phases repeat as new spend arrives, while each capability is assessed and targeted on its own.</figcaption>
+</figure>
+
+<h2 id="in-practice">What each stage looks like in a real team</h2>
+<p>Sample percentages are easy to quote and hard to recognise from the inside. The table below describes what teams typically observe at each level for six commonly assessed capabilities. It is a synthesis of the framework's descriptions, not an official rubric; use it to start conversations, and the Foundation's capability pages for the formal definitions.</p>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Observable signs of Crawl, Walk and Run for six FinOps capabilities</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">Crawl looks like</th><th scope="col">Walk looks like</th><th scope="col">Run looks like</th></tr></thead>
+    <tbody>
+      <tr><td>Allocation</td><td>Spend split by account or subscription; tagging policy exists on paper</td><td>Tags enforced at creation; shared costs split by an agreed rule</td><td>Nearly all spend attributed automatically, including shared platforms</td></tr>
+      <tr><td>Reporting &amp; Analytics</td><td>Monthly export reviewed by one person</td><td>Self-service dashboards per team, refreshed daily</td><td>Cost data sits next to engineering and product metrics in the tools teams already use</td></tr>
+      <tr><td>Anomaly Management</td><td>Surprises found on the invoice</td><td>Provider anomaly alerts routed to named owners</td><td>Alerts triaged within an agreed time, with root cause recorded</td></tr>
+      <tr><td>Rate Optimization</td><td>Commitments bought ad hoc, if at all</td><td>Regular commitment reviews with finance sign-off</td><td>Coverage and utilisation tracked continuously against targets</td></tr>
+      <tr><td>Forecasting</td><td>Last month plus a percentage</td><td>Driver-based forecasts for the largest products</td><td>Forecasts updated from business plans and reconciled monthly</td></tr>
+      <tr><td>Unit Economics</td><td>Not measured</td><td>One or two unit costs (per customer, per transaction) for key products</td><td>Unit costs used in pricing, roadmap and architecture decisions</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Notice that the Walk column depends on Allocation being at least at Walk. Anomaly alerts with no owner, or unit costs built on unallocated spend, are numbers without consequences. This is why almost every practical starting plan begins with allocation.</p>
+<p>Allocation is also where provider mechanics bite. In AWS, for example, user-defined tags must be <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html" rel="noopener" target="_blank">activated as cost allocation tags</a> before they appear in billing tools; AWS notes that new tag keys can take up to 24 hours to show up for activation, and that Cost Explorer and data exports reflect an activation after their next refresh, which can also take up to 24 hours. The API for this must be called from the organisation's management account or a standalone account. Small delays like these are worth knowing before you promise a dashboard by Friday. For the specific problem of shared clusters, see the guide to <a href="/cloud-architecture/kubernetes-cost-allocation-showback/">Kubernetes cost allocation and showback</a>.</p>
+
+<h2 id="assessment">Running an honest assessment</h2>
+<p>The framework includes FinOps Assessment as a capability in its own right, within the Manage the FinOps Practice domain. Whatever method you use, a few rules keep the result useful.</p>
+<h3>Assess only the capabilities that matter now</h3>
+<p>There are more than twenty capabilities. Scoring all of them in the first round produces a long spreadsheet and no decisions. Pick the six to eight that relate to your current goals — typically allocation, reporting, anomaly management, rate and usage optimisation, forecasting and budgeting — and leave the rest for a later cycle.</p>
+<h3>Score current state and target state separately</h3>
+<p>For each capability, ask two questions: which level describes us today, and which level do we need within twelve months? The gap is the work. A capability where current and target are both Crawl is not a failure; it is a deliberate decision not to spend effort there yet. Write the reason down.</p>
+<h3>Ask the people who do the work</h3>
+<p>A central team scoring itself tends to be generous. Ask engineering leads, finance business partners and procurement to score the same capabilities independently, then compare. Disagreement is the most useful output: if the FinOps team thinks anomaly management is at Walk and engineering says they never see the alerts, the real level is Crawl.</p>
+<h3>Back each score with evidence</h3>
+<p>For each level claimed, name the artefact that proves it: the allocation report, the policy, the alert routing rule, the forecast-versus-actual chart. The Foundation's capability pages include measures of success and KPIs, and its maturity article suggests reviewing them to see where improvement is needed. Re-run the assessment every six or twelve months against the same evidence list, so progress is measured rather than remembered.</p>
+
+<h2 id="first-90-days">A first 90 days</h2>
+<p>The plan below assumes a small central team (often one or two people, sometimes part-time), a single major cloud provider, and executive interest but no established process. It is a hypothetical template; adjust the scope and pace to your organisation.</p>
+<h3>Days 1–30: see the spend and agree who owns it</h3>
+<ul>
+  <li>Get read access to billing data for every account, subscription or project, and set up the provider's detailed cost export to storage you control.</li>
+  <li>Measure the allocation baseline: what share of last month's spend can be attributed to a named team or product today?</li>
+  <li>Agree a minimal tagging or labelling standard — owner, environment, product or cost centre — and the hierarchy of accounts or subscriptions it maps to.</li>
+  <li>Name an owner for each of the top twenty cost lines. If nobody will accept one, record that as a finding.</li>
+  <li>Turn on the provider's native budget and anomaly alerts for the largest accounts, routed to those owners.</li>
+</ul>
+<h3>Days 31–60: start the review rhythm and the first savings</h3>
+<ul>
+  <li>Hold a monthly cost review with engineering and finance: trend, top movers, anomalies, and actions with owners and dates.</li>
+  <li>Work through the obvious waste: idle or unattached resources, oversized non-production environments, storage with no lifecycle policy.</li>
+  <li>Review commitment discount coverage with finance, but buy cautiously until usage is understood; commitments are hard to unwind.</li>
+  <li>Choose three to five KPIs to report every month, such as allocated percentage, forecast variance and commitment coverage.</li>
+</ul>
+<h3>Days 61–90: assess, set targets and write it down</h3>
+<ul>
+  <li>Run the assessment described above for six to eight capabilities, with current and target levels and the evidence for each.</li>
+  <li>Publish a one-page FinOps charter: scope, personas and their responsibilities, the review cadence, and how decisions are escalated.</li>
+  <li>Enforce the tagging standard at creation for new resources, through policy or infrastructure-as-code checks, rather than chasing tags afterwards.</li>
+  <li>Pick one product for a first unit cost, so the next quarter can start connecting spend to business value.</li>
+</ul>
+<div class="callout">
+  <strong>The 90-day test.</strong>
+  At day 90 you should be able to answer three questions without a special project: who owns most of our spend, what changed last month and why, and which capabilities we are deliberately improving next.
+</div>
+
+<h2 id="pitfalls">Common mistakes</h2>
+<ul>
+  <li><strong>Treating Run as the goal.</strong> The Foundation explicitly warns against this. Automation and full coverage have costs; spend them where the money or the risk justifies it.</li>
+  <li><strong>Optimising before allocating.</strong> A list of rightsizing recommendations with no owner attached tends to sit untouched. Allocation turns recommendations into somebody's backlog.</li>
+  <li><strong>Making FinOps a cost-cutting campaign.</strong> The framework's principle that "business value drives technology decisions" matters. A team whose spend doubled because its product grew is a success, and unit economics is how you show it.</li>
+  <li><strong>Scoring the organisation instead of capabilities.</strong> A single headline maturity level hides the useful detail and invites box-ticking.</li>
+  <li><strong>Ignoring spend outside public cloud.</strong> SaaS, licences and AI services now sit inside the framework's scopes. The <a href="/saas-tools/saas-license-waste-shadow-it/">SaaS licence reclamation playbook</a> covers one of the most common gaps.</li>
+</ul>
+
+<h2 id="beyond-cloud">Scopes beyond public cloud, and the role of FOCUS</h2>
+<p>As practices mature, they tend to widen scope: from one cloud to several, then to SaaS, data platforms and AI. Each new source arrives in its own billing format, which is why the FinOps Foundation maintains FOCUS, the FinOps Open Cost and Usage Specification, a common schema for billing data. The <a href="https://www.linuxfoundation.org/press/finops-foundation-launches-focus-1.3-to-deepen-cloud-and-saas-billing-transparency-announces-expanded-vendor-support-for-focus-1.2" rel="noopener" target="_blank">FOCUS 1.3 announcement</a> in December 2025 added columns describing how providers split shared costs, a separate dataset for contract commitments, and fields that flag how recent and complete a dataset is. The same announcement lists providers that support FOCUS, including AWS, Google Cloud, Microsoft and Oracle Cloud Infrastructure; which version each provider exports changes over time, so check the provider's own documentation.</p>
+<p>For maturity, the point is practical: a common format makes it far cheaper to bring a new scope from Crawl to Walk, because allocation rules and reports can be reused rather than rebuilt for each provider. If you already run more than one cloud, the guide to <a href="/cloud-architecture/multi-cloud-cost-egress-identity/">multi-cloud cost, egress and identity</a> covers the cost traps that make cross-provider reporting matter. More cloud guides are on the <a href="/cloud-architecture/">cloud architecture</a> section page.</p>
