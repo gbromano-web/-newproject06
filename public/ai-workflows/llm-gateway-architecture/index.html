@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks — TechStack Lab</title>
+  <meta name="description" content="How an LLM gateway works: caller identity, token limits and budgets, prompt logging and redaction, cost attribution by team, routing and provider fallbacks.">
+  <link rel="canonical" href="https://techstacklab.site/ai-workflows/llm-gateway-architecture/">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechStack Lab">
+  <meta property="og:title" content="LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks — TechStack Lab">
+  <meta property="og:description" content="How an LLM gateway works: caller identity, token limits and budgets, prompt logging and redaction, cost attribution by team, routing and provider fallbacks.">
+  <meta property="og:url" content="https://techstacklab.site/ai-workflows/llm-gateway-architecture/">
+  <meta property="og:image" content="https://techstacklab.site/assets/covers/llm-gateway-architecture-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-25T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-25T08:00:00+04:00">
+  <meta property="article:section" content="AI workflows">
+  <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Theme set before paint (prevents flash) -->
+  <script>(function(){try{var t=localStorage.getItem('tsl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google AdSense site verification (the ad library itself is lazy-loaded by adsense-config.js) -->
+  <meta name="google-adsense-account" content="ca-pub-6723626743879731">
+
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="TechStack Lab — new and updated guides" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://techstacklab.site/ai-workflows/llm-gateway-architecture/#article",
+      "headline": "LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks",
+      "description": "How an LLM gateway works: caller identity, token limits and budgets, prompt logging and redaction, cost attribution by team, routing and provider fallbacks.",
+      "image": [
+        "https://techstacklab.site/assets/covers/llm-gateway-architecture-1200x675.png",
+        "https://techstacklab.site/assets/covers/llm-gateway-architecture-1200x900.png",
+        "https://techstacklab.site/assets/covers/llm-gateway-architecture-1200x1200.png"
+      ],
+      "datePublished": "2026-12-25T08:00:00+04:00",
+      "dateModified": "2026-12-25T08:00:00+04:00",
+      "author": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "jobTitle": "Founder and editor",
+        "url": "https://techstacklab.site/about.html#team",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ],
+        "worksFor": {
+          "@id": "https://techstacklab.site/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://techstacklab.site/#organization"
+      },
+      "mainEntityOfPage": "https://techstacklab.site/ai-workflows/llm-gateway-architecture/",
+      "articleSection": "AI workflows",
+      "keywords": [
+        "llm gateway",
+        "ai gateway",
+        "llm proxy",
+        "model routing",
+        "rate limiting",
+        "token limits",
+        "prompt redaction",
+        "cost attribution",
+        "fallbacks",
+        "litellm",
+        "azure api management",
+        "opentelemetry",
+        "ai"
+      ],
+      "wordCount": 2512,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://techstacklab.site/#organization",
+      "name": "TechStack Lab",
+      "url": "https://techstacklab.site/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techstacklab.site/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "gbromano.5bdf@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ]
+      },
+      "publishingPrinciples": "https://techstacklab.site/about.html#editorial",
+      "correctionsPolicy": "https://techstacklab.site/about.html#corrections",
+      "actionableFeedbackPolicy": "https://techstacklab.site/contact.html",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=122101428039589519"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techstacklab.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI workflows",
+          "item": "https://techstacklab.site/ai-workflows/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LLM gateway architecture"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="readProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TechStack Lab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="brand-name">TechStack <span>Lab</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <form class="search" role="search" action="/" method="get" id="siteSearch">
+        <label for="q" class="sr-only">Search TechStack Lab</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, tools, topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="layout">
+        <article aria-labelledby="article-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/ai-workflows/">AI workflows</a></li>
+              <li aria-current="page">LLM gateway architecture</li>
+            </ol>
+          </nav>
+
+          <header class="article-header">
+            <a class="cat cat--ai" href="/ai-workflows/">AI workflows guide</a>
+            <h1 class="article-title" id="article-title">LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks</h1>
+            <p class="article-dek">Once more than one team calls a language model, every app ends up re-implementing keys, retries, logging and spend tracking. A gateway puts those concerns in one place. Here is what it should do, in what order, and the design decisions that are easy to get wrong.</p>
+            <div class="article-meta">
+              <span class="avatar" aria-hidden="true">GR</span>
+              <div class="byline">
+                <span>By <strong><a href="/about.html#team">Gino Romano</a></strong></span>
+                <span>Published <time datetime="2026-12-25">Dec 25, 2026</time>, <span id="readTime">11 min read</span></span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Living guide: version + review status + changelog (generated from metadata) -->
+          <section class="living-guide" aria-label="Guide status">
+            <div class="living-guide-head">
+              <span class="badge badge--new">New</span>
+              <p><strong>Living guide, version 1.0.</strong> Sources last checked Dec 25, 2026.</p>
+            </div>
+            <details>
+              <summary>What changed in this guide</summary>
+              <ol>
+                <li><time datetime="2026-12-25">Dec 25, 2026</time><span>First published.</span></li>
+              </ol>
+            </details>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="Table of contents (mobile)" data-toc></nav>
+          </details>
+
+          <div class="prose" id="articleBody">
+<p>The first application in a company to use a large language model usually calls the provider directly: an API key in a secret store, a client library, and a few lines of retry logic. That is reasonable for one app. By the fifth, there are five copies of the retry logic, keys shared between teams, no consistent record of what was sent to which provider, and a monthly bill nobody can split by owner.</p>
+
+<p>An LLM gateway is the fix: a single service that every application calls instead of calling model providers directly. It holds the provider credentials, identifies the caller, applies limits, records usage, and decides which model endpoint serves each request. This guide covers what a gateway should do, the order its stages should run in, and the design decisions that matter most: identity, token-based limits, logging and redaction, cost attribution, and fallbacks.</p>
+
+
+<h2 id="what-it-is">What an LLM gateway is, and when you need one</h2>
+<p>Architecturally, an LLM gateway is a reverse proxy specialised for model APIs. It looks like an API gateway, and several API management products now ship LLM features, but the traffic is different in ways that matter. Requests vary enormously in cost depending on prompt and response length. Responses are often streamed. Providers enforce quotas in tokens per minute rather than requests. And the payloads are free text that may contain customer data, source code or internal documents.</p>
+<p>Most gateways expose an OpenAI-compatible API and translate to each provider's native API, so applications switch models by changing a name rather than a library.</p>
+<p>You probably need one when any of these is true:</p>
+<ul>
+  <li>More than one team or application calls models, and you want consistent controls rather than a review of each app's code.</li>
+  <li>You use, or expect to use, more than one provider or deployment region, and want to move traffic between them without redeploying apps.</li>
+  <li>Finance or leadership has asked what AI usage costs per product or team, and the provider invoice can't answer that.</li>
+  <li>Security or privacy has asked what data is sent to external models, and you can't show them.</li>
+</ul>
+<p>With a single application and a single provider, a good client library may be enough for now.</p>
+
+<h2 id="request-path">The request path: what runs, in what order</h2>
+<p>The order of the stages is a design decision in its own right. Cheap checks that can reject a request should run before anything expensive, and nothing should reach a provider before the caller is known and its limits are checked.</p>
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 330" role="img" aria-labelledby="dg-llm-gateway-architecture-title">
+      <title id="dg-llm-gateway-architecture-title">Applications such as a chat app, a batch job and an agent call a single LLM gateway. Inside it, requests pass through four stages in order: authenticate the caller, enforce limits and budget, redact and check the prompt, then route, retry and fall back. The gateway sends requests to a primary provider, a secondary provider as fallback, or a self-hosted model, and writes every request to a usage and audit log used for cost by team and tracing.</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="30" width="120" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="70" y="58" text-anchor="middle">Chat app</text>
+        <rect x="10" y="100" width="120" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="70" y="128" text-anchor="middle">Batch job</text>
+        <rect x="10" y="170" width="120" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="70" y="198" text-anchor="middle">Agent</text>
+
+        <rect x="190" y="14" width="260" height="218" rx="10" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="320" y="38" text-anchor="middle" font-weight="700">LLM gateway</text>
+        <rect x="205" y="52" width="230" height="34" rx="6" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="320" y="74" text-anchor="middle" font-size="12">1 · Authenticate caller</text>
+        <rect x="205" y="94" width="230" height="34" rx="6" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="320" y="116" text-anchor="middle" font-size="12">2 · Enforce limits and budget</text>
+        <rect x="205" y="136" width="230" height="34" rx="6" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="320" y="158" text-anchor="middle" font-size="12">3 · Redact and check prompt</text>
+        <rect x="205" y="178" width="230" height="34" rx="6" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".35"/>
+        <text x="320" y="200" text-anchor="middle" font-size="12">4 · Route, retry, fall back</text>
+
+        <rect x="520" y="30" width="150" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="595" y="58" text-anchor="middle">Provider A</text>
+        <rect x="520" y="100" width="150" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="595" y="128" text-anchor="middle">Provider B</text>
+        <rect x="520" y="170" width="150" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="595" y="198" text-anchor="middle">Self-hosted model</text>
+
+        <path d="M130 53 L188 90" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+        <path d="M130 123 H188" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+        <path d="M130 193 L188 156" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+
+        <path d="M450 195 L518 56" stroke="currentColor" opacity=".6" fill="none" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+        <path d="M450 195 L518 125" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="5 4" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+        <path d="M450 199 H518" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+        <text x="500" y="80" font-size="11" opacity=".7" text-anchor="end">primary</text>
+        <text x="474" y="187" font-size="11" opacity=".7">fallback</text>
+
+        <path d="M320 232 V266" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-llm-gateway-architecture-arrow)"/>
+        <rect x="225" y="268" width="190" height="46" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="320" y="296" text-anchor="middle">Usage and audit log</text>
+        <text x="430" y="288" font-size="11" opacity=".7">cost by team</text>
+        <text x="430" y="304" font-size="11" opacity=".7">traces · alerts</text>
+      </g>
+      <defs><marker id="dg-llm-gateway-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Every application calls the gateway, which checks identity and limits before anything reaches a provider, and records each request for cost and audit.</figcaption>
+</figure>
+<p>A sensible default order:</p>
+<ol>
+  <li><strong>Authenticate the caller</strong> and resolve it to an application, a team and, where relevant, an end user.</li>
+  <li><strong>Check limits and budgets</strong> for that caller: requests and tokens per minute, and remaining spend for the period. Reject early with a clear error.</li>
+  <li><strong>Inspect the prompt:</strong> size limits, redaction of data that must not leave the organisation, and any content checks your policy requires.</li>
+  <li><strong>Route</strong> to a model deployment, retrying or falling back on failure.</li>
+  <li><strong>Record</strong> the outcome: tokens used, cost, latency, model actually served, and the caller's identity.</li>
+</ol>
+<p>Write the usage record even when a request fails or is rejected: rejections are often the best signal of a misbehaving client.</p>
+
+<h2 id="identity">Identity: know who is calling</h2>
+<p>The gateway's most important job is turning anonymous API traffic into traffic with an owner. A rate limit on a shared key throttles every team that uses it; a cost report grouped by a shared key tells you nothing.</p>
+<ul>
+  <li><strong>Issue one credential per application and environment.</strong> Gateway products usually call these virtual keys or subscriptions. The provider's real keys stay inside the gateway, so a leaked application key can be revoked without rotating a provider credential that every app depends on.</li>
+  <li><strong>Attach ownership metadata</strong> to each credential: the team, the cost centre, the environment and a named contact. The open-source LiteLLM proxy, for example, lets a virtual key belong to a team and restricts which models it may call, with spend tracked per key, per user and per team.</li>
+  <li><strong>Prefer workload identity where you can.</strong> Services running in your cloud can often authenticate with a managed identity or a short-lived token from your identity provider instead of a static key. Azure API Management's AI gateway features, for instance, support managed identity to reach Azure AI services so that no provider key is handled by the app at all.</li>
+  <li><strong>Pass the end user through</strong> for interactive apps, in a header the gateway trusts only from known callers. Per-user limits stop one person's script from exhausting a whole team's quota.</li>
+</ul>
+<p>If your organisation is already moving towards identity-based access for internal services, the gateway fits the same model; the <a href="/cybersecurity/zero-trust-aws-replace-vpn/">zero-trust access guide</a> covers the wider pattern.</p>
+
+<h2 id="limits">Rate limits and budgets: count tokens, not requests</h2>
+<p>Request-per-minute limits on their own are a poor fit for language models. A one-line classification prompt and a request that stuffs a long document into the context window are both "one request", but the second may use orders of magnitude more tokens and cost accordingly. Limits need to be expressed in tokens, and spend needs a ceiling.</p>
+<p>The OWASP GenAI Security Project lists <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" rel="noopener" target="_blank">unbounded consumption</a> among its top ten risks for LLM applications, including "denial of wallet" attacks that exploit pay-per-use pricing. Its recommended mitigations read like a gateway feature list: input size limits, rate limiting and user quotas, timeouts and throttling, and monitoring for unusual usage.</p>
+<p>In practice, combine three kinds of control:</p>
+<ul>
+  <li><strong>Token rate limits</strong> per caller, such as tokens per minute. Azure API Management's <code>llm-token-limit</code> policy, for example, applies a tokens-per-minute limit or a token quota over a period to a counter key such as a subscription or client IP, and can estimate prompt tokens so that requests already over the limit never reach the backend.</li>
+  <li><strong>Budgets</strong> per key or team for a period, enforced by rejecting or downgrading requests once spent. Budgets catch slow leaks, such as a batch job that runs every hour, that a per-minute limit never trips.</li>
+  <li><strong>Request shape limits:</strong> a maximum prompt size and a cap on output tokens per request, set per application. These are the cheapest controls and the easiest to forget.</li>
+</ul>
+<p>Set gateway limits below the provider quotas you hold and allocate the headroom between teams deliberately, or the first large job consumes the shared quota and every other app sees unexplained rate-limit errors. Provider quotas and prices change often, so read them from each provider's current documentation rather than hard-coding assumptions.</p>
+
+
+<h2 id="logging">Logging and redaction: decide what you keep</h2>
+<p>A gateway sees every prompt and every completion, which makes it the natural place for observability and the most sensitive log store you will run. Treat these as two separate decisions.</p>
+<h3>Metadata: log always</h3>
+<p>For every request, record the caller identity, the model requested and the model that actually served it, input and output token counts, latency, status, whether a fallback or cache was used, and a request or trace ID. That covers cost, capacity, debugging and incident response without storing user content.</p>
+<p>Use a standard schema if you can. OpenTelemetry's generative AI semantic conventions define attributes such as <code>gen_ai.request.model</code>, <code>gen_ai.response.model</code>, <code>gen_ai.usage.input_tokens</code> and <code>gen_ai.usage.output_tokens</code>. The conventions are still evolving and have moved to a dedicated OpenTelemetry repository, so pin the version you emit and expect some attribute names to change.</p>
+<h3>Content: log by exception</h3>
+<p>Prompts and completions can contain personal data, credentials pasted by mistake, customer records and confidential documents. The OpenTelemetry registry itself notes that its message-content attributes are likely to contain sensitive information, including personal data. Reasonable defaults:</p>
+<ul>
+  <li>Do not store full prompts and completions by default. Enable content capture per application, with a stated purpose, an owner and a retention period.</li>
+  <li>Where content is stored, apply the same access controls and retention rules as the most sensitive data the application handles.</li>
+  <li>Redact before forwarding where policy requires it. Pattern-based detection for things like card numbers, national identifiers and secrets is cheap and catches the obvious cases; it will not catch everything, so don't treat it as a guarantee that nothing sensitive leaves.</li>
+  <li>Record the redaction decision in the metadata (for example, "two patterns redacted") so you can measure how often it fires without keeping what was removed.</li>
+</ul>
+<p>Retrieval-augmented assistants add a further concern: the gateway may see documents that only some users are allowed to read. Permissions have to be enforced at retrieval time, not at the gateway; the <a href="/ai-workflows/rag-evaluation-scorecard/">RAG evaluation scorecard</a> covers how to test that.</p>
+
+<h2 id="cost-attribution">Cost attribution: from tokens to owners</h2>
+<p>A provider invoice tells you what the organisation spent per model. It does not tell you which product, team or feature spent it. Because the gateway knows the caller and the token counts for every request, it can produce that breakdown.</p>
+<p>The calculation is straightforward: multiply input and output tokens by the per-token rates for the model that served the request, and sum by owner. Three details make the difference between a report people trust and one they argue with:</p>
+<ul>
+  <li><strong>Use the served model, not the requested one.</strong> When a fallback sends a request to a different model, the cost follows the model that ran it.</li>
+  <li><strong>Keep the rate table versioned.</strong> Prices change, and some charges, such as cached input tokens or batch discounts, are priced differently. Store which rate table was applied so past reports can be reproduced.</li>
+  <li><strong>Reconcile monthly against the invoice.</strong> Gateway estimates drift from billed amounts because of committed-use discounts, rounding and traffic that bypassed the gateway. A large gap is also a useful sign that some apps still call providers directly.</li>
+</ul>
+<p>As a hypothetical illustration: suppose a support team's assistant and a marketing team's content tool share one provider account. The invoice shows a single figure. Gateway records grouped by team key might show the support assistant consuming most of the input tokens, because it sends long ticket histories as context, while the marketing tool consumes most of the output tokens. That split points to different savings for each: trimming retrieved context for one, capping output length for the other.</p>
+<p>Once costs have owners, they can join your wider cloud cost practice. The <a href="/cloud-architecture/finops-maturity-model/">FinOps maturity guide</a> explains why allocation has to come before optimisation, and that applies to model spend as much as to compute.</p>
+
+
+<h2 id="routing-fallbacks">Routing, retries and fallbacks</h2>
+<p>Routing is where gateways differ most, and where it is easiest to add complexity you don't need. Start with a few clear rules:</p>
+<ul>
+  <li><strong>Model aliases.</strong> Applications request a logical name such as <code>support-chat</code>, and the gateway maps it to a specific model and version. You can then upgrade a model, or move it between regions, without touching application code, and roll back the same way.</li>
+  <li><strong>Load balancing across deployments</strong> of the same model, for example across regions or between provisioned and pay-as-you-go capacity. Azure API Management documents round-robin, weighted, priority-based and session-aware balancing across backends, with a circuit breaker that respects the backend's <code>Retry-After</code> header.</li>
+  <li><strong>Retries</strong> on transient errors and rate-limit responses, with backoff, against the same model group before moving on.</li>
+  <li><strong>Fallbacks</strong> to a different model or provider when retries are exhausted.</li>
+</ul>
+<p>Fallbacks deserve particular care. LiteLLM's reliability settings show the distinctions worth making: general fallbacks for errors such as rate limits, separate fallbacks when a prompt exceeds the context window, and separate fallbacks when a provider refuses content on policy grounds. Each of those failures calls for a different backup. Its documentation also warns that per-attempt timeouts don't add up to an overall request deadline, so a client or load balancer timeout can cut a fallback off part-way.</p>
+<p>Three rules keep fallbacks honest:</p>
+<ul>
+  <li><strong>Evaluate the fallback model</strong> on the same test set as the primary. A fallback that silently produces worse answers can do more damage than an error message.</li>
+  <li><strong>Respect data residency and contracts.</strong> A fallback to a provider or region your data agreements don't cover is a compliance problem, however good its uptime.</li>
+  <li><strong>Set one overall deadline</strong> for the request and stop trying when it passes. For interactive apps, a fast, clear failure usually beats a slow success.</li>
+</ul>
+<p>Semantic caching, which returns a stored completion for similar prompts, can cut cost, but a shared cache can leak one user's answer to another. Enable it only per application, where answers are generic.</p>
+
+<h2 id="build-or-adopt">Build or adopt: evaluation criteria</h2>
+<p>Few organisations need to write a gateway from scratch. The realistic options are an LLM feature set in an API management platform you already run, an open-source proxy you host (LiteLLM and Envoy AI Gateway are two examples), or a managed service from a cloud or networking provider. Features and pricing tiers change quickly, so check each vendor's current documentation rather than relying on comparison articles, including this one. These criteria help structure the decision:</p>
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">LLM gateway evaluation criteria</caption>
+    <thead><tr><th scope="col">Area</th><th scope="col">Questions to ask</th><th scope="col">Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Identity</td><td>Per-app keys, team ownership, workload identity, end-user pass-through?</td><td>Limits and cost reports are only as good as the identities behind them</td></tr>
+      <tr><td>Limits</td><td>Token-based limits, period budgets, per-request size and output caps?</td><td>Request counts alone don't bound cost</td></tr>
+      <tr><td>Providers</td><td>Which providers and self-hosted runtimes, and how quickly are new models supported?</td><td>Determines whether routing and fallback are possible at all</td></tr>
+      <tr><td>Streaming</td><td>Are streamed responses passed through without buffering, with token counts still recorded?</td><td>Buffering ruins interactive latency; missing counts break cost reports</td></tr>
+      <tr><td>Logging</td><td>Metadata by default, content capture per app, redaction hooks, export to your log platform?</td><td>Lets you meet privacy rules without losing observability</td></tr>
+      <tr><td>Reliability</td><td>Retries, circuit breaking, typed fallbacks, an overall deadline?</td><td>The gateway becomes a single point of failure if these are weak</td></tr>
+      <tr><td>Operations</td><td>Who runs it, how it scales, where it is deployed relative to your apps and data?</td><td>Adds a network hop and a critical dependency to every AI feature</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Whichever you choose, plan for the gateway to be critical infrastructure from the first day: run it in more than one zone, monitor its own latency separately from the providers', and decide in advance whether applications fail closed or fall back to direct calls if it is unavailable. Then make it the only route: block direct outbound calls to provider endpoints from application networks once teams have migrated, or the controls above only apply to the teams that chose to use them.</p>
+<p>The <a href="/ai-workflows/">AI workflows section</a> has further guides on putting models into operational work.</p>
+
+            <section class="key-takeaways" aria-labelledby="takeaways-heading">
+              <h2 id="takeaways-heading">Key takeaways</h2>
+              <ul>
+                <li>A gateway is worth it once several apps or teams call models: it centralises provider credentials, limits, logging and spend tracking that would otherwise be copied into every app.</li>
+                <li>Give every caller its own identity at the gateway; per-app keys and team ownership are what make rate limits, budgets and cost reports meaningful.</li>
+                <li>Limit tokens, not just requests: one request can cost a thousand times more than another, and OWASP lists runaway consumption as a top LLM risk.</li>
+                <li>Decide deliberately what to log: prompts and completions often contain personal data, so log metadata by default and capture content only where there is a reason and a retention rule.</li>
+                <li>Fallbacks need the same care as primary routes: test that the backup model gives acceptable answers, and set an overall deadline so retries don't outlast the caller.</li>
+              </ul>
+            </section>
+
+            <h2 id="sources">Sources and further reading</h2>
+            <ul>
+              <li><a href="https://learn.microsoft.com/azure/api-management/genai-gateway-capabilities" rel="noopener" target="_blank">AI gateway capabilities in Azure API Management (Microsoft Learn)</a></li>
+              <li><a href="https://docs.litellm.ai/docs/proxy/virtual_keys.md" rel="noopener" target="_blank">Virtual keys (LiteLLM documentation)</a></li>
+              <li><a href="https://docs.litellm.ai/docs/proxy/reliability" rel="noopener" target="_blank">Fallbacks and reliability (LiteLLM documentation)</a></li>
+              <li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/" rel="noopener" target="_blank">LLM10:2025 Unbounded Consumption (OWASP GenAI Security Project)</a></li>
+              <li><a href="https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/" rel="noopener" target="_blank">Gen AI attribute registry (OpenTelemetry semantic conventions)</a></li>
+            </ul>
+
+            <p class="updated-note">Spot an error? <a href="/contact.html?topic=correction">Request a correction</a>. Our <a href="/about.html#corrections">corrections policy</a> explains how we handle them.</p>
+          </div>
+
+          <aside class="follow-cta" aria-labelledby="follow-heading">
+            <div>
+              <h2 id="follow-heading">Get notified when this guide changes</h2>
+              <p>Vendors change features and pricing often. We log every revision in the guide, share new guides on Facebook, and publish every change in our RSS feed.</p>
+            </div>
+            <div class="follow-cta-actions">
+              <a class="btn" href="/#newsletter">Get updates by email</a>
+              <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Follow on Facebook</a>
+              <a class="btn btn--ghost" href="/feed.xml">RSS feed</a>
+            </div>
+          </aside>
+
+          <section class="author-box" aria-labelledby="author-name">
+            <span class="avatar avatar--lg" aria-hidden="true">GR</span>
+            <div>
+              <h2 id="author-name">Gino Romano</h2>
+              <p class="role">Founder and editor, TechStack Lab</p>
+              <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
+              <div class="author-links">
+                <a href="https://www.linkedin.com/in/gino-romano-497849a5/" rel="noopener me" target="_blank">LinkedIn</a>
+                <a href="/about.html#editorial">Editorial guidelines</a>
+                <a href="/contact.html">Contact Gino</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="related" aria-labelledby="related-heading">
+            <div class="section-head"><h2 id="related-heading">Related guides</h2></div>
+            <div class="grid">
+            <article class="card">
+              <div class="card-art art art--ai"><div class="card-badges"></div><span class="art-label">RAG evaluation</span></div>
+              <div class="card-body">
+                <a class="cat cat--ai" href="/ai-workflows/">AI workflows</a>
+                <h3 class="card-title"><a href="/ai-workflows/rag-evaluation-scorecard/">Evaluating RAG pipelines for internal knowledge bases: a practical scorecard</a></h3>
+                <p class="card-dek">How to evaluate a retrieval-augmented generation assistant before employees rely on it: building a test set, measuring retrieval and faithfulness, permission-aware retrieval, freshness, and a scorecard to track releases.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>6 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--ai"><div class="card-badges"></div><span class="art-label">ITSM automation</span></div>
+              <div class="card-body">
+                <a class="cat cat--ai" href="/ai-workflows/">AI workflows</a>
+                <h3 class="card-title"><a href="/ai-workflows/agentic-workflows-itsm/">Agentic workflows in ITSM: where automation helps and where it needs a human</a></h3>
+                <p class="card-dek">How to introduce AI agents into IT service management safely: an autonomy scale, mapping triage, runbooks and change approvals to it, the controls agents need, and how to stay auditable.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">FinOps maturity</span></div>
+              <div class="card-body">
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
+                <h3 class="card-title"><a href="/cloud-architecture/finops-maturity-model/">The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days</a></h3>
+                <p class="card-dek">How the FinOps Foundation framework fits together, what Crawl, Walk and Run look like in real teams, how to assess maturity honestly, and a first-90-day plan.</p>
+                <div class="card-meta"><span><time datetime="2026-12-23">Dec 23</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--devops"><div class="card-badges"></div><span class="art-label">Argo CD vs Flux</span></div>
+              <div class="card-body">
+                <a class="cat cat--devops" href="/devops/">DevOps</a>
+                <h3 class="card-title"><a href="/devops/gitops-argo-vs-flux/">Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared</a></h3>
+                <p class="card-dek">Argo CD and Flux compared on architecture, multi-cluster topology, user interface and access control, with a decision table to help you choose.</p>
+                <div class="card-meta"><span><time datetime="2026-12-21">Dec 21</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+        </article>
+
+        <aside class="sidebar" aria-label="Sidebar">
+          <div class="sidebar-sticky">
+            <section class="widget ad-desktop-only" aria-labelledby="toc-heading" style="margin-bottom:24px">
+              <h2 id="toc-heading">On this page</h2>
+              <nav class="toc" aria-label="Table of contents" data-toc></nav>
+            </section>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="TechStack Lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="brand-name">TechStack <span>Lab</span></span>
+        </a>
+        <p>Independent, source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows. Advertising never influences editorial coverage.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Coverage</h2>
+        <ul>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/about.html#editorial">Editorial guidelines</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms and disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> TechStack Lab. All rights reserved.</p>
+      <button class="link-btn" type="button" data-open-consent>Cookie settings</button>
+    </div>
+  </footer>
+
+
+  <!-- ===================== CONSENT BANNER ===================== -->
+  <div class="consent" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Your privacy choices</h2>
+    <p>We use cookies to keep the site working and, with your permission, to measure traffic and show ads — including personalized ads from Google and its partners. You can change this anytime via “Cookie settings”. <a href="/privacy.html#cookies">Learn more</a>.</p>
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <label class="toggle-row"><span>Strictly necessary<small>Theme, consent choice, security. Always on.</small></span><input type="checkbox" checked disabled></label>
+      <label class="toggle-row"><span>Analytics<small>Anonymous traffic measurement.</small></span><input type="checkbox" id="c-analytics"></label>
+      <label class="toggle-row"><span>Advertising<small>Store ad cookies to serve and measure ads.</small></span><input type="checkbox" id="c-ads"></label>
+      <label class="toggle-row"><span>Ad personalization<small>Tailor ads to your interests across sites.</small></span><input type="checkbox" id="c-personalization"></label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn--ghost" type="button" data-consent="reject">Reject non-essential</button>
+      <button class="btn btn--ghost" type="button" data-consent="customize" id="consentCustomize">Customize</button>
+      <button class="btn" type="button" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+
+  <script src="/adsense-config.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

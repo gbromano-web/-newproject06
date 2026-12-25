@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks</title>
+      <link>https://techstacklab.site/ai-workflows/llm-gateway-architecture/</link>
+      <guid isPermaLink="false">techstacklab-llm-gateway-architecture-v1.0</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 +0400</pubDate>
+      <category>AI workflows</category>
+      <description>What an LLM gateway is for, the order its stages should run in, token-based limits and budgets, logging and redaction, cost attribution, routing and fallbacks, and how to choose between building and adopting one.</description>
+    </item>
     <item>
       <title>New: The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days</title>
       <link>https://techstacklab.site/cloud-architecture/finops-maturity-model/</link>

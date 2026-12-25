@@ -11,6 +11,7 @@
 
   /* ---------- Search index (replace with a generated JSON file as the site grows) ---------- */
   var ARTICLES = [
+    {"t": "LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks", "c": "AI workflows", "k": "llm gateway ai gateway llm proxy model routing rate limiting token limits prompt redaction cost attribution fallbacks litellm azure api management opentelemetry ai", "u": "/ai-workflows/llm-gateway-architecture/"},
     {"t": "The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days", "c": "Cloud architecture", "k": "finops finops framework finops foundation maturity model crawl walk run cloud cost management cost allocation showback chargeback focus unit economics", "u": "/cloud-architecture/finops-maturity-model/"},
     {"t": "Argo CD vs Flux: architecture, multi-cluster, UI and RBAC compared", "c": "DevOps", "k": "gitops argo cd flux fluxcd kubernetes deployment continuous delivery applicationset multi-cluster kubernetes rbac multi-tenancy", "u": "/devops/gitops-argo-vs-flux/"},
     {"t": "SIEM vs XDR: what each does, where they overlap, and how to choose", "c": "Cybersecurity", "k": "siem xdr extended detection and response security operations soc soar edr log management threat detection security buyer's guide", "u": "/cybersecurity/siem-vs-xdr-buyers-guide/"},
