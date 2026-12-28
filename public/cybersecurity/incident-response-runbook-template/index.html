@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An incident response runbook template aligned to NIST SP 800-61 Rev. 3 — TechStack Lab</title>
+  <meta name="description" content="A section-by-section incident response runbook template aligned to NIST SP 800-61 Rev. 3: roles, a severity table, phase checklists and communications.">
+  <link rel="canonical" href="https://techstacklab.site/cybersecurity/incident-response-runbook-template/">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechStack Lab">
+  <meta property="og:title" content="An incident response runbook template aligned to NIST SP 800-61 Rev. 3 — TechStack Lab">
+  <meta property="og:description" content="A section-by-section incident response runbook template aligned to NIST SP 800-61 Rev. 3: roles, a severity table, phase checklists and communications.">
+  <meta property="og:url" content="https://techstacklab.site/cybersecurity/incident-response-runbook-template/">
+  <meta property="og:image" content="https://techstacklab.site/assets/covers/incident-response-runbook-template-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-28T08:00:00+04:00">
+  <meta property="article:modified_time" content="2026-12-28T08:00:00+04:00">
+  <meta property="article:section" content="Cybersecurity">
+  <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Theme set before paint (prevents flash) -->
+  <script>(function(){try{var t=localStorage.getItem('tsl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google AdSense site verification (the ad library itself is lazy-loaded by adsense-config.js) -->
+  <meta name="google-adsense-account" content="ca-pub-6723626743879731">
+
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="TechStack Lab — new and updated guides" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://techstacklab.site/cybersecurity/incident-response-runbook-template/#article",
+      "headline": "An incident response runbook template aligned to NIST SP 800-61 Rev. 3",
+      "description": "A section-by-section incident response runbook template aligned to NIST SP 800-61 Rev. 3: roles, a severity table, phase checklists and communications.",
+      "image": [
+        "https://techstacklab.site/assets/covers/incident-response-runbook-template-1200x675.png",
+        "https://techstacklab.site/assets/covers/incident-response-runbook-template-1200x900.png",
+        "https://techstacklab.site/assets/covers/incident-response-runbook-template-1200x1200.png"
+      ],
+      "datePublished": "2026-12-28T08:00:00+04:00",
+      "dateModified": "2026-12-28T08:00:00+04:00",
+      "author": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "jobTitle": "Founder and editor",
+        "url": "https://techstacklab.site/about.html#team",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ],
+        "worksFor": {
+          "@id": "https://techstacklab.site/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://techstacklab.site/#organization"
+      },
+      "mainEntityOfPage": "https://techstacklab.site/cybersecurity/incident-response-runbook-template/",
+      "articleSection": "Cybersecurity",
+      "keywords": [
+        "incident response",
+        "incident response plan",
+        "runbook template",
+        "NIST SP 800-61",
+        "NIST SP 800-61 Rev. 3",
+        "CSF 2.0",
+        "incident severity",
+        "incident commander",
+        "playbooks",
+        "security operations"
+      ],
+      "wordCount": 2309,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://techstacklab.site/#organization",
+      "name": "TechStack Lab",
+      "url": "https://techstacklab.site/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techstacklab.site/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "gbromano.5bdf@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ]
+      },
+      "publishingPrinciples": "https://techstacklab.site/about.html#editorial",
+      "correctionsPolicy": "https://techstacklab.site/about.html#corrections",
+      "actionableFeedbackPolicy": "https://techstacklab.site/contact.html",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=122101428039589519"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techstacklab.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cybersecurity",
+          "item": "https://techstacklab.site/cybersecurity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Incident response runbook"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="readProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TechStack Lab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="brand-name">TechStack <span>Lab</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <form class="search" role="search" action="/" method="get" id="siteSearch">
+        <label for="q" class="sr-only">Search TechStack Lab</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, tools, topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="layout">
+        <article aria-labelledby="article-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/cybersecurity/">Cybersecurity</a></li>
+              <li aria-current="page">Incident response runbook</li>
+            </ol>
+          </nav>
+
+          <header class="article-header">
+            <a class="cat cat--security" href="/cybersecurity/">Cybersecurity template</a>
+            <h1 class="article-title" id="article-title">An incident response runbook template aligned to NIST SP 800-61 Rev. 3</h1>
+            <p class="article-dek">Most incident response plans are written to pass an audit and then fail at 2 a.m. because nobody can find who is allowed to take a system offline. This template is built for the person on call: who decides, how severe it is, what to do in what order, and who hears about it when.</p>
+            <div class="article-meta">
+              <span class="avatar" aria-hidden="true">GR</span>
+              <div class="byline">
+                <span>By <strong><a href="/about.html#team">Gino Romano</a></strong></span>
+                <span>Published <time datetime="2026-12-28">Dec 28, 2026</time>, <span id="readTime">10 min read</span></span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Living guide: version + review status + changelog (generated from metadata) -->
+          <section class="living-guide" aria-label="Guide status">
+            <div class="living-guide-head">
+              <span class="badge badge--new">New</span>
+              <p><strong>Living guide, version 1.0.</strong> Sources last checked Dec 28, 2026.</p>
+            </div>
+            <details>
+              <summary>What changed in this guide</summary>
+              <ol>
+                <li><time datetime="2026-12-28">Dec 28, 2026</time><span>First published.</span></li>
+              </ol>
+            </details>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="Table of contents (mobile)" data-toc></nav>
+          </details>
+
+          <div class="prose" id="articleBody">
+<p>An incident response runbook has one job: to let a tired person make good decisions quickly while something is going wrong. Policy documents explain why an organisation responds to incidents; the runbook explains who does what, in what order, and with whose permission. When those answers are missing, responders lose the first hours to arguments about authority and to hunting for phone numbers.</p>
+
+<p>This guide gives you a runbook structure you can copy, section by section, and explains the reasoning behind each part. It is aligned to NIST SP 800-61 Revision 3, which changed how NIST frames incident response, and it borrows practical detail from CISA's response playbooks and the UK NCSC's incident management guidance. Adapt the example values to your own organisation; none of them are benchmarks.</p>
+
+
+<h2 id="what-rev3-changed">What NIST SP 800-61 Rev. 3 changed</h2>
+<p>For more than a decade, most runbooks followed the four-phase life cycle in SP 800-61 Rev. 2 (2012): preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener" target="_blank">Revision 3, published in April 2025</a>, supersedes it. It is written as a CSF 2.0 Community Profile, and <a href="https://nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations" rel="noopener" target="_blank">NIST's announcement</a> says that all six CSF 2.0 Functions play a role in incident response.</p>
+
+<p>The new model has three layers. Govern, Identify and Protect sit underneath as preparation: they are not the response itself, but they decide whether the response works. Detect, Respond and Recover form the incident response proper. Between them sits Improvement (the CSF category ID.IM), fed by lessons from every Function. The old "post-incident activity" phase now lives there, and the document notes that lessons should often be shared as soon as they are identified rather than saved for a final meeting.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 300" role="img" aria-labelledby="dg-incident-response-runbook-template-title">
+      <title id="dg-incident-response-runbook-template-title">The NIST SP 800-61 Rev. 3 model: Detect, Respond and Recover above, Improvement in the middle, Govern, Identify and Protect as preparation below</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="340" y="24" text-anchor="middle" font-size="11" opacity=".7">INCIDENT RESPONSE</text>
+        <rect x="70" y="40" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="145" y="62" text-anchor="middle" font-weight="700">Detect</text>
+        <text x="145" y="79" text-anchor="middle" font-size="11" opacity=".7">triage, declare</text>
+        <rect x="265" y="40" width="150" height="50" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="340" y="62" text-anchor="middle" font-weight="700">Respond</text>
+        <text x="340" y="79" text-anchor="middle" font-size="11" opacity=".7">contain, eradicate</text>
+        <rect x="460" y="40" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="535" y="62" text-anchor="middle" font-weight="700">Recover</text>
+        <text x="535" y="79" text-anchor="middle" font-size="11" opacity=".7">restore, verify</text>
+        <rect x="190" y="130" width="300" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6" stroke-dasharray="4 4"/>
+        <text x="340" y="150" text-anchor="middle" font-weight="700">Improvement (ID.IM)</text>
+        <text x="340" y="166" text-anchor="middle" font-size="11" opacity=".7">lessons learned, plan updates</text>
+        <rect x="70" y="215" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="145" y="237" text-anchor="middle" font-weight="700">Govern</text>
+        <text x="145" y="254" text-anchor="middle" font-size="11" opacity=".7">policy, roles, authority</text>
+        <rect x="265" y="215" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="340" y="237" text-anchor="middle" font-weight="700">Identify</text>
+        <text x="340" y="254" text-anchor="middle" font-size="11" opacity=".7">assets, risks</text>
+        <rect x="460" y="215" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="535" y="237" text-anchor="middle" font-weight="700">Protect</text>
+        <text x="535" y="254" text-anchor="middle" font-size="11" opacity=".7">controls, backups</text>
+        <text x="340" y="290" text-anchor="middle" font-size="11" opacity=".7">PREPARATION</text>
+        <path d="M220 65 H263" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M415 65 H458" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M160 90 L248 129" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M340 90 V128" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M520 90 L432 129" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M248 174 L160 213" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M340 174 V213" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M432 174 L520 213" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+      </g>
+      <defs><marker id="dg-incident-response-runbook-template-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Lessons from each response flow into Improvement, which updates the policies, asset records and controls that prepare you for the next incident.</figcaption>
+</figure>
+
+<p>For a runbook author, the practical consequence is a clear split. Preparation material (policy, authority, contact lists, logging, backups) is maintained continuously and reviewed on a schedule. Response material (declaration, triage, containment, recovery, communications) is what responders open during an incident, so it must be short, ordered and free of background reading.</p>
+
+<h2 id="runbook-structure">The runbook structure at a glance</h2>
+<p>The outline below is the template. Each numbered part gets its own heading in your document, and the sections that follow in this guide explain what to put in the most important ones. Keep the runbook itself short; move scenario-specific detail into playbooks attached as appendices.</p>
+
+<pre><code>INCIDENT RESPONSE RUNBOOK  (owner, version, last exercised, next review)
+
+0. How to use this document       — first 15 minutes, in one page
+1. Scope and definitions           — what counts as an incident here
+2. Roles and decision authority    — who leads, who may authorise what
+3. Severity levels                 — criteria, response targets, escalation
+4. Declaring an incident           — who can declare, how to open the channel
+5. Response procedures
+   5.1 Triage and analysis
+   5.2 Containment
+   5.3 Eradication
+   5.4 Recovery and verification
+6. Evidence handling               — what to collect, where it is stored
+7. Communications                  — internal cadence, regulators, customers,
+                                     out-of-band channel
+8. Closing an incident             — exit criteria, handover
+9. After-action review             — timing, template, who owns follow-ups
+
+Appendix A  Contact list (with deputies), kept online AND offline
+Appendix B  Scenario playbooks (ransomware, account takeover, data exposure…)
+Appendix C  Phase checklists with "action taken / time / by whom" columns
+Appendix D  Message templates (status update, holding statement)
+Appendix E  Third-party contracts: IR retainer, cloud and MSSP contacts</code></pre>
+
+<p>Part 0 is the one most templates leave out, and it is the one that gets read. It should fit on a single page: how to open an incident channel, how to page the on-call incident commander, the three or four questions that set severity, and a reminder not to wipe or rebuild anything before evidence is captured.</p>
+
+<p>Appendix C follows a format CISA uses in its <a href="https://cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf" rel="noopener" target="_blank">federal incident response playbook</a>: a checklist in which each step has columns for the action taken and the date completed. That turns the checklist into part of the incident record, which matters later for the after-action review and for any regulator who asks what you did and when.</p>
+
+<h2 id="roles-and-authority">Roles and decision authority</h2>
+<p>SP 800-61 Rev. 3 lists a wide cast: leadership, incident handlers, technology professionals, legal, public affairs, human resources, physical security, asset owners and third parties such as managed security providers. A runbook needs to turn that list into named roles with clear decision rights. The <a href="https://www.ncsc.gov.uk/collection/10-steps/incident-management" rel="noopener" target="_blank">NCSC's incident management guidance</a> makes the same point from the responder's side: technical staff should know who can authorise critical decisions and how to reach them, and deputies should be named in case the primary contact is unavailable.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Incident response roles, responsibilities and decision authority</caption>
+    <thead>
+      <tr><th scope="col">Role</th><th scope="col">Owns</th><th scope="col">Can authorise (example)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Incident commander</strong></td><td>Running the incident: priorities, assignments, timeline, decision log</td><td>Opening and closing the incident; changing severity; calling in more responders</td></tr>
+      <tr><td><strong>Technical lead</strong></td><td>Analysis, containment and eradication work</td><td>Isolating individual hosts and disabling individual accounts</td></tr>
+      <tr><td><strong>Scribe</strong></td><td>The timeline: what was seen, decided and done, with times</td><td>Nothing; the role exists so the commander does not have to write</td></tr>
+      <tr><td><strong>Communications lead</strong></td><td>Internal updates, customer and media statements</td><td>Publishing pre-approved templates; anything else goes to the executive sponsor</td></tr>
+      <tr><td><strong>Legal and privacy</strong></td><td>Notification duties, privilege, law enforcement contact</td><td>Regulatory notifications; engaging outside counsel</td></tr>
+      <tr><td><strong>Executive sponsor</strong></td><td>Business trade-offs and funding</td><td>Taking a critical service offline; paying for external responders</td></tr>
+      <tr><td><strong>Asset owner</strong></td><td>The affected system or data</td><td>Recovery priorities and acceptable downtime for their system</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two rules make this table work. First, there is exactly one incident commander per incident, and it does not have to be the most senior person in the room; it has to be someone trained for the role. Second, the "can authorise" column is agreed before an incident, not during it. NIST notes that leadership may need to decide high-impact actions such as shutting down critical services. If that decision has an owner and a deputy written into the runbook, the technical lead can get a yes or no in minutes rather than hours.</p>
+
+<p>Third parties belong in the table too. Rev. 3 describes incident response as a shared responsibility with providers, and recommends that contracts define roles, information flows and what a provider may do on your behalf. If your managed detection provider can isolate endpoints without asking, the runbook should say so, along with how to reach them out of hours.</p>
+
+<h2 id="severity-levels">Severity levels that drive decisions</h2>
+<p>Severity is not decoration. It decides who gets woken up, how often updates go out and which approvals are needed. Rev. 3 recommends estimating severity and urgency during triage (RS.MA-02), and prioritising by factors such as scope, likely impact, time-critical nature and resource availability (RS.MA-03). It also says plainly that incidents should not be handled first come, first served.</p>
+
+<p>Define each level by business impact, because the same alert type can be trivial on one system and severe on another. The table below is a hypothetical illustration; set the criteria and targets that fit your organisation, then test them against a few past incidents to see whether they would have classified them sensibly.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Example incident severity levels, criteria and response expectations</caption>
+    <thead>
+      <tr><th scope="col">Level</th><th scope="col">Example criteria</th><th scope="col">Response (illustrative)</th><th scope="col">Updates</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>SEV-1 · Critical</strong></td><td>Business-critical service down or encrypted; confirmed theft of regulated or customer data; attacker active with privileged access</td><td>Incident commander and executive sponsor engaged immediately; external responders on standby</td><td>Leadership every hour or at each major change</td></tr>
+      <tr><td><strong>SEV-2 · High</strong></td><td>Confirmed compromise contained to a limited set of systems or accounts; possible data exposure under investigation</td><td>Incident commander engaged within the hour; legal informed</td><td>Twice daily</td></tr>
+      <tr><td><strong>SEV-3 · Moderate</strong></td><td>Single compromised endpoint or account with no sign of spread; malware blocked after execution</td><td>Security team during working hours</td><td>Daily, in the ticket</td></tr>
+      <tr><td><strong>SEV-4 · Low</strong></td><td>Policy violation or suspicious activity with no confirmed compromise</td><td>Normal queue</td><td>At closure</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Write down that severity can move in both directions, and that only the incident commander changes it. Add one escalation trigger for every level: for example, any sign that personal data is involved moves an incident to at least SEV-2 and brings in the privacy lead, because notification clocks may already be running.</p>
+
+
+<h2 id="response-procedures">Response procedures, phase by phase</h2>
+<p>Write each phase as an ordered checklist, not prose. The steps below are the backbone; scenario playbooks add the specifics for ransomware, account takeover and the rest.</p>
+
+<h3>Triage and declaration</h3>
+<p>Detection sources will vary: a SIEM or XDR alert, a user report, a supplier notification. If you are still choosing those tools, our <a href="/cybersecurity/siem-vs-xdr-buyers-guide/">SIEM vs XDR buyer's guide</a> covers the trade-offs. Whatever the source, Rev. 3 asks you to apply defined incident criteria to what you have analysed, taking known false positives into account (DE.AE-08), and to verify that an incident actually occurred before estimating severity. The runbook should name who may declare an incident (ideally anyone on the security rota), and declaring should be cheap: a single command or form that opens the channel, the ticket and the timeline.</p>
+
+<h3>Containment</h3>
+<p>Rev. 3 recommends automated containment where possible, pre-authorising third parties such as cloud or internet providers to act for certain incident types, and letting handlers choose actions manually where judgement is needed. List the standard containment actions, each with its owner and its side effects: disable an account, revoke sessions and tokens, isolate a host through the endpoint agent, block an address at the firewall. CISA's playbook adds a point that is easy to miss under pressure: weigh each containment action's impact on collecting and preserving evidence, and capture forensic images first where you can.</p>
+
+<h3>Eradication</h3>
+<p>Remove the attacker's access completely before declaring victory: persistence mechanisms, added accounts, changed mailbox rules, new OAuth grants, stolen credentials. Rev. 3 also recommends procedures for urgent emergency tasks such as redeploying the primary authentication platform. If an identity provider compromise is in scope for you, rehearse that procedure in advance, and make sure break-glass administrator access does not depend on the system you are rebuilding.</p>
+
+<h3>Recovery and verification</h3>
+<p>Before restoring, check that the restoration assets are clean. Rev. 3 recommends checking backups for indicators of compromise, file corruption and other integrity issues before use (RC.RP-03), and the NCSC advises that only clean data should be copied back onto clean systems. Asset owners set the order of recovery. Define the criteria for declaring recovery complete, such as monitoring in place, credentials rotated and the asset owner's sign-off, so that "done" means the same thing to everyone.</p>
+
+<h3>Evidence handling</h3>
+<p>Rev. 3 notes that formal chain-of-custody procedures may not be used for every incident, but data collected during a response is still evidence. Record where logs, disk images and memory captures are stored, who can access them, and how long they are kept. Keep incident records confidential, since they often describe your weaknesses in detail.</p>
+
+<h2 id="communications">Communications and notification</h2>
+<p>Rev. 3 groups incident communication into coordination, notification, public communication and information sharing. Your runbook should cover each with a named owner and a template.</p>
+
+<ul>
+  <li><strong>Internal cadence.</strong> Updates go out on the schedule set by severity, even when nothing has changed. A short template (current status, impact, actions since the last update, next steps, next update time) keeps them consistent and quick to write.</li>
+  <li><strong>Out-of-band channel.</strong> Assume your email or chat platform may be compromised or unavailable. CISA's playbook calls for an established method for out-of-band coordination, such as a phone bridge, and for telling users about compromised systems by phone rather than email. Keep a copy of the contact list somewhere that does not depend on your own systems.</li>
+  <li><strong>Regulators and authorities.</strong> List each notification duty that applies to you, its clock and its owner. Under UK GDPR, for example, the <a href="https://ico.org.uk/for-organisations/guide-to-dp/guide-to-the-uk-gdpr/personal-data-breaches" rel="noopener" target="_blank">ICO's guidance</a> says a notifiable personal data breach must be reported without undue delay and no later than 72 hours after becoming aware of it; information can be provided in phases, and all breaches must be recorded whether or not they are reported. Duties vary by country and sector, so have legal counsel confirm the list for your organisation.</li>
+  <li><strong>Law enforcement.</strong> Rev. 3 recommends notifying law enforcement based on criteria in the incident response plan. Write those criteria down so the decision is not made ad hoc.</li>
+  <li><strong>Customers, suppliers and media.</strong> Pre-approve a holding statement. Rev. 3 recommends that public updates use approved methods and messaging and that crisis communication with critical suppliers is coordinated.</li>
+</ul>
+
+
+<h2 id="after-action-review">Closing the incident and the after-action review</h2>
+<p>An incident is closed when its exit criteria are met and open follow-up work has an owner, not when the last alert goes quiet. Rev. 3 recommends an after-action report documenting the incident, the response and the lessons learned (RC.RP-06). Schedule the review within a couple of weeks while memories are fresh, and use the scribe's timeline as its spine.</p>
+
+<p>Keep the review blameless and broad. The NCSC advises not to restrict the review to what went wrong: note what worked well, and record any data that was hard to obtain so logging can be improved before the next incident. Every finding should end as a change to something in the preparation layer, such as a detection rule, a contact entry, a backup schedule or a section of this runbook, with an owner and a due date.</p>
+
+<h2 id="exercise-and-maintain">Exercising and maintaining the runbook</h2>
+<p>Rev. 3 says procedures should be tested or exercised periodically and that incident response plans should be synchronised with business continuity plans. A practical rhythm for many organisations is a tabletop exercise at least once a year, a review of the contact list every quarter, and an update after every SEV-1 or SEV-2. If you have never run an exercise, the NCSC's <a href="https://www.ncsc.gov.uk/section/exercise-in-a-box/overview" rel="noopener" target="_blank">Exercise in a Box</a> is a free set of tabletop and short micro exercises that does not require specialist facilitators.</p>
+
+<p>Choose exercise scenarios that test the decisions rather than the tools. Can the incident commander reach the executive sponsor at night? Does anyone know who may take the payments service offline? Can the team work if the corporate chat platform is down? These questions surface gaps that a technical drill will not. The NCSC also recommends practising restoring files from backups, because a backup nobody has restored is an assumption rather than a control.</p>
+
+<p>Finally, put the runbook under version control with a named owner, a "last exercised" date on the cover and a review date. Treat changes like any other access or process change. For related preparation work, see our guide to <a href="/cybersecurity/zero-trust-aws-replace-vpn/">replacing the VPN with identity-aware access</a>, which covers the per-request logs and break-glass paths that make investigation and containment far easier, or browse the rest of the <a href="/cybersecurity/">cybersecurity section</a>.</p>
+
+            <section class="key-takeaways" aria-labelledby="takeaways-heading">
+              <h2 id="takeaways-heading">Key takeaways</h2>
+              <ul>
+                <li>NIST SP 800-61 Rev. 3 (April 2025) replaces the 2012 four-phase life cycle with a model built on the six CSF 2.0 Functions; your runbook should say which parts are preparation and which are response.</li>
+                <li>Name one incident commander per incident and write down, in advance, who may authorise disruptive actions such as isolating a production system.</li>
+                <li>Define severity by business impact and urgency, not by alert type, and handle incidents in priority order rather than first come, first served.</li>
+                <li>Preserve evidence and check backups for compromise before you rebuild; restoring from an infected backup turns one incident into two.</li>
+                <li>A runbook nobody has exercised is a draft: run a tabletop at least once a year and update the document after every real incident.</li>
+              </ul>
+            </section>
+
+            <h2 id="sources">Sources and further reading</h2>
+            <ul>
+              <li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener" target="_blank">NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management</a></li>
+              <li><a href="https://nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations" rel="noopener" target="_blank">NIST revises SP 800-61 (NIST news, April 2025)</a></li>
+              <li><a href="https://cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf" rel="noopener" target="_blank">CISA: Federal Government Cybersecurity Incident and Vulnerability Response Playbooks</a></li>
+              <li><a href="https://www.ncsc.gov.uk/collection/10-steps/incident-management" rel="noopener" target="_blank">NCSC 10 Steps to Cyber Security: Incident management</a></li>
+              <li><a href="https://www.ncsc.gov.uk/section/exercise-in-a-box/overview" rel="noopener" target="_blank">NCSC Exercise in a Box</a></li>
+              <li><a href="https://ico.org.uk/for-organisations/guide-to-dp/guide-to-the-uk-gdpr/personal-data-breaches" rel="noopener" target="_blank">ICO: Personal data breaches, a guide (UK GDPR)</a></li>
+            </ul>
+
+            <p class="updated-note">Spot an error? <a href="/contact.html?topic=correction">Request a correction</a>. Our <a href="/about.html#corrections">corrections policy</a> explains how we handle them.</p>
+          </div>
+
+          <aside class="follow-cta" aria-labelledby="follow-heading">
+            <div>
+              <h2 id="follow-heading">Get notified when this guide changes</h2>
+              <p>Vendors change features and pricing often. We log every revision in the guide, share new guides on Facebook, and publish every change in our RSS feed.</p>
+            </div>
+            <div class="follow-cta-actions">
+              <a class="btn" href="/#newsletter">Get updates by email</a>
+              <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Follow on Facebook</a>
+              <a class="btn btn--ghost" href="/feed.xml">RSS feed</a>
+            </div>
+          </aside>
+
+          <section class="author-box" aria-labelledby="author-name">
+            <span class="avatar avatar--lg" aria-hidden="true">GR</span>
+            <div>
+              <h2 id="author-name">Gino Romano</h2>
+              <p class="role">Founder and editor, TechStack Lab</p>
+              <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
+              <div class="author-links">
+                <a href="https://www.linkedin.com/in/gino-romano-497849a5/" rel="noopener me" target="_blank">LinkedIn</a>
+                <a href="/about.html#editorial">Editorial guidelines</a>
+                <a href="/contact.html">Contact Gino</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="related" aria-labelledby="related-heading">
+            <div class="section-head"><h2 id="related-heading">Related guides</h2></div>
+            <div class="grid">
+            <article class="card">
+              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">SIEM vs XDR</span></div>
+              <div class="card-body">
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
+                <h3 class="card-title"><a href="/cybersecurity/siem-vs-xdr-buyers-guide/">SIEM vs XDR: what each does, where they overlap, and how to choose</a></h3>
+                <p class="card-dek">A buyer&#x27;s guide to SIEM and XDR: what each platform actually does, where they overlap, when you need both, how pricing works, and the criteria to evaluate them.</p>
+                <div class="card-meta"><span><time datetime="2026-12-18">Dec 18</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Workforce identity</span></div>
+              <div class="card-body">
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
+                <h3 class="card-title"><a href="/cybersecurity/passkeys-enterprise-rollout/">Passkeys in the enterprise: rollout lessons for workforce identity</a></h3>
+                <p class="card-dek">How to roll out passkeys to employees: synced vs device-bound passkeys, what NIST SP 800-63B-4 allows, attestation and key restrictions, account recovery, and retiring SMS codes without overwhelming the help desk.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>6 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--security"><div class="card-badges"></div><span class="art-label">Zero trust on AWS</span></div>
+              <div class="card-body">
+                <a class="cat cat--security" href="/cybersecurity/">Cybersecurity</a>
+                <h3 class="card-title"><a href="/cybersecurity/zero-trust-aws-replace-vpn/">Zero Trust on AWS: replacing your VPN with identity-aware access</a></h3>
+                <p class="card-dek">A phased plan to replace a corporate VPN with identity-aware access on AWS using Verified Access, your identity provider and device posture signals, with Cedar policy examples.</p>
+                <div class="card-meta"><span><time datetime="2026-11-06">Nov 6</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--ai"><div class="card-badges"></div><span class="art-label">LLM gateway</span></div>
+              <div class="card-body">
+                <a class="cat cat--ai" href="/ai-workflows/">AI workflows</a>
+                <h3 class="card-title"><a href="/ai-workflows/llm-gateway-architecture/">LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks</a></h3>
+                <p class="card-dek">How an LLM gateway works: caller identity, token limits and budgets, prompt logging and redaction, cost attribution by team, routing and provider fallbacks.</p>
+                <div class="card-meta"><span><time datetime="2026-12-25">Dec 25</time></span><span>11 min read</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+        </article>
+
+        <aside class="sidebar" aria-label="Sidebar">
+          <div class="sidebar-sticky">
+            <section class="widget ad-desktop-only" aria-labelledby="toc-heading" style="margin-bottom:24px">
+              <h2 id="toc-heading">On this page</h2>
+              <nav class="toc" aria-label="Table of contents" data-toc></nav>
+            </section>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="TechStack Lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="brand-name">TechStack <span>Lab</span></span>
+        </a>
+        <p>Independent, source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows. Advertising never influences editorial coverage.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Coverage</h2>
+        <ul>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/about.html#editorial">Editorial guidelines</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms and disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> TechStack Lab. All rights reserved.</p>
+      <button class="link-btn" type="button" data-open-consent>Cookie settings</button>
+    </div>
+  </footer>
+
+
+  <!-- ===================== CONSENT BANNER ===================== -->
+  <div class="consent" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Your privacy choices</h2>
+    <p>We use cookies to keep the site working and, with your permission, to measure traffic and show ads — including personalized ads from Google and its partners. You can change this anytime via “Cookie settings”. <a href="/privacy.html#cookies">Learn more</a>.</p>
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <label class="toggle-row"><span>Strictly necessary<small>Theme, consent choice, security. Always on.</small></span><input type="checkbox" checked disabled></label>
+      <label class="toggle-row"><span>Analytics<small>Anonymous traffic measurement.</small></span><input type="checkbox" id="c-analytics"></label>
+      <label class="toggle-row"><span>Advertising<small>Store ad cookies to serve and measure ads.</small></span><input type="checkbox" id="c-ads"></label>
+      <label class="toggle-row"><span>Ad personalization<small>Tailor ads to your interests across sites.</small></span><input type="checkbox" id="c-personalization"></label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn--ghost" type="button" data-consent="reject">Reject non-essential</button>
+      <button class="btn btn--ghost" type="button" data-consent="customize" id="consentCustomize">Customize</button>
+      <button class="btn" type="button" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+
+  <script src="/adsense-config.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

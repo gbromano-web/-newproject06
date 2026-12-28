@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 25 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: An incident response runbook template aligned to NIST SP 800-61 Rev. 3</title>
+      <link>https://techstacklab.site/cybersecurity/incident-response-runbook-template/</link>
+      <guid isPermaLink="false">techstacklab-incident-response-runbook-template-v1.0</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 +0400</pubDate>
+      <category>Cybersecurity</category>
+      <description>A practical incident response runbook template aligned to NIST SP 800-61 Rev. 3 and CSF 2.0, with a roles table, a severity table, phase checklists, communications rules and an exercise plan.</description>
+    </item>
     <item>
       <title>New: LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks</title>
       <link>https://techstacklab.site/ai-workflows/llm-gateway-architecture/</link>

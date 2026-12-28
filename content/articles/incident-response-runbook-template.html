@@ -1,0 +1,203 @@
+<!--meta
+{
+  "slug": "incident-response-runbook-template",
+  "section": "security",
+  "kind": "Template",
+  "short_title": "Incident response runbook",
+  "title": "An incident response runbook template aligned to NIST SP 800-61 Rev. 3",
+  "description": "A section-by-section incident response runbook template aligned to NIST SP 800-61 Rev. 3: roles, a severity table, phase checklists and communications.",
+  "dek": "Most incident response plans are written to pass an audit and then fail at 2 a.m. because nobody can find who is allowed to take a system offline. This template is built for the person on call: who decides, how severe it is, what to do in what order, and who hears about it when.",
+  "cover_label": "IR runbook template",
+  "keywords": ["incident response", "incident response plan", "runbook template", "NIST SP 800-61", "NIST SP 800-61 Rev. 3", "CSF 2.0", "incident severity", "incident commander", "playbooks", "security operations"],
+  "published": "2026-12-28",
+  "versions": [{"v": "1.0", "date": "2026-12-28", "note": "First published."}],
+  "changelog_summary": "A practical incident response runbook template aligned to NIST SP 800-61 Rev. 3 and CSF 2.0, with a roles table, a severity table, phase checklists, communications rules and an exercise plan.",
+  "takeaways": [
+    "NIST SP 800-61 Rev. 3 (April 2025) replaces the 2012 four-phase life cycle with a model built on the six CSF 2.0 Functions; your runbook should say which parts are preparation and which are response.",
+    "Name one incident commander per incident and write down, in advance, who may authorise disruptive actions such as isolating a production system.",
+    "Define severity by business impact and urgency, not by alert type, and handle incidents in priority order rather than first come, first served.",
+    "Preserve evidence and check backups for compromise before you rebuild; restoring from an infected backup turns one incident into two.",
+    "A runbook nobody has exercised is a draft: run a tabletop at least once a year and update the document after every real incident."
+  ],
+  "sources": [
+    {"title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"},
+    {"title": "NIST revises SP 800-61 (NIST news, April 2025)", "url": "https://nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations"},
+    {"title": "CISA: Federal Government Cybersecurity Incident and Vulnerability Response Playbooks", "url": "https://cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf"},
+    {"title": "NCSC 10 Steps to Cyber Security: Incident management", "url": "https://www.ncsc.gov.uk/collection/10-steps/incident-management"},
+    {"title": "NCSC Exercise in a Box", "url": "https://www.ncsc.gov.uk/section/exercise-in-a-box/overview"},
+    {"title": "ICO: Personal data breaches, a guide (UK GDPR)", "url": "https://ico.org.uk/for-organisations/guide-to-dp/guide-to-the-uk-gdpr/personal-data-breaches"}
+  ]
+}
+-->
+<p>An incident response runbook has one job: to let a tired person make good decisions quickly while something is going wrong. Policy documents explain why an organisation responds to incidents; the runbook explains who does what, in what order, and with whose permission. When those answers are missing, responders lose the first hours to arguments about authority and to hunting for phone numbers.</p>
+
+<p>This guide gives you a runbook structure you can copy, section by section, and explains the reasoning behind each part. It is aligned to NIST SP 800-61 Revision 3, which changed how NIST frames incident response, and it borrows practical detail from CISA's response playbooks and the UK NCSC's incident management guidance. Adapt the example values to your own organisation; none of them are benchmarks.</p>
+
+<h2 id="what-rev3-changed">What NIST SP 800-61 Rev. 3 changed</h2>
+<p>For more than a decade, most runbooks followed the four-phase life cycle in SP 800-61 Rev. 2 (2012): preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener" target="_blank">Revision 3, published in April 2025</a>, supersedes it. It is written as a CSF 2.0 Community Profile, and <a href="https://nist.gov/news-events/news/2025/04/nist-revises-sp-800-61-incident-response-recommendations-and-considerations" rel="noopener" target="_blank">NIST's announcement</a> says that all six CSF 2.0 Functions play a role in incident response.</p>
+
+<p>The new model has three layers. Govern, Identify and Protect sit underneath as preparation: they are not the response itself, but they decide whether the response works. Detect, Respond and Recover form the incident response proper. Between them sits Improvement (the CSF category ID.IM), fed by lessons from every Function. The old "post-incident activity" phase now lives there, and the document notes that lessons should often be shared as soon as they are identified rather than saved for a final meeting.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 300" role="img" aria-labelledby="dg-incident-response-runbook-template-title">
+      <title id="dg-incident-response-runbook-template-title">The NIST SP 800-61 Rev. 3 model: Detect, Respond and Recover above, Improvement in the middle, Govern, Identify and Protect as preparation below</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <text x="340" y="24" text-anchor="middle" font-size="11" opacity=".7">INCIDENT RESPONSE</text>
+        <rect x="70" y="40" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="145" y="62" text-anchor="middle" font-weight="700">Detect</text>
+        <text x="145" y="79" text-anchor="middle" font-size="11" opacity=".7">triage, declare</text>
+        <rect x="265" y="40" width="150" height="50" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="340" y="62" text-anchor="middle" font-weight="700">Respond</text>
+        <text x="340" y="79" text-anchor="middle" font-size="11" opacity=".7">contain, eradicate</text>
+        <rect x="460" y="40" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="535" y="62" text-anchor="middle" font-weight="700">Recover</text>
+        <text x="535" y="79" text-anchor="middle" font-size="11" opacity=".7">restore, verify</text>
+        <rect x="190" y="130" width="300" height="44" rx="8" fill="none" stroke="currentColor" opacity=".6" stroke-dasharray="4 4"/>
+        <text x="340" y="150" text-anchor="middle" font-weight="700">Improvement (ID.IM)</text>
+        <text x="340" y="166" text-anchor="middle" font-size="11" opacity=".7">lessons learned, plan updates</text>
+        <rect x="70" y="215" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="145" y="237" text-anchor="middle" font-weight="700">Govern</text>
+        <text x="145" y="254" text-anchor="middle" font-size="11" opacity=".7">policy, roles, authority</text>
+        <rect x="265" y="215" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="340" y="237" text-anchor="middle" font-weight="700">Identify</text>
+        <text x="340" y="254" text-anchor="middle" font-size="11" opacity=".7">assets, risks</text>
+        <rect x="460" y="215" width="150" height="50" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="535" y="237" text-anchor="middle" font-weight="700">Protect</text>
+        <text x="535" y="254" text-anchor="middle" font-size="11" opacity=".7">controls, backups</text>
+        <text x="340" y="290" text-anchor="middle" font-size="11" opacity=".7">PREPARATION</text>
+        <path d="M220 65 H263" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M415 65 H458" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M160 90 L248 129" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M340 90 V128" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M520 90 L432 129" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M248 174 L160 213" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M340 174 V213" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+        <path d="M432 174 L520 213" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-incident-response-runbook-template-arrow)"/>
+      </g>
+      <defs><marker id="dg-incident-response-runbook-template-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Lessons from each response flow into Improvement, which updates the policies, asset records and controls that prepare you for the next incident.</figcaption>
+</figure>
+
+<p>For a runbook author, the practical consequence is a clear split. Preparation material (policy, authority, contact lists, logging, backups) is maintained continuously and reviewed on a schedule. Response material (declaration, triage, containment, recovery, communications) is what responders open during an incident, so it must be short, ordered and free of background reading.</p>
+
+<h2 id="runbook-structure">The runbook structure at a glance</h2>
+<p>The outline below is the template. Each numbered part gets its own heading in your document, and the sections that follow in this guide explain what to put in the most important ones. Keep the runbook itself short; move scenario-specific detail into playbooks attached as appendices.</p>
+
+<pre><code>INCIDENT RESPONSE RUNBOOK  (owner, version, last exercised, next review)
+
+0. How to use this document       — first 15 minutes, in one page
+1. Scope and definitions           — what counts as an incident here
+2. Roles and decision authority    — who leads, who may authorise what
+3. Severity levels                 — criteria, response targets, escalation
+4. Declaring an incident           — who can declare, how to open the channel
+5. Response procedures
+   5.1 Triage and analysis
+   5.2 Containment
+   5.3 Eradication
+   5.4 Recovery and verification
+6. Evidence handling               — what to collect, where it is stored
+7. Communications                  — internal cadence, regulators, customers,
+                                     out-of-band channel
+8. Closing an incident             — exit criteria, handover
+9. After-action review             — timing, template, who owns follow-ups
+
+Appendix A  Contact list (with deputies), kept online AND offline
+Appendix B  Scenario playbooks (ransomware, account takeover, data exposure…)
+Appendix C  Phase checklists with "action taken / time / by whom" columns
+Appendix D  Message templates (status update, holding statement)
+Appendix E  Third-party contracts: IR retainer, cloud and MSSP contacts</code></pre>
+
+<p>Part 0 is the one most templates leave out, and it is the one that gets read. It should fit on a single page: how to open an incident channel, how to page the on-call incident commander, the three or four questions that set severity, and a reminder not to wipe or rebuild anything before evidence is captured.</p>
+
+<p>Appendix C follows a format CISA uses in its <a href="https://cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf" rel="noopener" target="_blank">federal incident response playbook</a>: a checklist in which each step has columns for the action taken and the date completed. That turns the checklist into part of the incident record, which matters later for the after-action review and for any regulator who asks what you did and when.</p>
+
+<h2 id="roles-and-authority">Roles and decision authority</h2>
+<p>SP 800-61 Rev. 3 lists a wide cast: leadership, incident handlers, technology professionals, legal, public affairs, human resources, physical security, asset owners and third parties such as managed security providers. A runbook needs to turn that list into named roles with clear decision rights. The <a href="https://www.ncsc.gov.uk/collection/10-steps/incident-management" rel="noopener" target="_blank">NCSC's incident management guidance</a> makes the same point from the responder's side: technical staff should know who can authorise critical decisions and how to reach them, and deputies should be named in case the primary contact is unavailable.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Incident response roles, responsibilities and decision authority</caption>
+    <thead>
+      <tr><th scope="col">Role</th><th scope="col">Owns</th><th scope="col">Can authorise (example)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Incident commander</strong></td><td>Running the incident: priorities, assignments, timeline, decision log</td><td>Opening and closing the incident; changing severity; calling in more responders</td></tr>
+      <tr><td><strong>Technical lead</strong></td><td>Analysis, containment and eradication work</td><td>Isolating individual hosts and disabling individual accounts</td></tr>
+      <tr><td><strong>Scribe</strong></td><td>The timeline: what was seen, decided and done, with times</td><td>Nothing; the role exists so the commander does not have to write</td></tr>
+      <tr><td><strong>Communications lead</strong></td><td>Internal updates, customer and media statements</td><td>Publishing pre-approved templates; anything else goes to the executive sponsor</td></tr>
+      <tr><td><strong>Legal and privacy</strong></td><td>Notification duties, privilege, law enforcement contact</td><td>Regulatory notifications; engaging outside counsel</td></tr>
+      <tr><td><strong>Executive sponsor</strong></td><td>Business trade-offs and funding</td><td>Taking a critical service offline; paying for external responders</td></tr>
+      <tr><td><strong>Asset owner</strong></td><td>The affected system or data</td><td>Recovery priorities and acceptable downtime for their system</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two rules make this table work. First, there is exactly one incident commander per incident, and it does not have to be the most senior person in the room; it has to be someone trained for the role. Second, the "can authorise" column is agreed before an incident, not during it. NIST notes that leadership may need to decide high-impact actions such as shutting down critical services. If that decision has an owner and a deputy written into the runbook, the technical lead can get a yes or no in minutes rather than hours.</p>
+
+<p>Third parties belong in the table too. Rev. 3 describes incident response as a shared responsibility with providers, and recommends that contracts define roles, information flows and what a provider may do on your behalf. If your managed detection provider can isolate endpoints without asking, the runbook should say so, along with how to reach them out of hours.</p>
+
+<h2 id="severity-levels">Severity levels that drive decisions</h2>
+<p>Severity is not decoration. It decides who gets woken up, how often updates go out and which approvals are needed. Rev. 3 recommends estimating severity and urgency during triage (RS.MA-02), and prioritising by factors such as scope, likely impact, time-critical nature and resource availability (RS.MA-03). It also says plainly that incidents should not be handled first come, first served.</p>
+
+<p>Define each level by business impact, because the same alert type can be trivial on one system and severe on another. The table below is a hypothetical illustration; set the criteria and targets that fit your organisation, then test them against a few past incidents to see whether they would have classified them sensibly.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Example incident severity levels, criteria and response expectations</caption>
+    <thead>
+      <tr><th scope="col">Level</th><th scope="col">Example criteria</th><th scope="col">Response (illustrative)</th><th scope="col">Updates</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>SEV-1 · Critical</strong></td><td>Business-critical service down or encrypted; confirmed theft of regulated or customer data; attacker active with privileged access</td><td>Incident commander and executive sponsor engaged immediately; external responders on standby</td><td>Leadership every hour or at each major change</td></tr>
+      <tr><td><strong>SEV-2 · High</strong></td><td>Confirmed compromise contained to a limited set of systems or accounts; possible data exposure under investigation</td><td>Incident commander engaged within the hour; legal informed</td><td>Twice daily</td></tr>
+      <tr><td><strong>SEV-3 · Moderate</strong></td><td>Single compromised endpoint or account with no sign of spread; malware blocked after execution</td><td>Security team during working hours</td><td>Daily, in the ticket</td></tr>
+      <tr><td><strong>SEV-4 · Low</strong></td><td>Policy violation or suspicious activity with no confirmed compromise</td><td>Normal queue</td><td>At closure</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Write down that severity can move in both directions, and that only the incident commander changes it. Add one escalation trigger for every level: for example, any sign that personal data is involved moves an incident to at least SEV-2 and brings in the privacy lead, because notification clocks may already be running.</p>
+
+<h2 id="response-procedures">Response procedures, phase by phase</h2>
+<p>Write each phase as an ordered checklist, not prose. The steps below are the backbone; scenario playbooks add the specifics for ransomware, account takeover and the rest.</p>
+
+<h3>Triage and declaration</h3>
+<p>Detection sources will vary: a SIEM or XDR alert, a user report, a supplier notification. If you are still choosing those tools, our <a href="/cybersecurity/siem-vs-xdr-buyers-guide/">SIEM vs XDR buyer's guide</a> covers the trade-offs. Whatever the source, Rev. 3 asks you to apply defined incident criteria to what you have analysed, taking known false positives into account (DE.AE-08), and to verify that an incident actually occurred before estimating severity. The runbook should name who may declare an incident (ideally anyone on the security rota), and declaring should be cheap: a single command or form that opens the channel, the ticket and the timeline.</p>
+
+<h3>Containment</h3>
+<p>Rev. 3 recommends automated containment where possible, pre-authorising third parties such as cloud or internet providers to act for certain incident types, and letting handlers choose actions manually where judgement is needed. List the standard containment actions, each with its owner and its side effects: disable an account, revoke sessions and tokens, isolate a host through the endpoint agent, block an address at the firewall. CISA's playbook adds a point that is easy to miss under pressure: weigh each containment action's impact on collecting and preserving evidence, and capture forensic images first where you can.</p>
+
+<h3>Eradication</h3>
+<p>Remove the attacker's access completely before declaring victory: persistence mechanisms, added accounts, changed mailbox rules, new OAuth grants, stolen credentials. Rev. 3 also recommends procedures for urgent emergency tasks such as redeploying the primary authentication platform. If an identity provider compromise is in scope for you, rehearse that procedure in advance, and make sure break-glass administrator access does not depend on the system you are rebuilding.</p>
+
+<h3>Recovery and verification</h3>
+<p>Before restoring, check that the restoration assets are clean. Rev. 3 recommends checking backups for indicators of compromise, file corruption and other integrity issues before use (RC.RP-03), and the NCSC advises that only clean data should be copied back onto clean systems. Asset owners set the order of recovery. Define the criteria for declaring recovery complete, such as monitoring in place, credentials rotated and the asset owner's sign-off, so that "done" means the same thing to everyone.</p>
+
+<h3>Evidence handling</h3>
+<p>Rev. 3 notes that formal chain-of-custody procedures may not be used for every incident, but data collected during a response is still evidence. Record where logs, disk images and memory captures are stored, who can access them, and how long they are kept. Keep incident records confidential, since they often describe your weaknesses in detail.</p>
+
+<h2 id="communications">Communications and notification</h2>
+<p>Rev. 3 groups incident communication into coordination, notification, public communication and information sharing. Your runbook should cover each with a named owner and a template.</p>
+
+<ul>
+  <li><strong>Internal cadence.</strong> Updates go out on the schedule set by severity, even when nothing has changed. A short template (current status, impact, actions since the last update, next steps, next update time) keeps them consistent and quick to write.</li>
+  <li><strong>Out-of-band channel.</strong> Assume your email or chat platform may be compromised or unavailable. CISA's playbook calls for an established method for out-of-band coordination, such as a phone bridge, and for telling users about compromised systems by phone rather than email. Keep a copy of the contact list somewhere that does not depend on your own systems.</li>
+  <li><strong>Regulators and authorities.</strong> List each notification duty that applies to you, its clock and its owner. Under UK GDPR, for example, the <a href="https://ico.org.uk/for-organisations/guide-to-dp/guide-to-the-uk-gdpr/personal-data-breaches" rel="noopener" target="_blank">ICO's guidance</a> says a notifiable personal data breach must be reported without undue delay and no later than 72 hours after becoming aware of it; information can be provided in phases, and all breaches must be recorded whether or not they are reported. Duties vary by country and sector, so have legal counsel confirm the list for your organisation.</li>
+  <li><strong>Law enforcement.</strong> Rev. 3 recommends notifying law enforcement based on criteria in the incident response plan. Write those criteria down so the decision is not made ad hoc.</li>
+  <li><strong>Customers, suppliers and media.</strong> Pre-approve a holding statement. Rev. 3 recommends that public updates use approved methods and messaging and that crisis communication with critical suppliers is coordinated.</li>
+</ul>
+
+<h2 id="after-action-review">Closing the incident and the after-action review</h2>
+<p>An incident is closed when its exit criteria are met and open follow-up work has an owner, not when the last alert goes quiet. Rev. 3 recommends an after-action report documenting the incident, the response and the lessons learned (RC.RP-06). Schedule the review within a couple of weeks while memories are fresh, and use the scribe's timeline as its spine.</p>
+
+<p>Keep the review blameless and broad. The NCSC advises not to restrict the review to what went wrong: note what worked well, and record any data that was hard to obtain so logging can be improved before the next incident. Every finding should end as a change to something in the preparation layer, such as a detection rule, a contact entry, a backup schedule or a section of this runbook, with an owner and a due date.</p>
+
+<h2 id="exercise-and-maintain">Exercising and maintaining the runbook</h2>
+<p>Rev. 3 says procedures should be tested or exercised periodically and that incident response plans should be synchronised with business continuity plans. A practical rhythm for many organisations is a tabletop exercise at least once a year, a review of the contact list every quarter, and an update after every SEV-1 or SEV-2. If you have never run an exercise, the NCSC's <a href="https://www.ncsc.gov.uk/section/exercise-in-a-box/overview" rel="noopener" target="_blank">Exercise in a Box</a> is a free set of tabletop and short micro exercises that does not require specialist facilitators.</p>
+
+<p>Choose exercise scenarios that test the decisions rather than the tools. Can the incident commander reach the executive sponsor at night? Does anyone know who may take the payments service offline? Can the team work if the corporate chat platform is down? These questions surface gaps that a technical drill will not. The NCSC also recommends practising restoring files from backups, because a backup nobody has restored is an assumption rather than a control.</p>
+
+<p>Finally, put the runbook under version control with a named owner, a "last exercised" date on the cover and a review date. Treat changes like any other access or process change. For related preparation work, see our guide to <a href="/cybersecurity/zero-trust-aws-replace-vpn/">replacing the VPN with identity-aware access</a>, which covers the per-request logs and break-glass paths that make investigation and containment far easier, or browse the rest of the <a href="/cybersecurity/">cybersecurity section</a>.</p>
