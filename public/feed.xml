@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: DORA metrics without the theatre: measuring delivery performance honestly</title>
+      <link>https://techstacklab.site/devops/dora-metrics-without-the-theater/</link>
+      <guid isPermaLink="false">techstacklab-dora-metrics-without-the-theater-v1.0</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 +0400</pubDate>
+      <category>DevOps</category>
+      <description>The five current DORA metrics, how to define their events and measure them from real data, a table of common gaming patterns with counter-signals, and a starter checklist.</description>
+    </item>
     <item>
       <title>New: An incident response runbook template aligned to NIST SP 800-61 Rev. 3</title>
       <link>https://techstacklab.site/cybersecurity/incident-response-runbook-template/</link>

@@ -1,0 +1,170 @@
+<!--meta
+{
+  "slug": "dora-metrics-without-the-theater",
+  "section": "devops",
+  "kind": "Guide",
+  "short_title": "DORA metrics, honestly",
+  "title": "DORA metrics without the theatre: measuring delivery performance honestly",
+  "description": "The five DORA metrics defined precisely, how to measure them from real events, the common ways teams game them, and how to use them for improvement.",
+  "dek": "Deployment frequency, change lead time, recovery time, change fail rate and rework rate are useful precisely because they pull against each other. Turn any one into a target and the set stops telling you the truth.",
+  "cover_label": "DORA metrics, honestly",
+  "keywords": ["dora metrics", "deployment frequency", "change lead time", "change fail rate", "failed deployment recovery time", "deployment rework rate", "software delivery performance", "engineering metrics", "goodhart's law", "devops measurement"],
+  "published": "2026-12-30",
+  "versions": [{"v": "1.0", "date": "2026-12-30", "note": "First published."}],
+  "changelog_summary": "The five current DORA metrics, how to define their events and measure them from real data, a table of common gaming patterns with counter-signals, and a starter checklist.",
+  "takeaways": [
+    "DORA now uses five metrics: change lead time, deployment frequency and failed deployment recovery time for throughput, and change fail rate and deployment rework rate for instability.",
+    "Measure per application or service and agree in writing what counts as a deployment, a failure and a recovery before you build any dashboard.",
+    "Stability metrics need real incident data; a pipeline alone cannot tell you whether users were affected.",
+    "Almost every way of gaming one metric shows up as a worsening in another, so always read the five together and watch trends rather than single values.",
+    "Use the numbers to pick the team's biggest constraint and test an improvement, not to rank teams or set fixed targets."
+  ],
+  "sources": [
+    {"title": "DORA's software delivery performance metrics (DORA)", "url": "https://dora.dev/guides/dora-metrics/"},
+    {"title": "A history of DORA's software delivery metrics (DORA)", "url": "https://dora.dev/guides/dora-metrics/history/"},
+    {"title": "DORA Quick Check (DORA)", "url": "https://dora.dev/quickcheck/"},
+    {"title": "DORA frequently asked questions (DORA)", "url": "https://dora.dev/faq/"},
+    {"title": "DORA metrics (Thoughtworks Technology Radar)", "url": "https://www.thoughtworks.com/en-de/radar/techniques/dora-metrics"},
+    {"title": "How not to use the DORA metrics to measure DevOps performance (InfoQ)", "url": "https://www.infoq.com/articles/dora-metrics-anti-patterns"}
+  ]
+}
+-->
+<p>The DORA metrics began as research variables: a small set of measures that, across many years of survey data, separated organisations that deliver software well from those that struggle. They have since become a staple of engineering dashboards, vendor products and quarterly objectives, and somewhere along the way many organisations started performing the metrics rather than learning from them. A team that deploys twice as often because it has been told to, while incidents quietly climb, has improved a number and nothing else.</p>
+
+<p>This guide covers the metrics as DORA currently defines them, how to measure them from real events rather than estimates, the patterns that make them lie, and how to use them for what they are good at: helping a team decide what to fix next. It is written for engineering managers and platform teams setting up measurement for the first time, or trying to rescue a dashboard nobody trusts.</p>
+
+<h2 id="five-metrics">The five metrics, as DORA defines them today</h2>
+<p>If you learned the "four keys", the set has moved on. According to <a href="https://dora.dev/guides/dora-metrics/history/" rel="noopener" target="_blank">DORA's own history of the metrics</a>, mean time to recover was renamed and narrowed to <em>failed deployment recovery time</em> in 2023, so that it covers only restoring service after a change caused an impairment. In 2024 DORA added a fifth metric, <em>deployment rework rate</em>, because change fail rate had been acting as a rough proxy for rework. The metrics were also regrouped into two families: throughput and instability.</p>
+<p>The current definitions on the <a href="https://dora.dev/guides/dora-metrics/" rel="noopener" target="_blank">DORA metrics guide</a> are:</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">The five DORA software delivery metrics, their definitions and the events needed to measure them</caption>
+    <thead>
+      <tr><th scope="col">Metric</th><th scope="col">Family</th><th scope="col">DORA's definition</th><th scope="col">Events you need</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Change lead time</strong></td><td>Throughput</td><td>Time for a change to go from committed to version control to deployed in production</td><td>Commit timestamp; production deployment that first contains that commit</td></tr>
+      <tr><td><strong>Deployment frequency</strong></td><td>Throughput</td><td>Number of deployments over a period, or the time between deployments</td><td>Production deployment events per service</td></tr>
+      <tr><td><strong>Failed deployment recovery time</strong></td><td>Throughput</td><td>Time to recover from a deployment that fails and requires immediate intervention</td><td>Failure start (detection or impact) and recovery, linked to the deployment</td></tr>
+      <tr><td><strong>Change fail rate</strong></td><td>Instability</td><td>Ratio of deployments that require immediate intervention after deployment</td><td>Deployments, and which of them were flagged as failed</td></tr>
+      <tr><td><strong>Deployment rework rate</strong></td><td>Instability</td><td>Ratio of deployments that are unplanned and happen as a result of an incident in production</td><td>Deployments tagged as unplanned fixes, linked to an incident</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two points in DORA's guidance are easy to skim past and matter a great deal. First, it says plainly that speed and stability are not trade-offs: the best performers do well on all five at once. Second, it recommends applying the metrics to one application or service at a time, because context matters. Both of these shape everything that follows.</p>
+
+<h2 id="unit-of-measure">Pick the unit before you pick the tool</h2>
+<p>An organisation-wide deployment frequency is close to meaningless. A company with one monolith deployed weekly and forty microservices deployed daily will report an impressive average that describes neither. The honest unit is the thing a team ships and owns: an application, a service, or a deployable component with its own release path.</p>
+<p>Start with a short inventory. For each service, record who owns it, how it reaches production (pipeline, GitOps controller, manual change ticket), and where its incidents are recorded. This exposes the awkward cases early. A mobile app that ships through store review, a data pipeline that never "deploys" in the conventional sense, and a vendor-hosted SaaS configuration all need either a specific definition or an explicit decision to leave them out. Leaving something out is fine; pretending it fits is not.</p>
+<p>Resist the temptation to roll service figures up into a single organisational score. If leadership needs one view, show the distribution: how many services sit in each band, and which way each is trending. DORA's <a href="https://dora.dev/faq/" rel="noopener" target="_blank">FAQ</a> notes that even its own performance clusters are emergent from the data rather than fixed in advance, and their number has changed between years, which is a good reason not to hard-code "elite" thresholds into an internal scorecard.</p>
+
+<h2 id="define-events">Write down what counts as a deployment, a failure and a recovery</h2>
+<p>Most arguments about DORA numbers are really arguments about definitions that were never agreed. Settle these in a one-page document per team, review it with the people who will be measured, and version it alongside the dashboard.</p>
+<ul>
+  <li><strong>Deployment.</strong> A change reaching production users, not a pipeline run. Decide whether a feature-flag flip counts (it usually changes production behaviour, so many teams count it separately), whether a deployment to one region of five counts, and how canary and progressive rollouts are recorded. A common rule is to count the start of a rollout as the deployment and its completion as the point a change is "deployed" for lead time purposes, but choose deliberately.</li>
+  <li><strong>Lead time start.</strong> DORA starts the clock at commit to version control. Teams that squash or rebase need to decide which timestamp survives: the original authoring time, the merge time, or the first push. Merge time is the most robust if you squash; just be consistent.</li>
+  <li><strong>Failure.</strong> A deployment that "requires immediate intervention": a rollback, a hotfix, a fix-forward, or disabling a feature because of the change. A failure noticed three weeks later through a bug report is real, but it is not what this metric captures, and mixing the two inflates the rate in ways that are hard to interpret.</li>
+  <li><strong>Recovery.</strong> The moment users are no longer impaired, not the moment an engineer closes the ticket. If your incident process does not record impact start and end, fix that first; the guidance in our <a href="/cybersecurity/incident-response-runbook-template/">incident response runbook template</a> on timelines applies just as well to delivery incidents.</li>
+  <li><strong>Rework.</strong> An unplanned deployment made because of a production incident. This needs a lightweight tag on the deployment (a label, a commit trailer, or a link to the incident record), since nothing in a pipeline can infer intent.</li>
+</ul>
+
+<h2 id="data-sources">Where the data actually comes from</h2>
+<p>All five metrics come from joining three event streams: commits from version control, deployments from the delivery system, and failures and recoveries from the incident process. The join is the hard part, and it is where most homegrown and commercial implementations cut corners.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 300" role="img" aria-labelledby="dg-dora-metrics-without-the-theater-title">
+      <title id="dg-dora-metrics-without-the-theater-title">Commits, deployments and incidents are joined into one event record per change, which produces the five metrics that feed a team review</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="20" y="40" width="160" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="100" y="64" text-anchor="middle" font-weight="700">Version control</text>
+        <text x="100" y="82" text-anchor="middle" font-size="11" opacity=".7">commit and merge times</text>
+        <rect x="20" y="120" width="160" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="100" y="144" text-anchor="middle" font-weight="700">Delivery system</text>
+        <text x="100" y="162" text-anchor="middle" font-size="11" opacity=".7">production deployments</text>
+        <rect x="20" y="200" width="160" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="100" y="224" text-anchor="middle" font-weight="700">Incident records</text>
+        <text x="100" y="242" text-anchor="middle" font-size="11" opacity=".7">impact start and end</text>
+
+        <rect x="240" y="40" width="170" height="216" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="325" y="134" text-anchor="middle" font-weight="700">Joined events</text>
+        <text x="325" y="154" text-anchor="middle" font-size="11" opacity=".7">one row per change</text>
+        <text x="325" y="170" text-anchor="middle" font-size="11" opacity=".7">per service</text>
+
+        <rect x="470" y="40" width="190" height="110" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="565" y="66" text-anchor="middle" font-weight="700">Five metrics</text>
+        <text x="565" y="88" text-anchor="middle" font-size="11" opacity=".7">3 throughput</text>
+        <text x="565" y="106" text-anchor="middle" font-size="11" opacity=".7">2 instability</text>
+        <text x="565" y="124" text-anchor="middle" font-size="11" opacity=".7">trended, never ranked</text>
+
+        <rect x="470" y="190" width="190" height="66" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="565" y="218" text-anchor="middle" font-weight="700">Team review</text>
+        <text x="565" y="238" text-anchor="middle" font-size="11" opacity=".7">pick one constraint</text>
+
+        <path d="M180 68 H238" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-dora-metrics-without-the-theater-arrow)"/>
+        <path d="M180 148 H238" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-dora-metrics-without-the-theater-arrow)"/>
+        <path d="M180 228 H238" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-dora-metrics-without-the-theater-arrow)"/>
+        <path d="M410 95 H468" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-dora-metrics-without-the-theater-arrow)"/>
+        <path d="M565 150 V188" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-dora-metrics-without-the-theater-arrow)"/>
+        <path d="M565 256 V276 H325 V259" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-dora-metrics-without-the-theater-arrow)"/>
+        <text x="445" y="293" text-anchor="middle" font-size="11" opacity=".7">fix definitions, not people</text>
+      </g>
+      <defs><marker id="dg-dora-metrics-without-the-theater-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>Honest DORA measurement joins three event sources into one record per change, and what the team learns in review feeds back into the definitions rather than into targets.</figcaption>
+</figure>
+
+<p><strong>Throughput metrics</strong> are the easiest to automate. Deployment events can be emitted by the pipeline or the GitOps controller (see our comparison of <a href="/devops/gitops-argo-vs-flux/">Argo CD and Flux</a> for where each records sync history), and lead time comes from matching each deployed revision back to the commits it introduced. Use the median and a high percentile rather than the mean, because one long-lived branch can dominate an average.</p>
+<p><strong>Instability metrics</strong> cannot be computed from the pipeline alone. The <a href="https://www.thoughtworks.com/en-de/radar/techniques/dora-metrics" rel="noopener" target="_blank">Thoughtworks Technology Radar</a> has warned repeatedly that tools deriving change fail rate and recovery time purely from delivery pipeline data miss real user impact; a green pipeline says nothing about whether customers were affected. You need a link from each incident to the deployment that caused it, and that link is usually made by a person during the incident or the review. Make it a required field rather than a nice-to-have.</p>
+<p>If you have none of this yet, do not wait for the integration project. DORA's five-question <a href="https://dora.dev/quickcheck/" rel="noopener" target="_blank">Quick Check</a> takes under a minute and gives a team a self-assessed baseline. It is subjective, but it starts the right conversation, and DORA's own guide warns against spending more effort on measurement than on improvement.</p>
+
+<h2 id="gaming">How the metrics get gamed, and how to notice</h2>
+<p>DORA's guide names the core problem directly: making a metric a goal invites gaming, the pattern known as Goodhart's law. Few teams set out to cheat. Gaming usually happens because a number was attached to a performance review or an objective, and people respond rationally to what they are rewarded for. A 2023 <a href="https://www.infoq.com/articles/dora-metrics-anti-patterns" rel="noopener" target="_blank">InfoQ article on DORA anti-patterns</a> catalogues several of these. The useful property of the five metrics is that most gaming of one shows up as a change in another, so you can detect it if you look at the set together.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Common ways DORA metrics are gamed, which metric each flatters, and the signal that exposes it</caption>
+    <thead>
+      <tr><th scope="col">Gaming pattern</th><th scope="col">Metric it flatters</th><th scope="col">Counter-signal to watch</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Splitting one change into many trivial deployments, or redeploying unchanged artefacts</td><td>Deployment frequency</td><td>Deployments with no new commits; lead time flat while frequency jumps</td></tr>
+      <tr><td>Starting the lead time clock late (at merge or approval) without saying so</td><td>Change lead time</td><td>Definition drift between teams; long gaps between first commit and merge</td></tr>
+      <tr><td>Skipping tests or review to ship faster</td><td>Change lead time</td><td>Rising change fail rate and rework rate</td></tr>
+      <tr><td>Not recording small incidents, or not linking them to deployments</td><td>Change fail rate, recovery time</td><td>Support tickets or alerts rising while recorded failures fall</td></tr>
+      <tr><td>Closing incidents when a ticket is resolved rather than when users recover</td><td>Failed deployment recovery time</td><td>Recovery times far shorter than customer-facing status updates</td></tr>
+      <tr><td>Padding deployment counts so the failure percentage drops</td><td>Change fail rate</td><td>Absolute number of failed deployments unchanged or rising</td></tr>
+      <tr><td>Labelling urgent fixes as planned work</td><td>Deployment rework rate</td><td>Unplanned deployments clustered right after incidents</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two habits catch most of this. Always show absolute counts alongside ratios, so a falling percentage with a steady number of failures is visible. And review the metrics as trends over weeks or months, which is also what the InfoQ piece recommends over fixed targets; a single value invites argument, a direction invites a question.</p>
+
+<h2 id="using-the-numbers">Turning numbers into improvement</h2>
+<p>The point of the metrics is to help a team find and remove its biggest constraint. DORA's guide sets out a simple loop: establish a baseline, discuss where the delivery process causes friction (mapping it end to end helps), commit as a team to improving the biggest constraint, turn that into a plan with leading indicators, do the work, check progress, and repeat. It also highlights reducing batch size, because smaller changes are easier to deliver and easier to recover from.</p>
+<p><em>Hypothetical illustration:</em> suppose a team's change lead time median is several days, but most of that time sits between a pull request being opened and it being reviewed. The DORA metric tells the team <em>that</em> lead time is long; only the process map tells them <em>why</em>. Their experiment might be a review rotation or smaller pull requests, with time-to-first-review as the leading indicator. If lead time falls while change fail rate holds steady, the change worked. If lead time falls and change fail rate rises, the team has probably traded review quality for speed and should revisit the approach.</p>
+<p>Keep the review inside the team. Thoughtworks' Radar suggests that running a Quick Check in a retrospective is often more useful than an elaborate dashboard, and DORA's guide lists ranking teams against each other and comparing very different applications among its common pitfalls. Leaders still need visibility, but the healthier question to ask a team is "what is your current constraint and what are you trying?" rather than "why is your number lower than theirs?". This is the same distinction drawn in our guide to <a href="/devops/platform-engineering-vs-devops/">platform engineering versus DevOps</a>: a platform team's job is to remove shared constraints, and DORA data across services can show which constraints are shared.</p>
+
+<h2 id="limits">What the metrics cannot tell you</h2>
+<p>The five metrics describe how changes flow to production and how often they hurt. They say nothing about whether the changes were worth making, whether users value them, or whether the team is burning out to sustain the pace. DORA's own guide positions them as leading indicators for organisational performance and wellbeing, not substitutes for measuring those outcomes directly.</p>
+<p>They also do not cover operational reliability. DORA's history notes that it treated availability, later broadened to reliability, as a separate measure of operational performance rather than a fifth delivery metric. Service level objectives remain the better tool there.</p>
+<p>Finally, AI-assisted coding changes what the metrics can reveal. In its 2026 entry, the Thoughtworks Radar argues that lines of AI-generated code are a misleading productivity signal and that real gains should show up as better flow and stability; it singles out a worsening rework rate as an early warning of technical debt from unchecked AI-assisted development. If your organisation is adopting coding assistants, the instability metrics are worth watching more closely, not less.</p>
+
+<h2 id="checklist">A starter checklist</h2>
+<ol>
+  <li>List the services in scope, their owners, their path to production and where their incidents are recorded.</li>
+  <li>Write a one-page definitions document per team covering deployment, lead time start, failure, recovery and rework, and review it with the team.</li>
+  <li>Take the DORA Quick Check as a team to get a baseline before building anything.</li>
+  <li>Emit deployment events from the pipeline or GitOps controller, tagged with service and revision.</li>
+  <li>Add required fields to incident records for impact start, impact end and causing deployment.</li>
+  <li>Add a simple tag for unplanned remediation deployments so rework rate can be counted.</li>
+  <li>Report medians and a high percentile for time-based metrics, and absolute counts next to every ratio.</li>
+  <li>Show trends per service; do not publish league tables or attach the numbers to individual objectives.</li>
+  <li>Review monthly in the team's retrospective, choose one constraint, and record the experiment and its leading indicator.</li>
+  <li>Revisit the definitions document whenever the numbers surprise you; a surprising number is more often a definition problem than a performance one.</li>
+</ol>
+<p>Measured this way, the DORA metrics are a mirror rather than a scoreboard. That is less exciting to present, but it is the version that actually helps teams improve.</p>

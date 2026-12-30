@@ -11,6 +11,7 @@
 
   /* ---------- Search index (replace with a generated JSON file as the site grows) ---------- */
   var ARTICLES = [
+    {"t": "DORA metrics without the theatre: measuring delivery performance honestly", "c": "DevOps", "k": "dora metrics deployment frequency change lead time change fail rate failed deployment recovery time deployment rework rate software delivery performance engineering metrics goodhart's law devops measurement", "u": "/devops/dora-metrics-without-the-theater/"},
     {"t": "An incident response runbook template aligned to NIST SP 800-61 Rev. 3", "c": "Cybersecurity", "k": "incident response incident response plan runbook template nist sp 800-61 nist sp 800-61 rev. 3 csf 2.0 incident severity incident commander playbooks security operations", "u": "/cybersecurity/incident-response-runbook-template/"},
     {"t": "LLM gateway architecture: routing, auth, rate limits, redaction, cost attribution and fallbacks", "c": "AI workflows", "k": "llm gateway ai gateway llm proxy model routing rate limiting token limits prompt redaction cost attribution fallbacks litellm azure api management opentelemetry ai", "u": "/ai-workflows/llm-gateway-architecture/"},
     {"t": "The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days", "c": "Cloud architecture", "k": "finops finops framework finops foundation maturity model crawl walk run cloud cost management cost allocation showback chargeback focus unit economics", "u": "/cloud-architecture/finops-maturity-model/"},
