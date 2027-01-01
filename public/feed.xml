@@ -6,7 +6,15 @@
     <atom:link href="https://techstacklab.site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows, including every revision to existing guides.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 +0400</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 08:00:00 +0400</lastBuildDate>
+    <item>
+      <title>New: Running an AWS Well-Architected review: a practical checklist across the six pillars</title>
+      <link>https://techstacklab.site/cloud-architecture/aws-well-architected-review-checklist/</link>
+      <guid isPermaLink="false">techstacklab-aws-well-architected-review-checklist-v1.0</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0400</pubDate>
+      <category>Cloud architecture</category>
+      <description>A checklist for preparing, running and following up an AWS Well-Architected review, with evidence to bring for each of the six pillars.</description>
+    </item>
     <item>
       <title>New: DORA metrics without the theatre: measuring delivery performance honestly</title>
       <link>https://techstacklab.site/devops/dora-metrics-without-the-theater/</link>

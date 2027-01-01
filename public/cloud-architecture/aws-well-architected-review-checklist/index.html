@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running an AWS Well-Architected review: a practical checklist across the six pillars — TechStack Lab</title>
+  <meta name="description" content="How to scope, run and follow up an AWS Well-Architected review: who to invite, what evidence to bring for each pillar, and how to turn risks into a plan.">
+  <link rel="canonical" href="https://techstacklab.site/cloud-architecture/aws-well-architected-review-checklist/">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TechStack Lab">
+  <meta property="og:title" content="Running an AWS Well-Architected review: a practical checklist across the six pillars — TechStack Lab">
+  <meta property="og:description" content="How to scope, run and follow up an AWS Well-Architected review: who to invite, what evidence to bring for each pillar, and how to turn risks into a plan.">
+  <meta property="og:url" content="https://techstacklab.site/cloud-architecture/aws-well-architected-review-checklist/">
+  <meta property="og:image" content="https://techstacklab.site/assets/covers/aws-well-architected-review-checklist-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2027-01-01T08:00:00+04:00">
+  <meta property="article:modified_time" content="2027-01-01T08:00:00+04:00">
+  <meta property="article:section" content="Cloud architecture">
+  <link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f766e">
+
+  <!-- Theme set before paint (prevents flash) -->
+  <script>(function(){try{var t=localStorage.getItem('tsl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google AdSense site verification (the ad library itself is lazy-loaded by adsense-config.js) -->
+  <meta name="google-adsense-account" content="ca-pub-6723626743879731">
+
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/rss+xml" title="TechStack Lab — new and updated guides" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://techstacklab.site/cloud-architecture/aws-well-architected-review-checklist/#article",
+      "headline": "Running an AWS Well-Architected review: a practical checklist across the six pillars",
+      "description": "How to scope, run and follow up an AWS Well-Architected review: who to invite, what evidence to bring for each pillar, and how to turn risks into a plan.",
+      "image": [
+        "https://techstacklab.site/assets/covers/aws-well-architected-review-checklist-1200x675.png",
+        "https://techstacklab.site/assets/covers/aws-well-architected-review-checklist-1200x900.png",
+        "https://techstacklab.site/assets/covers/aws-well-architected-review-checklist-1200x1200.png"
+      ],
+      "datePublished": "2027-01-01T08:00:00+04:00",
+      "dateModified": "2027-01-01T08:00:00+04:00",
+      "author": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "jobTitle": "Founder and editor",
+        "url": "https://techstacklab.site/about.html#team",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ],
+        "worksFor": {
+          "@id": "https://techstacklab.site/#organization"
+        }
+      },
+      "publisher": {
+        "@id": "https://techstacklab.site/#organization"
+      },
+      "mainEntityOfPage": "https://techstacklab.site/cloud-architecture/aws-well-architected-review-checklist/",
+      "articleSection": "Cloud architecture",
+      "keywords": [
+        "aws well-architected",
+        "well-architected review",
+        "wafr",
+        "well-architected tool",
+        "architecture review",
+        "high risk issues",
+        "aws lenses",
+        "trusted advisor",
+        "cloud governance",
+        "aws best practices"
+      ],
+      "wordCount": 2384,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://techstacklab.site/#organization",
+      "name": "TechStack Lab",
+      "url": "https://techstacklab.site/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://techstacklab.site/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "gbromano.5bdf@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Gino Romano",
+        "sameAs": [
+          "https://www.linkedin.com/in/gino-romano-497849a5/"
+        ]
+      },
+      "publishingPrinciples": "https://techstacklab.site/about.html#editorial",
+      "correctionsPolicy": "https://techstacklab.site/about.html#corrections",
+      "actionableFeedbackPolicy": "https://techstacklab.site/contact.html",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=122101428039589519"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://techstacklab.site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cloud architecture",
+          "item": "https://techstacklab.site/cloud-architecture/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Well-Architected review checklist"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="readProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="TechStack Lab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="brand-name">TechStack <span>Lab</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="/cloud-architecture/" data-cat-link="cloud">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/" data-cat-link="security">Cybersecurity</a></li>
+          <li><a href="/saas-tools/" data-cat-link="saas">SaaS tools</a></li>
+          <li><a href="/devops/" data-cat-link="devops">DevOps</a></li>
+          <li><a href="/ai-workflows/" data-cat-link="ai">AI workflows</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      <form class="search" role="search" action="/" method="get" id="siteSearch">
+        <label for="q" class="sr-only">Search TechStack Lab</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, tools, topics…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="layout">
+        <article aria-labelledby="article-title">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a></li>
+              <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+              <li aria-current="page">Well-Architected review checklist</li>
+            </ol>
+          </nav>
+
+          <header class="article-header">
+            <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture checklist</a>
+            <h1 class="article-title" id="article-title">Running an AWS Well-Architected review: a practical checklist across the six pillars</h1>
+            <p class="article-dek">A Well-Architected review is only as useful as the preparation behind it and the plan that comes out of it. This checklist covers scoping, the session itself, pillar-by-pillar evidence and the 90 days after.</p>
+            <div class="article-meta">
+              <span class="avatar" aria-hidden="true">GR</span>
+              <div class="byline">
+                <span>By <strong><a href="/about.html#team">Gino Romano</a></strong></span>
+                <span>Published <time datetime="2027-01-01">Jan 1, 2027</time>, <span id="readTime">10 min read</span></span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Living guide: version + review status + changelog (generated from metadata) -->
+          <section class="living-guide" aria-label="Guide status">
+            <div class="living-guide-head">
+              <span class="badge badge--new">New</span>
+              <p><strong>Living guide, version 1.0.</strong> Sources last checked Jan 1, 2027.</p>
+            </div>
+            <details>
+              <summary>What changed in this guide</summary>
+              <ol>
+                <li><time datetime="2027-01-01">Jan 1, 2027</time><span>First published.</span></li>
+              </ol>
+            </details>
+          </section>
+
+          <details class="toc-mobile">
+            <summary>On this page</summary>
+            <nav class="toc" aria-label="Table of contents (mobile)" data-toc></nav>
+          </details>
+
+          <div class="prose" id="articleBody">
+<p>Most teams that run an AWS Well-Architected review for the first time come away with a long list of findings and no clear idea of what to do next. The questions themselves are not the hard part. The hard part is choosing the right workload, getting the people who actually know the system into the room, answering honestly rather than aspirationally, and then treating the output as a backlog rather than a report to file.</p>
+
+<p>This checklist walks through a review from start to finish: what the framework expects of a review, when to run one, how to scope and prepare it, what evidence to bring for each of the six pillars, and how to turn high risk issues into a plan that gets done. It assumes you will use the AWS Well-Architected Tool in the console, but the same structure works if you run the review on a whiteboard.</p>
+
+
+<h2 id="what-a-review-is">What a review is, and what it is not</h2>
+<p>AWS describes the review as a conversation rather than an audit. The framework's guidance on <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html" rel="noopener" target="_blank">the review process</a> says it should be done "with a blame-free approach that encourages diving deep", and that it "should be a lightweight process (hours not days)". The aim is to find critical issues and areas for improvement, and the output is a set of actions, not a score.</p>
+<p>That framing matters in practice. If the team believes the review is being used to grade them, they will tick best practices they intend to follow one day. The resulting report looks healthy and hides exactly the risks you wanted to find. State at the start that findings belong to the workload, not to individuals, and that an honest "we don't do this" is the most useful answer anyone can give.</p>
+<p>The framework is organised into six pillars. Its <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html" rel="noopener" target="_blank">definitions page</a> describes them as operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability. It also defines the unit you review: a <em>workload</em> is "a set of components that together deliver business value", and it is usually the level at which business and technology leaders talk about a system. Reviewing "our AWS estate" is not a review; reviewing "the order-tracking website and its back end" is.</p>
+
+<h2 id="when-to-review">When to run one</h2>
+<p>The framework recommends reviewing at key milestones in the product lifecycle: early in design, "to avoid one-way doors that are difficult to change", and again before go-live. After launch, it recommends a review for significant architecture changes, because architectures drift as features are added.</p>
+<p>The distinction between one-way and two-way doors is the useful test. Choosing a database engine, a tenancy model, a region strategy or an account structure is expensive to undo, so a design-stage review that catches a problem there saves far more than one that finds the same issue in production. Choosing an instance size is a two-way door and rarely needs a review of its own.</p>
+<p>A workable cadence for most organisations:</p>
+<ul>
+  <li><strong>Design review</strong> for new workloads, once the main architecture decisions are drafted but before they are built.</li>
+  <li><strong>Pre-launch review</strong> a few weeks before go-live, with time left to fix what it finds.</li>
+  <li><strong>Change-triggered review</strong> when a workload is re-platformed, moves region, changes its data classification or takes on a new class of customer.</li>
+  <li><strong>Periodic review</strong> for business-critical workloads that have not changed much, so that slow drift is caught. Pick an interval that matches how fast your team ships; the framework itself ties reviews to change rather than to the calendar.</li>
+</ul>
+
+<h2 id="scoping">Scoping and preparation checklist</h2>
+<p>AWS's own <a href="https://aws.amazon.com/blogs/mt/how-to-perform-a-well-architected-framework-review-part1" rel="noopener" target="_blank">guide to performing a review</a> suggests that preparation typically starts about three weeks before the session, depending on how quickly you can assemble the team and how many pillars you cover. Use that time for the following.</p>
+<ol>
+  <li><strong>Pick one workload and write down its boundary.</strong> Name the components, accounts and regions in scope, and the ones that are deliberately out of scope, such as a shared identity platform reviewed separately.</li>
+  <li><strong>Find a sponsor with authority to act.</strong> The same guide recommends a workload sponsor who can act on the risks found, plus a sponsor for each pillar. Without a sponsor, high risk issues have nowhere to go.</li>
+  <li><strong>Invite the people who run it, not just the people who designed it.</strong> Reliability questions need whoever is on call; cost questions need whoever reads the bill. Bring in specialists from other teams — database, networking, security — where the workload depends on them.</li>
+  <li><strong>Decide on pillars and lenses.</strong> Covering all six pillars is the ideal, but a first review can focus on the pillars with the most business risk. Check the <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html" rel="noopener" target="_blank">lens catalog</a> for a lens that matches the workload: at the time of writing it includes lenses such as Serverless Applications, SaaS, Data Analytics, Machine Learning, Generative AI and Financial Services Industry. The Well-Architected Framework lens is applied to every workload by default. The catalog changes, so check it rather than relying on this list.</li>
+  <li><strong>Gather the evidence pack</strong> described in the next section, and share it with attendees a few days ahead.</li>
+  <li><strong>Choose the format.</strong> One full day covers all six pillars in one go but is hard to schedule; several shorter sessions are easier to book but lose momentum. Either way, answer the questions live with the team rather than sending the questionnaire out to be filled in alone.</li>
+</ol>
+
+<h2 id="pillar-checklist">What to bring for each pillar</h2>
+<p>The quickest way to make a review honest is to ask for evidence. A team can say that backups are tested; it is harder to say so without a date for the last restore. The table below is not the Well-Architected question set, which you will work through in the tool. It is a list of artefacts and questions to prepare so that the answers are grounded in what the system actually does.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Evidence to prepare for each Well-Architected pillar</caption>
+    <thead>
+      <tr><th scope="col">Pillar</th><th scope="col">Evidence to bring</th><th scope="col">Questions that expose real risk</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Operational excellence</strong></td><td>Deployment pipeline, runbooks, on-call rota, the last three incident reviews, dashboards and alert list</td><td>Can a new on-call engineer find the runbook for the top alert? What changed after the last incident?</td></tr>
+      <tr><td><strong>Security</strong></td><td>Account structure, IAM roles and who can assume them, data classification, encryption settings, logging destinations, last access review</td><td>Who can read production data today, and how would you know if that changed? Where do the security logs go, and who looks at them?</td></tr>
+      <tr><td><strong>Reliability</strong></td><td>Stated recovery objectives, backup configuration and last restore test, multi-AZ or multi-region design, service quotas, dependency map</td><td>When was a restore last tested end to end? What happens when the slowest dependency times out?</td></tr>
+      <tr><td><strong>Performance efficiency</strong></td><td>Load profile, scaling policies, latency targets, results of any load tests, instance and storage choices with the reason for each</td><td>Which component saturates first under peak load? When were the instance families last reconsidered?</td></tr>
+      <tr><td><strong>Cost optimisation</strong></td><td>Last three months of cost by service and by tag, commitment coverage, untagged spend, non-production schedules</td><td>Who owns this workload's bill? What share of spend cannot be attributed to a team?</td></tr>
+      <tr><td><strong>Sustainability</strong></td><td>Utilisation data, data retention settings, idle or oversized resources, region choice</td><td>How much stored data is ever read again? Which resources run all night for no user?</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two pillars deserve a note. For cost optimisation, the review goes faster if the workload's resources are already tagged by team and environment; if they are not, the first finding writes itself. The <a href="/cloud-architecture/finops-maturity-model/">FinOps maturity model guide</a> covers how that allocation work usually develops. For security, an identity-aware access design changes the answers to several questions about network boundaries; the <a href="/cybersecurity/zero-trust-aws-replace-vpn/">guide to replacing a VPN with Verified Access</a> shows what that looks like on AWS.</p>
+
+<div class="callout">
+  <strong>Ask for the date, not the answer.</strong>
+  "Do you test restores?" invites a yes. "When was the last restore, and how long did it take?" gets you the truth. The same pattern works across pillars: last access review, last game day, last cost review, last runbook update.
+</div>
+
+
+<h2 id="running-the-session">Running the session in the Well-Architected Tool</h2>
+<p>The Well-Architected Tool's <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html" rel="noopener" target="_blank">workload tutorial</a> describes the mechanics. You define a workload with a name, a description, a <em>review owner</em> responsible for the review process, an environment such as production, and the AWS or non-AWS regions it runs in. Account IDs, an architecture diagram, an industry, tags and integrations are optional. Choosing <strong>Start reviewing</strong> then takes you through the questions pillar by pillar, and for each one you select the best practices the workload follows.</p>
+<p>A few habits make the session far more useful:</p>
+<ul>
+  <li><strong>Project the tool, but talk to the diagram.</strong> Keep the architecture diagram on a second screen or the wall. Most good findings start with someone pointing at a box and asking what happens when it fails.</li>
+  <li><strong>Use the notes field every time you hesitate.</strong> The tutorial recommends recording the reason whenever a question does not apply or you choose <em>None of these</em>; those notes appear in the workload report. You can also mark individual best practices as not applying, with a reason. Six months later, "out of scope: batch-only workload, no user traffic" is evidence; a bare tick box is not.</li>
+  <li><strong>Keep a parking list.</strong> Some answers need research outside the room. Write the question down, give it an owner and move on, rather than letting one unknown stall a whole pillar.</li>
+  <li><strong>Don't negotiate the answer.</strong> If half the room thinks a practice is in place and half does not, the honest answer is that it is not reliably in place. Record the disagreement in the notes.</li>
+  <li><strong>Consider the Trusted Advisor integration.</strong> The tool can pull AWS Trusted Advisor check results into the review for the accounts or application you specify, which helps ground some answers in data. It depends on your AWS Support plan and on IAM roles in each account, so check the <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/activate-ta-for-workload.html" rel="noopener" target="_blank">current requirements</a> before relying on it.</li>
+</ul>
+<p>When the questions are complete, save a milestone — the tutorial's example is "Version 1.0 - initial review" — and generate the PDF report, which includes the workload's state, the number of risks found and suggested improvements. The milestone is what you will measure progress against.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 190" role="img" aria-labelledby="dg-aws-well-architected-review-checklist-title">
+      <title id="dg-aws-well-architected-review-checklist-title">The review cycle: prepare, review, prioritise high risk issues, improve, save a milestone, then repeat at the next significant change</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="66" y="64" text-anchor="middle" font-weight="700">Prepare</text>
+        <text x="66" y="82" text-anchor="middle" font-size="11" opacity=".7">scope + evidence</text>
+        <rect x="147" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="203" y="64" text-anchor="middle" font-weight="700">Review</text>
+        <text x="203" y="82" text-anchor="middle" font-size="11" opacity=".7">hours, not days</text>
+        <rect x="284" y="40" width="112" height="56" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="340" y="64" text-anchor="middle" font-weight="700">Prioritise</text>
+        <text x="340" y="82" text-anchor="middle" font-size="11" opacity=".7">HRIs first</text>
+        <rect x="421" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="477" y="64" text-anchor="middle" font-weight="700">Improve</text>
+        <text x="477" y="82" text-anchor="middle" font-size="11" opacity=".7">90–180 days</text>
+        <rect x="558" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="614" y="64" text-anchor="middle" font-weight="700">Milestone</text>
+        <text x="614" y="82" text-anchor="middle" font-size="11" opacity=".7">snapshot + report</text>
+        <path d="M122 68 H147" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M259 68 H284" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M396 68 H421" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M533 68 H558" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M614 96 V145 H203 V97" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <text x="408" y="166" text-anchor="middle" font-size="11" opacity=".7">repeat at the next milestone or significant change</text>
+      </g>
+      <defs><marker id="dg-aws-well-architected-review-checklist-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>A review is one step in a loop: the improvement plan and the milestone matter as much as the session itself.</figcaption>
+</figure>
+
+<h2 id="trade-offs">Handling trade-offs between pillars</h2>
+<p>Not every finding should be fixed. The framework is explicit that you make trade-offs between pillars based on business context: you might accept lower reliability in a development environment to save cost, or pay more for reliability in a mission-critical system. It also states that "security and operational excellence are generally not traded-off against the other pillars".</p>
+<p>Use that as a rule in the session. When someone argues that a reliability or cost finding is acceptable, ask them to state the trade-off in one sentence and record it in the notes along with who accepted it — for example, "single-AZ database in staging accepted by the product owner to reduce cost; data is rebuilt nightly". An accepted risk with a named owner is a decision. An unrecorded one is simply a risk nobody remembers.</p>
+<p>Push back harder when the trade-off touches security or operations. "We'll add logging later" and "we don't need a runbook, the team knows the system" are the kinds of shortcuts the framework singles out as generally not worth making.</p>
+
+
+<h2 id="after-the-review">Turning findings into an improvement plan</h2>
+<p>The tool groups findings into high risk issues (HRIs) and medium risk issues (MRIs). AWS's guidance on <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/improving-your-workload.html" rel="noopener" target="_blank">improving your workload</a> sets out a timeline worth copying:</p>
+<ul>
+  <li><strong>Within a day:</strong> send a recap to attendees with the key findings, the draft improvement plan and the next steps.</li>
+  <li><strong>Two to three days after:</strong> hold an HRI prioritisation meeting with the teams responsible for the workload, ranking each issue by effort and by impact.</li>
+  <li><strong>Within a week:</strong> start the plan. The same guidance suggests a plan of 90 or 180 days, and recommends looking for initiatives that resolve several HRIs at once.</li>
+  <li><strong>Ongoing:</strong> set a cadence of follow-up meetings, review progress, and run follow-up reviews.</li>
+</ul>
+<p>Three practical additions make the plan stick. First, put each HRI into the team's normal backlog as a ticket with an owner and a target date; a separate spreadsheet of findings is quickly forgotten. Second, when an HRI is fixed, update the answer in the tool and save a new milestone, so the reduction in risk is visible to the sponsor. Third, look across reviews: the framework suggests that if several workloads share the same issues in one pillar, the better fix is a shared mechanism or training rather than another ticket per team. If your infrastructure is defined as code, many of those shared fixes belong in modules and pipeline checks; the <a href="/devops/terraform-state-at-scale/">guide to Terraform state at scale</a> covers the structure that makes that possible.</p>
+
+<h2 id="pitfalls">Common mistakes</h2>
+<h3>Reviewing too much at once</h3>
+<p>A review of "the platform" produces vague answers because every question has several true answers depending on which service you mean. Split it into workloads, and review shared foundations such as identity and networking once, separately.</p>
+
+<h3>Answering for the architecture you plan to have</h3>
+<p>If a practice is on the roadmap, it is not in place. Record it as not followed and note the plan. Otherwise the milestone shows progress that never happened.</p>
+
+<h3>Leaving the operators out</h3>
+<p>Architects know how the system is meant to work; the people on call know how it actually behaves. A review without them tends to miss the operational excellence and reliability findings that matter most.</p>
+
+<h3>Treating the report as the deliverable</h3>
+<p>A PDF full of HRIs that nobody owns is worse than no review, because it gives a false sense that the risks are being managed. If there is no sponsor willing to fund the improvement plan, fix that before booking the session.</p>
+
+<h3>Never coming back</h3>
+<p>The value of milestones is comparison. A workload reviewed once at launch and never again tells you what it looked like at launch. Tie the next review to a real trigger — the next significant change, a new region, a new compliance requirement — and put it in the calendar before the first review ends.</p>
+
+            <section class="key-takeaways" aria-labelledby="takeaways-heading">
+              <h2 id="takeaways-heading">Key takeaways</h2>
+              <ul>
+                <li>Review one workload at a time, with a sponsor who can fund fixes and an owner for each pillar in the room.</li>
+                <li>Run the first review early in design, while the expensive decisions can still be reversed, then again before go-live.</li>
+                <li>Bring evidence, not opinions: diagrams, runbooks, recent incidents, backup test results and the last cost report.</li>
+                <li>Record why a question does not apply; an unexplained "None of these" is useless six months later.</li>
+                <li>The review is worth nothing without a prioritised improvement plan, an owner for each high risk issue and a milestone to measure against.</li>
+              </ul>
+            </section>
+
+            <h2 id="sources">Sources and further reading</h2>
+            <ul>
+              <li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html" rel="noopener" target="_blank">The review process — AWS Well-Architected Framework</a></li>
+              <li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html" rel="noopener" target="_blank">Definitions — AWS Well-Architected Framework</a></li>
+              <li><a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html" rel="noopener" target="_blank">Tutorial: Document an AWS Well-Architected Tool workload (AWS Well-Architected Tool User Guide)</a></li>
+              <li><a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/improving-your-workload.html" rel="noopener" target="_blank">Improving your workload (AWS Well-Architected Tool User Guide)</a></li>
+              <li><a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html" rel="noopener" target="_blank">Lens Catalog for AWS WA Tool (AWS Well-Architected Tool User Guide)</a></li>
+              <li><a href="https://aws.amazon.com/blogs/mt/how-to-perform-a-well-architected-framework-review-part1" rel="noopener" target="_blank">How to perform a Well-Architected Framework Review, part 1 (AWS Cloud Operations Blog)</a></li>
+            </ul>
+
+            <p class="updated-note">Spot an error? <a href="/contact.html?topic=correction">Request a correction</a>. Our <a href="/about.html#corrections">corrections policy</a> explains how we handle them.</p>
+          </div>
+
+          <aside class="follow-cta" aria-labelledby="follow-heading">
+            <div>
+              <h2 id="follow-heading">Get notified when this guide changes</h2>
+              <p>Vendors change features and pricing often. We log every revision in the guide, share new guides on Facebook, and publish every change in our RSS feed.</p>
+            </div>
+            <div class="follow-cta-actions">
+              <a class="btn" href="/#newsletter">Get updates by email</a>
+              <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Follow on Facebook</a>
+              <a class="btn btn--ghost" href="/feed.xml">RSS feed</a>
+            </div>
+          </aside>
+
+          <section class="author-box" aria-labelledby="author-name">
+            <span class="avatar avatar--lg" aria-hidden="true">GR</span>
+            <div>
+              <h2 id="author-name">Gino Romano</h2>
+              <p class="role">Founder and editor, TechStack Lab</p>
+              <p>Gino founded TechStack Lab and is responsible for everything it publishes. Guides are researched against vendor documentation, standards and primary sources, which are listed at the end of every guide. Drafts are prepared with AI assistance and checked against those sources before publication, and every revision is logged in the guide's changelog.</p>
+              <div class="author-links">
+                <a href="https://www.linkedin.com/in/gino-romano-497849a5/" rel="noopener me" target="_blank">LinkedIn</a>
+                <a href="/about.html#editorial">Editorial guidelines</a>
+                <a href="/contact.html">Contact Gino</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="related" aria-labelledby="related-heading">
+            <div class="section-head"><h2 id="related-heading">Related guides</h2></div>
+            <div class="grid">
+            <article class="card">
+              <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">FinOps maturity</span></div>
+              <div class="card-body">
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
+                <h3 class="card-title"><a href="/cloud-architecture/finops-maturity-model/">The FinOps maturity model in practice: phases, Crawl–Walk–Run, and your first 90 days</a></h3>
+                <p class="card-dek">How the FinOps Foundation framework fits together, what Crawl, Walk and Run look like in real teams, how to assess maturity honestly, and a first-90-day plan.</p>
+                <div class="card-meta"><span><time datetime="2026-12-23">Dec 23</time></span><span>10 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Multi-cloud cost model</span></div>
+              <div class="card-body">
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
+                <h3 class="card-title"><a href="/cloud-architecture/multi-cloud-cost-egress-identity/">The real cost of multi-cloud: egress, identity sprawl, and the ops tax nobody budgets for</a></h3>
+                <p class="card-dek">A cost model for running workloads across AWS, Azure and Google Cloud: data transfer, duplicated security tooling, fragmented commitment discounts and the people needed to run more than one control plane.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>8 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Kubernetes FinOps</span></div>
+              <div class="card-body">
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
+                <h3 class="card-title"><a href="/cloud-architecture/kubernetes-cost-allocation-showback/">Kubernetes cost allocation: building a showback model finance will trust</a></h3>
+                <p class="card-dek">How to split shared Kubernetes cluster costs fairly across teams: requests vs usage, idle capacity, platform overhead, and a worked showback example using the OpenCost allocation rules.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>6 min read</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-art art art--cloud"><div class="card-badges"></div><span class="art-label">Azure governance</span></div>
+              <div class="card-body">
+                <a class="cat cat--cloud" href="/cloud-architecture/">Cloud architecture</a>
+                <h3 class="card-title"><a href="/cloud-architecture/azure-landing-zones-explained/">Azure landing zones explained: management groups, policy, and subscription vending</a></h3>
+                <p class="card-dek">A plain-language walkthrough of the Azure landing zone reference hierarchy: what each management group is for, where to assign policy and access, and how subscription vending gives teams environments safely.</p>
+                <div class="card-meta"><span><time datetime="2026-11-07">Nov 7</time></span><span>5 min read</span></div>
+              </div>
+            </article>
+            </div>
+          </section>
+        </article>
+
+        <aside class="sidebar" aria-label="Sidebar">
+          <div class="sidebar-sticky">
+            <section class="widget ad-desktop-only" aria-labelledby="toc-heading" style="margin-bottom:24px">
+              <h2 id="toc-heading">On this page</h2>
+              <nav class="toc" aria-label="Table of contents" data-toc></nav>
+            </section>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="TechStack Lab home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"/><path d="M9 11h14M9 16h10M9 21h6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="brand-name">TechStack <span>Lab</span></span>
+        </a>
+        <p>Independent, source-checked guides on enterprise cloud, security, DevOps, SaaS and AI workflows. Advertising never influences editorial coverage.</p>
+      </div>
+      <nav aria-label="Categories">
+        <h2>Coverage</h2>
+        <ul>
+          <li><a href="/cloud-architecture/">Cloud architecture</a></li>
+          <li><a href="/cybersecurity/">Cybersecurity</a></li>
+          <li><a href="/saas-tools/">SaaS tools</a></li>
+          <li><a href="/devops/">DevOps</a></li>
+          <li><a href="/ai-workflows/">AI workflows</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/about.html#editorial">Editorial guidelines</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=122101428039589519" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms and disclaimer</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> TechStack Lab. All rights reserved.</p>
+      <button class="link-btn" type="button" data-open-consent>Cookie settings</button>
+    </div>
+  </footer>
+
+
+  <!-- ===================== CONSENT BANNER ===================== -->
+  <div class="consent" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Your privacy choices</h2>
+    <p>We use cookies to keep the site working and, with your permission, to measure traffic and show ads — including personalized ads from Google and its partners. You can change this anytime via “Cookie settings”. <a href="/privacy.html#cookies">Learn more</a>.</p>
+    <div class="consent-prefs" id="consentPrefs" hidden>
+      <label class="toggle-row"><span>Strictly necessary<small>Theme, consent choice, security. Always on.</small></span><input type="checkbox" checked disabled></label>
+      <label class="toggle-row"><span>Analytics<small>Anonymous traffic measurement.</small></span><input type="checkbox" id="c-analytics"></label>
+      <label class="toggle-row"><span>Advertising<small>Store ad cookies to serve and measure ads.</small></span><input type="checkbox" id="c-ads"></label>
+      <label class="toggle-row"><span>Ad personalization<small>Tailor ads to your interests across sites.</small></span><input type="checkbox" id="c-personalization"></label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn--ghost" type="button" data-consent="reject">Reject non-essential</button>
+      <button class="btn btn--ghost" type="button" data-consent="customize" id="consentCustomize">Customize</button>
+      <button class="btn" type="button" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+
+  <script src="/adsense-config.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

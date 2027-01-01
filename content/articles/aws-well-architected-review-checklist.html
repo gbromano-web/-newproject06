@@ -1,0 +1,164 @@
+<!--meta
+{
+  "slug": "aws-well-architected-review-checklist",
+  "section": "cloud",
+  "kind": "Checklist",
+  "short_title": "Well-Architected review checklist",
+  "title": "Running an AWS Well-Architected review: a practical checklist across the six pillars",
+  "description": "How to scope, run and follow up an AWS Well-Architected review: who to invite, what evidence to bring for each pillar, and how to turn risks into a plan.",
+  "dek": "A Well-Architected review is only as useful as the preparation behind it and the plan that comes out of it. This checklist covers scoping, the session itself, pillar-by-pillar evidence and the 90 days after.",
+  "cover_label": "Well-Architected review",
+  "keywords": ["aws well-architected", "well-architected review", "wafr", "well-architected tool", "architecture review", "high risk issues", "aws lenses", "trusted advisor", "cloud governance", "aws best practices"],
+  "published": "2027-01-01",
+  "versions": [{"v": "1.0", "date": "2027-01-01", "note": "First published."}],
+  "changelog_summary": "A checklist for preparing, running and following up an AWS Well-Architected review, with evidence to bring for each of the six pillars.",
+  "takeaways": [
+    "Review one workload at a time, with a sponsor who can fund fixes and an owner for each pillar in the room.",
+    "Run the first review early in design, while the expensive decisions can still be reversed, then again before go-live.",
+    "Bring evidence, not opinions: diagrams, runbooks, recent incidents, backup test results and the last cost report.",
+    "Record why a question does not apply; an unexplained \"None of these\" is useless six months later.",
+    "The review is worth nothing without a prioritised improvement plan, an owner for each high risk issue and a milestone to measure against."
+  ],
+  "sources": [
+    {"title": "The review process — AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html"},
+    {"title": "Definitions — AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"},
+    {"title": "Tutorial: Document an AWS Well-Architected Tool workload (AWS Well-Architected Tool User Guide)", "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html"},
+    {"title": "Improving your workload (AWS Well-Architected Tool User Guide)", "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/improving-your-workload.html"},
+    {"title": "Lens Catalog for AWS WA Tool (AWS Well-Architected Tool User Guide)", "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html"},
+    {"title": "How to perform a Well-Architected Framework Review, part 1 (AWS Cloud Operations Blog)", "url": "https://aws.amazon.com/blogs/mt/how-to-perform-a-well-architected-framework-review-part1"}
+  ]
+}
+-->
+<p>Most teams that run an AWS Well-Architected review for the first time come away with a long list of findings and no clear idea of what to do next. The questions themselves are not the hard part. The hard part is choosing the right workload, getting the people who actually know the system into the room, answering honestly rather than aspirationally, and then treating the output as a backlog rather than a report to file.</p>
+
+<p>This checklist walks through a review from start to finish: what the framework expects of a review, when to run one, how to scope and prepare it, what evidence to bring for each of the six pillars, and how to turn high risk issues into a plan that gets done. It assumes you will use the AWS Well-Architected Tool in the console, but the same structure works if you run the review on a whiteboard.</p>
+
+<h2 id="what-a-review-is">What a review is, and what it is not</h2>
+<p>AWS describes the review as a conversation rather than an audit. The framework's guidance on <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/the-review-process.html" rel="noopener" target="_blank">the review process</a> says it should be done "with a blame-free approach that encourages diving deep", and that it "should be a lightweight process (hours not days)". The aim is to find critical issues and areas for improvement, and the output is a set of actions, not a score.</p>
+<p>That framing matters in practice. If the team believes the review is being used to grade them, they will tick best practices they intend to follow one day. The resulting report looks healthy and hides exactly the risks you wanted to find. State at the start that findings belong to the workload, not to individuals, and that an honest "we don't do this" is the most useful answer anyone can give.</p>
+<p>The framework is organised into six pillars. Its <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html" rel="noopener" target="_blank">definitions page</a> describes them as operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability. It also defines the unit you review: a <em>workload</em> is "a set of components that together deliver business value", and it is usually the level at which business and technology leaders talk about a system. Reviewing "our AWS estate" is not a review; reviewing "the order-tracking website and its back end" is.</p>
+
+<h2 id="when-to-review">When to run one</h2>
+<p>The framework recommends reviewing at key milestones in the product lifecycle: early in design, "to avoid one-way doors that are difficult to change", and again before go-live. After launch, it recommends a review for significant architecture changes, because architectures drift as features are added.</p>
+<p>The distinction between one-way and two-way doors is the useful test. Choosing a database engine, a tenancy model, a region strategy or an account structure is expensive to undo, so a design-stage review that catches a problem there saves far more than one that finds the same issue in production. Choosing an instance size is a two-way door and rarely needs a review of its own.</p>
+<p>A workable cadence for most organisations:</p>
+<ul>
+  <li><strong>Design review</strong> for new workloads, once the main architecture decisions are drafted but before they are built.</li>
+  <li><strong>Pre-launch review</strong> a few weeks before go-live, with time left to fix what it finds.</li>
+  <li><strong>Change-triggered review</strong> when a workload is re-platformed, moves region, changes its data classification or takes on a new class of customer.</li>
+  <li><strong>Periodic review</strong> for business-critical workloads that have not changed much, so that slow drift is caught. Pick an interval that matches how fast your team ships; the framework itself ties reviews to change rather than to the calendar.</li>
+</ul>
+
+<h2 id="scoping">Scoping and preparation checklist</h2>
+<p>AWS's own <a href="https://aws.amazon.com/blogs/mt/how-to-perform-a-well-architected-framework-review-part1" rel="noopener" target="_blank">guide to performing a review</a> suggests that preparation typically starts about three weeks before the session, depending on how quickly you can assemble the team and how many pillars you cover. Use that time for the following.</p>
+<ol>
+  <li><strong>Pick one workload and write down its boundary.</strong> Name the components, accounts and regions in scope, and the ones that are deliberately out of scope, such as a shared identity platform reviewed separately.</li>
+  <li><strong>Find a sponsor with authority to act.</strong> The same guide recommends a workload sponsor who can act on the risks found, plus a sponsor for each pillar. Without a sponsor, high risk issues have nowhere to go.</li>
+  <li><strong>Invite the people who run it, not just the people who designed it.</strong> Reliability questions need whoever is on call; cost questions need whoever reads the bill. Bring in specialists from other teams — database, networking, security — where the workload depends on them.</li>
+  <li><strong>Decide on pillars and lenses.</strong> Covering all six pillars is the ideal, but a first review can focus on the pillars with the most business risk. Check the <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html" rel="noopener" target="_blank">lens catalog</a> for a lens that matches the workload: at the time of writing it includes lenses such as Serverless Applications, SaaS, Data Analytics, Machine Learning, Generative AI and Financial Services Industry. The Well-Architected Framework lens is applied to every workload by default. The catalog changes, so check it rather than relying on this list.</li>
+  <li><strong>Gather the evidence pack</strong> described in the next section, and share it with attendees a few days ahead.</li>
+  <li><strong>Choose the format.</strong> One full day covers all six pillars in one go but is hard to schedule; several shorter sessions are easier to book but lose momentum. Either way, answer the questions live with the team rather than sending the questionnaire out to be filled in alone.</li>
+</ol>
+
+<h2 id="pillar-checklist">What to bring for each pillar</h2>
+<p>The quickest way to make a review honest is to ask for evidence. A team can say that backups are tested; it is harder to say so without a date for the last restore. The table below is not the Well-Architected question set, which you will work through in the tool. It is a list of artefacts and questions to prepare so that the answers are grounded in what the system actually does.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption class="sr-only">Evidence to prepare for each Well-Architected pillar</caption>
+    <thead>
+      <tr><th scope="col">Pillar</th><th scope="col">Evidence to bring</th><th scope="col">Questions that expose real risk</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Operational excellence</strong></td><td>Deployment pipeline, runbooks, on-call rota, the last three incident reviews, dashboards and alert list</td><td>Can a new on-call engineer find the runbook for the top alert? What changed after the last incident?</td></tr>
+      <tr><td><strong>Security</strong></td><td>Account structure, IAM roles and who can assume them, data classification, encryption settings, logging destinations, last access review</td><td>Who can read production data today, and how would you know if that changed? Where do the security logs go, and who looks at them?</td></tr>
+      <tr><td><strong>Reliability</strong></td><td>Stated recovery objectives, backup configuration and last restore test, multi-AZ or multi-region design, service quotas, dependency map</td><td>When was a restore last tested end to end? What happens when the slowest dependency times out?</td></tr>
+      <tr><td><strong>Performance efficiency</strong></td><td>Load profile, scaling policies, latency targets, results of any load tests, instance and storage choices with the reason for each</td><td>Which component saturates first under peak load? When were the instance families last reconsidered?</td></tr>
+      <tr><td><strong>Cost optimisation</strong></td><td>Last three months of cost by service and by tag, commitment coverage, untagged spend, non-production schedules</td><td>Who owns this workload's bill? What share of spend cannot be attributed to a team?</td></tr>
+      <tr><td><strong>Sustainability</strong></td><td>Utilisation data, data retention settings, idle or oversized resources, region choice</td><td>How much stored data is ever read again? Which resources run all night for no user?</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two pillars deserve a note. For cost optimisation, the review goes faster if the workload's resources are already tagged by team and environment; if they are not, the first finding writes itself. The <a href="/cloud-architecture/finops-maturity-model/">FinOps maturity model guide</a> covers how that allocation work usually develops. For security, an identity-aware access design changes the answers to several questions about network boundaries; the <a href="/cybersecurity/zero-trust-aws-replace-vpn/">guide to replacing a VPN with Verified Access</a> shows what that looks like on AWS.</p>
+
+<div class="callout">
+  <strong>Ask for the date, not the answer.</strong>
+  "Do you test restores?" invites a yes. "When was the last restore, and how long did it take?" gets you the truth. The same pattern works across pillars: last access review, last game day, last cost review, last runbook update.
+</div>
+
+<h2 id="running-the-session">Running the session in the Well-Architected Tool</h2>
+<p>The Well-Architected Tool's <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html" rel="noopener" target="_blank">workload tutorial</a> describes the mechanics. You define a workload with a name, a description, a <em>review owner</em> responsible for the review process, an environment such as production, and the AWS or non-AWS regions it runs in. Account IDs, an architecture diagram, an industry, tags and integrations are optional. Choosing <strong>Start reviewing</strong> then takes you through the questions pillar by pillar, and for each one you select the best practices the workload follows.</p>
+<p>A few habits make the session far more useful:</p>
+<ul>
+  <li><strong>Project the tool, but talk to the diagram.</strong> Keep the architecture diagram on a second screen or the wall. Most good findings start with someone pointing at a box and asking what happens when it fails.</li>
+  <li><strong>Use the notes field every time you hesitate.</strong> The tutorial recommends recording the reason whenever a question does not apply or you choose <em>None of these</em>; those notes appear in the workload report. You can also mark individual best practices as not applying, with a reason. Six months later, "out of scope: batch-only workload, no user traffic" is evidence; a bare tick box is not.</li>
+  <li><strong>Keep a parking list.</strong> Some answers need research outside the room. Write the question down, give it an owner and move on, rather than letting one unknown stall a whole pillar.</li>
+  <li><strong>Don't negotiate the answer.</strong> If half the room thinks a practice is in place and half does not, the honest answer is that it is not reliably in place. Record the disagreement in the notes.</li>
+  <li><strong>Consider the Trusted Advisor integration.</strong> The tool can pull AWS Trusted Advisor check results into the review for the accounts or application you specify, which helps ground some answers in data. It depends on your AWS Support plan and on IAM roles in each account, so check the <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/activate-ta-for-workload.html" rel="noopener" target="_blank">current requirements</a> before relying on it.</li>
+</ul>
+<p>When the questions are complete, save a milestone — the tutorial's example is "Version 1.0 - initial review" — and generate the PDF report, which includes the workload's state, the number of risks found and suggested improvements. The milestone is what you will measure progress against.</p>
+
+<figure class="figure">
+  <div class="diagram">
+    <svg viewBox="0 0 680 190" role="img" aria-labelledby="dg-aws-well-architected-review-checklist-title">
+      <title id="dg-aws-well-architected-review-checklist-title">The review cycle: prepare, review, prioritise high risk issues, improve, save a milestone, then repeat at the next significant change</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="10" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="66" y="64" text-anchor="middle" font-weight="700">Prepare</text>
+        <text x="66" y="82" text-anchor="middle" font-size="11" opacity=".7">scope + evidence</text>
+        <rect x="147" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="203" y="64" text-anchor="middle" font-weight="700">Review</text>
+        <text x="203" y="82" text-anchor="middle" font-size="11" opacity=".7">hours, not days</text>
+        <rect x="284" y="40" width="112" height="56" rx="8" fill="none" stroke-width="2" style="stroke:var(--accent)"/>
+        <text x="340" y="64" text-anchor="middle" font-weight="700">Prioritise</text>
+        <text x="340" y="82" text-anchor="middle" font-size="11" opacity=".7">HRIs first</text>
+        <rect x="421" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="477" y="64" text-anchor="middle" font-weight="700">Improve</text>
+        <text x="477" y="82" text-anchor="middle" font-size="11" opacity=".7">90–180 days</text>
+        <rect x="558" y="40" width="112" height="56" rx="8" fill="none" stroke="currentColor" opacity=".6"/>
+        <text x="614" y="64" text-anchor="middle" font-weight="700">Milestone</text>
+        <text x="614" y="82" text-anchor="middle" font-size="11" opacity=".7">snapshot + report</text>
+        <path d="M122 68 H147" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M259 68 H284" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M396 68 H421" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M533 68 H558" stroke="currentColor" opacity=".5" fill="none" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <path d="M614 96 V145 H203 V97" stroke="currentColor" opacity=".5" fill="none" stroke-dasharray="4 4" marker-end="url(#dg-aws-well-architected-review-checklist-arrow)"/>
+        <text x="408" y="166" text-anchor="middle" font-size="11" opacity=".7">repeat at the next milestone or significant change</text>
+      </g>
+      <defs><marker id="dg-aws-well-architected-review-checklist-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" opacity=".6"/></marker></defs>
+    </svg>
+  </div>
+  <figcaption>A review is one step in a loop: the improvement plan and the milestone matter as much as the session itself.</figcaption>
+</figure>
+
+<h2 id="trade-offs">Handling trade-offs between pillars</h2>
+<p>Not every finding should be fixed. The framework is explicit that you make trade-offs between pillars based on business context: you might accept lower reliability in a development environment to save cost, or pay more for reliability in a mission-critical system. It also states that "security and operational excellence are generally not traded-off against the other pillars".</p>
+<p>Use that as a rule in the session. When someone argues that a reliability or cost finding is acceptable, ask them to state the trade-off in one sentence and record it in the notes along with who accepted it — for example, "single-AZ database in staging accepted by the product owner to reduce cost; data is rebuilt nightly". An accepted risk with a named owner is a decision. An unrecorded one is simply a risk nobody remembers.</p>
+<p>Push back harder when the trade-off touches security or operations. "We'll add logging later" and "we don't need a runbook, the team knows the system" are the kinds of shortcuts the framework singles out as generally not worth making.</p>
+
+<h2 id="after-the-review">Turning findings into an improvement plan</h2>
+<p>The tool groups findings into high risk issues (HRIs) and medium risk issues (MRIs). AWS's guidance on <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/improving-your-workload.html" rel="noopener" target="_blank">improving your workload</a> sets out a timeline worth copying:</p>
+<ul>
+  <li><strong>Within a day:</strong> send a recap to attendees with the key findings, the draft improvement plan and the next steps.</li>
+  <li><strong>Two to three days after:</strong> hold an HRI prioritisation meeting with the teams responsible for the workload, ranking each issue by effort and by impact.</li>
+  <li><strong>Within a week:</strong> start the plan. The same guidance suggests a plan of 90 or 180 days, and recommends looking for initiatives that resolve several HRIs at once.</li>
+  <li><strong>Ongoing:</strong> set a cadence of follow-up meetings, review progress, and run follow-up reviews.</li>
+</ul>
+<p>Three practical additions make the plan stick. First, put each HRI into the team's normal backlog as a ticket with an owner and a target date; a separate spreadsheet of findings is quickly forgotten. Second, when an HRI is fixed, update the answer in the tool and save a new milestone, so the reduction in risk is visible to the sponsor. Third, look across reviews: the framework suggests that if several workloads share the same issues in one pillar, the better fix is a shared mechanism or training rather than another ticket per team. If your infrastructure is defined as code, many of those shared fixes belong in modules and pipeline checks; the <a href="/devops/terraform-state-at-scale/">guide to Terraform state at scale</a> covers the structure that makes that possible.</p>
+
+<h2 id="pitfalls">Common mistakes</h2>
+<h3>Reviewing too much at once</h3>
+<p>A review of "the platform" produces vague answers because every question has several true answers depending on which service you mean. Split it into workloads, and review shared foundations such as identity and networking once, separately.</p>
+
+<h3>Answering for the architecture you plan to have</h3>
+<p>If a practice is on the roadmap, it is not in place. Record it as not followed and note the plan. Otherwise the milestone shows progress that never happened.</p>
+
+<h3>Leaving the operators out</h3>
+<p>Architects know how the system is meant to work; the people on call know how it actually behaves. A review without them tends to miss the operational excellence and reliability findings that matter most.</p>
+
+<h3>Treating the report as the deliverable</h3>
+<p>A PDF full of HRIs that nobody owns is worse than no review, because it gives a false sense that the risks are being managed. If there is no sponsor willing to fund the improvement plan, fix that before booking the session.</p>
+
+<h3>Never coming back</h3>
+<p>The value of milestones is comparison. A workload reviewed once at launch and never again tells you what it looked like at launch. Tie the next review to a real trigger — the next significant change, a new region, a new compliance requirement — and put it in the calendar before the first review ends.</p>
